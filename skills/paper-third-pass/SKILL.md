@@ -1,6 +1,6 @@
 ---
 name: paper-third-pass
-description: 对用户提供的学术论文执行第三遍深读, 重建方法与证据, 分析数学和可选代码. 完整模式输出 20 节报告; 选择性模式围绕用户指定或第二遍建议的具体问题深入分析, 明确未检查范围. 适用于深度理解, 验证, 复现规划或明确调用本 skill 的场景.
+description: Conduct a third-pass deep reading of an academic paper by reconstructing its methods, evidence, mathematical derivations, and optional code implementation, producing either a full 20-section report or a selective report focused on specific questions with unchecked scope explicitly noted. Use when the user needs deep verification, reproduction planning, critical analysis, a selective deep dive into second-pass questions, or directly invokes this skill.
 ---
 
 # 论文第三遍阅读 (Paper Third Pass)

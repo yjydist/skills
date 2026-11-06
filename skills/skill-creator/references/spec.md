@@ -27,7 +27,7 @@ skill-name/
 ```markdown
 ---
 name: skill-name
-description: 说明这个 skill 做什么, 以及何时使用.
+description: Describe what this skill does and when to use it.
 ---
 
 ## 前提条件
@@ -68,7 +68,7 @@ skill-creator 及其产出的 skill 用 `SKILL.md` 的 `## 前提条件` 一节�
 | 字段 | 必填 | 约束 |
 | --- | --- | --- |
 | `name` | 是 | NFKC 归一化后 1-64 字符; 只含 Unicode 小写字母和数字, 以及连字符 `-`; 不以连字符开头或结尾; 不含连续连字符; 与父目录名在 NFKC 归一化后相同. |
-| `description` | 是 | 1-1024 字符; 非空; 说明做什么和何时使用. |
+| `description` | 是 | 1-1024 字符; 非空; 使用 English 作为自然语言, 说明做什么和何时使用. |
 | `license` | 否 | 许可证名称, 或指向 skill 目录内许可证文件的引用. |
 | `compatibility` | 否 | 1-500 字符; 说明运行环境要求, 如目标产品, 系统包, 网络访问. |
 | `metadata` | 否 | 字符串键到字符串值的映射. |
@@ -107,20 +107,20 @@ name: 技能!            # 含非字母数字字符
 ### description
 
 + 长度 1-1024 字符, 不能为空.
-+ 说明 skill 做什么, 以及何时使用.
-+ 建议包含能帮助客户端识别相关任务的用户用语, 对象名, 动作和格式.
++ 使用 English 作为自然语言, 说明 skill 做什么, 以及何时使用.
++ 包含能帮助客户端识别相关任务的具体对象名, 动作和格式词; 即使目标用户的日常请求为中文或中英混用, `description` 仍以英文编写, 并将请求中的任务动作, 对象和交付物映射为对应的英文触发短语.
 + 描述会进入客户端的 skill 列表, 是激活前唯一的匹配依据.
 
 合格示例:
 
 ```yaml
-description: 从 PDF 提取文本和表格, 填写表单并合并文档. 在用户处理 PDF, 提到表单或要求文档抽取时使用.
+description: Extract text and tables from PDFs, fill forms, and merge documents. Use when working with PDF files, forms, or document extraction requests.
 ```
 
 不合格示例:
 
 ```yaml
-description: 帮助处理 PDF.
+description: Helps with PDFs.
 ```
 
 不合格示例只有领域, 没有具体动作和触发语境.

@@ -1,6 +1,6 @@
 # skill-creator 使用文档
 
-`skill-creator` 依据 Agent Skills 标准创建, 改进和校验 skill 目录. 它先判断请求是否值得做成 skill, 再收集真实请求, 设计描述和触发语料, 决定内容去向, 生成脚手架并运行机械校验.
+`skill-creator` 依据 Agent Skills 标准创建, 改进和校验 skill 目录. 它先判断请求是否值得做成 skill, 再收集真实请求, 设计英文 `description` (使用 English 作为自然语言) 和触发语料, 决定内容去向, 生成脚手架并运行机械校验.
 
 ## 使用前提
 
@@ -118,7 +118,7 @@ node --test tests/skill_creator/
 
 ## 触发语料自检
 
-以下语料按 [写作方法](../skills/skill-creator/references/writing.md) 的竞争测试方法, 只根据 `description` 判断. 竞争测试的语料范围限于 [README](../README.md#skills-列表) 列出的 9 个用户 skill; `.agents/skills/` 下的 OpenSpec 工具 skill 属于外部工具自带内容, 不作为本仓库用户 skill 的同级竞争者参与归属判断, 也不在本语料和复核记录的范围内. 语料共 12 条: 12 条均已完成独立复核, 复核归属与本表的人工判断逐条一致 (12/12), 没有出现两个 skill 同时匹配的请求. 当前环境没有客户端会话入口, 无法试跑真实触发, 下表结果记录为人工判断. 完整的复核记录见 `openspec/changes/archive/2026-10-24-add-skill-creator/verification.md` 的 `## 独立语料复核记录` 一节 (该记录为 Python 版时期的归档, 命令与脚本名已不适用于当前 Node.js 实现, 12 条语料结论沿用), 不是自动客户端验证.
+以下语料按 [写作方法](../skills/skill-creator/references/writing.md) 的竞争测试方法, 只根据各 skill 的英文 `description` (使用 English 作为自然语言) 对中文或中英混用的真实用户请求进行跨语言匹配判断. 竞争测试的语料范围限于 [README](../README.md#skills-列表) 列出的 9 个用户 skill; `.agents/skills/` 下的 OpenSpec 工具 skill 属于外部工具自带内容, 不作为本仓库用户 skill 的同级竞争者参与归属判断, 也不在本语料和复核记录的范围内. 语料共 12 条: 12 条均已完成独立复核, 复核归属与本表的人工判断逐条一致 (12/12), 没有出现两个 skill 同时匹配的请求. 当前环境没有客户端会话入口, 无法试跑真实触发, 下表结果记录为人工判断. 完整的复核记录见 `openspec/changes/archive/2026-10-24-add-skill-creator/verification.md` 的 `## 独立语料复核记录` 一节 (该记录为 Python 版时期的归档, 命令与脚本名已不适用于当前 Node.js 实现, 12 条语料结论沿用), 不是自动客户端验证.
 
 | 请求 | 期望 | 判断依据 | 本 skill 是否命中 |
 | --- | --- | --- | --- |

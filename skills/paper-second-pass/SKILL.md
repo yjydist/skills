@@ -1,6 +1,6 @@
 ---
 name: paper-second-pass
-description: 在用户已完成论文第一遍阅读并决定精读, 提供论文 (PDF, arXiv 页面或全文) 要求执行第二遍理解阅读, 或明确调用本 skill 时, 建立方法的准确 mental model 与实验到 claim 的证据映射, 审计实验支撑是否闭合逻辑链, 按固定 16 节模板输出精读报告和第三遍阅读建议. 只基于实际读取的内容作答, 不把作者 claim 当作事实, 不伪造证据定位.
+description: Build an accurate method mental model and experiment-to-claim evidence map for an academic paper, audit whether experiments close the logic chain without treating author claims as facts or fabricating citations, and output a structured 16-section comprehension report with third-pass reading recommendations. Use when the user has completed a first-pass read and wants a second-pass comprehension reading of a paper (PDF, arXiv page, or full text), or directly invokes this skill.
 ---
 
 # 论文第二遍阅读 (Paper Second Pass)

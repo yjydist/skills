@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: 在用户要求新建, 改进, 评审或校验 skill, 或询问 skill 的 SKILL.md 结构, 描述写法, 触发语料和目录校验时使用. 按 Agent Skills 标准判断是否值得新建 skill, 收集真实请求, 决定内容放在 SKILL.md, scripts, references 或 assets, 生成脚手架并运行校验脚本.
+description: Evaluate whether a request warrants a skill under the Agent Skills standard, gather real requests, design English descriptions and trigger corpora, allocate content across SKILL.md, scripts, references, or assets, scaffold directories, and run mechanical validation. Use when creating, improving, reviewing, or validating a skill, or when asking about SKILL.md structure, description writing, trigger corpora, or skill directory validation.
 ---
 
 # skill 创建与校验
@@ -74,7 +74,7 @@ description: 在用户要求新建, 改进, 评审或校验 skill, 或询问 ski
 
 ## 描述与触发
 
-+ `description` 同时说明做什么和何时使用, 使用与用户一致的语言, 包含请求中会出现的具体对象, 动作和格式.
++ `description` 同时说明做什么和何时使用, 使用 English 作为自然语言, 包含用户请求对应的具体对象, 动作和格式词; 即使目标用户的日常请求或触发语料使用中文或中英混用, `description` 仍以英文编写, 并将请求中的任务动作, 对象和交付物映射为准确的英文触发短语.
 + 用同级竞争测试检查: 只看所有同级 skill 的描述, 每条目标请求应只定位到本 skill.
 + 触发条件必须写进 `description`, 不能只放在正文.
 + 描述公式, 竞争测试和语料构成见 [写作方法](references/writing.md).

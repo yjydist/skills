@@ -1,6 +1,6 @@
 ---
 name: swiss-grid-design
-description: 在用户要求瑞士国际主义视觉风格, 严格网格与克制排版, 或明确调用本 skill 时, 为网页, App, Dashboard, 海报, 幻灯片和文档创建, 调整或评审视觉方案. 以方角, 中性色, 单一强调色, 字体层级和非对称平衡为默认设计语言, 按媒介和功能需求适配.
+description: Create, refine, or review visual designs for web pages, apps, dashboards, posters, slides, and documents using Swiss International Style grids, restrained typography hierarchy, square corners, neutral palettes, a single accent color, and asymmetric balance. Use when the user requests Swiss International Style, strict grid layouts, restrained typography, or explicitly invokes this skill.
 ---
 
 # 瑞士网格设计

@@ -1,6 +1,6 @@
 ---
 name: weekly-report
-description: 在用户要求生成周报或月报, 或明确调用本 skill 时, 将用户提供的学生信息, 报告周期和各类别内容渲染为 A4 宽度 300 DPI 的单张 PNG 图片及独立 Typst 源文件, 图片高度随内容自动增长. 人名, 项目名, 文档名, 数字与条目数量等事实沿用用户提供的内容, 不代替用户归纳或编造; 条目按事项式汇报口吻呈现, 动词开头, 省略主语, 不写周期词.
+description: Render student weekly or monthly progress reports from user-provided student info, reporting period, and category items into a single A4-width 300 DPI variable-height PNG image and standalone Typst source file. Preserve user-provided names, projects, documents, numbers, and item counts verbatim without fabrication, and format items as concise subjectless action-verb statements without time-period words. Use when generating or rendering a student weekly report or monthly report, or when directly invoking this skill.
 ---
 
 # 周报与月报

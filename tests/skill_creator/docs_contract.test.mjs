@@ -707,3 +707,76 @@ test("文档不再描述 Python 回退解析器", () => {
     }
   }
 });
+
+test("skill-creator 文档与仓库规范声明 description 使用 English", () => {
+  const agentsText = fs.readFileSync(path.join(ROOT, "AGENTS.md"), "utf8");
+  assert.match(agentsText, /`description` 使用 English 作为自然语言/u);
+  assert.doesNotMatch(agentsText, /此要求也适用于 frontmatter 的 `description`/u);
+
+  const skillDocuments = [
+    path.join(ROOT, "skills/skill-creator/SKILL.md"),
+    path.join(ROOT, "skills/skill-creator/references/spec.md"),
+    path.join(ROOT, "skills/skill-creator/references/writing.md"),
+    path.join(ROOT, "docs/skill-creator.md"),
+  ];
+  for (const document of skillDocuments) {
+    const text = fs.readFileSync(document, "utf8");
+    assert.match(text, /English/u, document + " 应声明使用 English");
+    assert.doesNotMatch(
+      text,
+      /使用与用户一致的语言/u,
+      document + " 不应保留旧的语言规则表述"
+    );
+  }
+
+  for (const reference of [
+    path.join(ROOT, "skills/skill-creator/references/spec.md"),
+    path.join(ROOT, "skills/skill-creator/references/writing.md"),
+  ]) {
+    const text = fs.readFileSync(reference, "utf8");
+    const examples = [...text.matchAll(/^description:\s*(.+)$/gmu)].map(
+      (match) => match[1].trim()
+    );
+    assert.ok(examples.length > 0, reference + " 应包含 description 示例");
+    for (const example of examples) {
+      assert.match(example, /[A-Za-z]/u, reference + " -> " + example);
+      assert.doesNotMatch(
+        example,
+        /\p{Script=Han}/u,
+        reference + " 的 description 示例不应含中文字符: " + example
+      );
+    }
+  }
+});
+
+test("仓库内所有 skill 的 SKILL.md description 使用英文", () => {
+  const skillsRoot = path.join(ROOT, "skills");
+  const skillDirs = fs
+    .readdirSync(skillsRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.ok(skillDirs.length >= 9, "应扫描到仓库内的全部 skill 目录");
+  for (const dirName of skillDirs) {
+    const skillPath = path.join(skillsRoot, dirName, "SKILL.md");
+    const text = fs.readFileSync(skillPath, "utf8");
+    const frontmatterMatch = text.match(/^---\n([\s\S]*?)\n---\n/u);
+    assert.ok(frontmatterMatch, skillPath + " 缺少 frontmatter");
+    const descriptionMatch = frontmatterMatch[1].match(
+      /^description:\s*(.+)$/mu
+    );
+    assert.ok(descriptionMatch, skillPath + " 缺少单行 description");
+    const description = descriptionMatch[1].trim();
+    assert.ok(description.length > 0, skillPath + " 的 description 不能为空");
+    assert.match(
+      description,
+      /[A-Za-z]/u,
+      skillPath + " 的 description 应使用英文"
+    );
+    assert.doesNotMatch(
+      description,
+      /\p{Script=Han}/u,
+      skillPath + " 的 description 不应包含中文字符"
+    );
+  }
+});

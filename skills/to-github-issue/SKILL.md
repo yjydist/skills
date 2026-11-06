@@ -1,6 +1,6 @@
 ---
 name: to-github-issue
-description: 收集当前会话讨论过的待办, 问题和想法, 归纳为 GitHub issue 草稿; 用户要求创建时, 核对目标仓库和标签并在确认草稿后用 gh 创建, 必要时拆分子 issue. 仅整理草稿不需要仓库或 gh 认证.
+description: Summarize tasks, bugs, and ideas discussed in the current session into GitHub issue drafts without requiring repository access or gh authentication, and create issues or sub-issues via gh after confirming the target repository, labels, and drafts. Use when turning session discussions or todos into GitHub issue drafts or creating GitHub issues.
 ---
 
 # 会话待办转 GitHub issue

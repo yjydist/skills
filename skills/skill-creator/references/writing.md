@@ -9,25 +9,25 @@
 基本公式:
 
 ```text
-<做什么, 输出什么>. 在 <用户会说的请求, 对象, 动作或格式> 时使用.
+<What the skill does and outputs>. Use when <user requests, objects, actions, or formats>.
 ```
 
 写法:
 
-+ 用第三人称陈述, 不写"我可以帮你"或"你可以用这个".
-+ 写出用户请求中会出现的具体名词和动词, 不只写领域名.
++ 用第三人称或祈使动词短语开头, 不写 "I can help you" 或 "You can use this".
++ 写出用户请求对应的具体名词和动词, 不只写领域名.
 + 说明相邻请求的边界, 让不该触发的请求能被排除.
-+ 使用与用户一致的语言. 用户混用中英文时保留关键英文术语.
++ 始终使用 English 作为自然语言. 即使目标用户的日常请求为中文或中英混用, `description` 仍以英文编写, 并将请求中的具体对象, 动作, 格式词和排除边界映射为准确的英文触发短语.
 + 把最关键的触发词放在前面. 部分客户端会压缩或截断描述.
 
 对比例子:
 
 ```yaml
 # 只有主题, 无法判断何时使用
-description: 帮助整理会议内容.
+description: Helps organize meeting content.
 
 # 有动作, 对象和触发语境
-description: 把会议记录整理成纪要, 提取决议和行动项, 分配负责人和截止日期. 在用户贴出会议记录, 提到行动项或需要分配待办时使用.
+description: Turn meeting notes into structured minutes, extract decisions and action items, and assign owners and due dates. Use when the user shares meeting notes, mentions action items, or asks to organize follow-up tasks.
 ```
 
 ### 同级竞争测试
@@ -35,8 +35,8 @@ description: 把会议记录整理成纪要, 提取决议和行动项, 分配负
 测试只用 `description`, 不读正文. 客户端在选择 skill 时看不到正文, 正文写得再清楚也不能补救描述.
 
 1. 列出同一仓库或同一安装位置中所有 skill 的 `name` 和 `description`. 竞争范围是本仓库或本安装位置中面向用户的 skill; 外部工具自带的工具型 skill (例如 `.agents/skills` 下的 OpenSpec skill) 默认不参与用户 skill 的触发竞争, 若目标分发环境会加载它们, 则另行测试.
-2. 准备一组目标请求, 覆盖不同措辞.
-3. 对每条请求, 只根据描述判断哪些 skill 能匹配, 选出最合适的一个.
+2. 准备一组目标请求, 保持使用用户的真实请求语言 (如中文日常口语或中英混用), 覆盖不同措辞.
+3. 对每条请求, 只根据各 skill 的英文 `description` 判断哪些 skill 能匹配, 选出最合适的一个.
 4. 合格标准: 每条目标请求只定位到本 skill; 不该由本 skill 处理的请求不会定位到它.
 5. 两个 skill 同时匹配时, 调整职责边界或描述措辞, 直到只有一个匹配.
 
@@ -44,8 +44,8 @@ description: 把会议记录整理成纪要, 提取决议和行动项, 分配负
 
 | 请求 | 可能匹配 | 结论 | 依据 |
 | --- | --- | --- | --- |
-| 把这次会议的待办整理出来 | 本 skill | 本 skill | 描述包含会议纪要, 行动项, 待办 |
-| 给这次改动写提交消息 | 提交 skill | 其他 skill | 本 skill 的描述不含提交或改动 |
+| 把这次会议的待办整理出来 | 本 skill | 本 skill | 英文描述包含 `meeting notes`, `minutes`, `action items`, `follow-up tasks` |
+| 给这次改动写提交消息 | 提交 skill | 其他 skill | 本 skill 的描述不含 `commit` 或代码改动 |
 | 解释一下什么是行动项 | 无 | 不触发 | 属于模型常识, 描述没有要求解释概念 |
 
 最后一行同时也是负例: 描述不应宽泛到把常识问答也吸进来.

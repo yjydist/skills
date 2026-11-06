@@ -1,6 +1,6 @@
 ---
 name: paper-first-pass
-description: 在用户提供论文 (PDF, arXiv 页面或全文), 希望零基础了解论文, 做第一遍阅读或筛选文献, 或明确调用本 skill 时使用. 默认面向没有领域知识的读者, 以图为主, 短文补充, 用具体场景和贴切类比讲清论文的概览, 问题, 方法与贡献, 输出图文结合的第一遍阅读报告. 只基于实际读取的内容, 不承担完整证明, 算法实现, 实验审计或独立绘图任务.
+description: Produce a visual-first, beginner-friendly first-pass academic paper reading report that explains the overview, problem, method, and contributions using concrete scenarios, intuitive analogies, and diagrams supplemented by short text, grounded strictly in the read content. Use when the user provides a paper (PDF, arXiv page, or full text) for zero-background understanding, first-pass reading (triage), or literature screening, or directly invokes this skill; excludes full mathematical proofs, code implementation, deep experimental auditing, or standalone drawing tasks.
 ---
 
 # 论文第一遍阅读 (Paper First Pass)

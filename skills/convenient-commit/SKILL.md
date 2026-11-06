@@ -1,6 +1,6 @@
 ---
 name: convenient-commit
-description: 按逻辑完整且便于审查的原则规划提交边界, 拟定和检查提交消息, 并在授权范围内创建 Git 提交. 适用于提交代码, 拆分提交, 整理未提交改动, 拟定提交消息或在开发任务中安排提交边界.
+description: Plan logical, reviewable Git commit boundaries, draft and validate commit messages, and create Git commits within the authorized scope. Use when committing code, splitting commits, organizing uncommitted changes, drafting commit messages (including Conventional Commits), or planning commit boundaries during development.
 ---
 
 # 便捷提交

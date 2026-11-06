@@ -1,6 +1,6 @@
 ---
 name: mentor-profile
-description: 在用户说明图形交付物面向导师 (老师) 或明确调用本 skill 时, 按导师的个人偏好画图, 图标使用实心填充, 配色限黑白与红, 橙, 黄, 绿, 蓝且最多 5 种, 板块颜色统一并用线条划分.
+description: Apply the advisor's personal visual preferences when drawing figures and diagrams by using solid-filled icons, limiting the palette to at most 5 colors chosen from black, white, red, orange, yellow, green, and blue, keeping uniform colors within each section, and separating sections with lines on a white background. Use when a visual deliverable explicitly targets the advisor or teacher (mentor), or when this skill is directly invoked.
 ---
 
 # 导师画像
