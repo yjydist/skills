@@ -1,55 +1,55 @@
-# 标签与子 issue 指南
+# Labels and Sub-Issues Guide
 
-仅创建模式需要执行下列命令. `HOST`, `OWNER`, `REPO` 来自主流程已确认的同一个目标, 所有编号都在该仓库内解释.
+The commands below are needed only in creation mode. `HOST`, `OWNER`, and `REPO` come from the same target already confirmed by the main flow, and all numbers are interpreted within that repository.
 
-## 标签读取与匹配
+## Reading and Matching Labels
 
-分页读取全部已有标签, 不使用默认只取 30 项的列表结果判断标签不存在:
+Read all existing labels with pagination; do not judge that a label does not exist from a default list result that returns only 30 items:
 
 ```bash
 gh api --hostname HOST --paginate 'repos/OWNER/REPO/labels?per_page=100' --jq '.[] | {name,description,color}'
 ```
 
-匹配顺序为精确同名, 同义名称, description 表达的语义等价. 例如 `bug` 或 `fix` 表示修复, `enhancement` 或 `feature` 表示改进, `idea`, `proposal`, `rfc` 表示提议. 每条至多一个类型标签; 模块, 优先级等其他标签仅在含义明确时使用.
+The matching order is exact same name, synonymous name, then semantic equivalence expressed in the description. For example, `bug` or `fix` means a fix, `enhancement` or `feature` means an improvement, and `idea`, `proposal`, or `rfc` means a proposal. Each issue has at most one type label; use other labels such as module or priority only when their meaning is clear.
 
-找不到等价标签才考虑新建. 名称用小写英文并遵循仓库风格, 附用途说明. 默认颜色为 fix `d73a4a`, enhancement `a2eeef`, idea `d4c5f9`. 已有同名标签但含义不符时, 不改动或误用, 在草稿中说明.
+Consider creating a new label only when no equivalent label is found. Use lowercase English names that follow the repository style, with a purpose description. The default colors are fix `d73a4a`, enhancement `a2eeef`, and idea `d4c5f9`. When a label with the same name exists but its meaning does not match, do not change or misuse it; explain this in the draft.
 
-## 按操作检查权限
+## Checking Permissions by Operation
 
-`viewerPermission` 是仓库角色线索, 不代表令牌拥有全部所需权限. 结合认证信息和目标仓库设置检查; 不以试写操作探测权限.
+`viewerPermission` is a hint about the repository role and does not mean the token has all required permissions. Check it together with the authentication information and the target repository settings; do not probe permissions with trial write operations.
 
-| 操作 | 标准仓库角色要求 |
+| Operation | Standard Repository Role Requirement |
 | --- | --- |
-| 创建 issue | Read 角色可以创建, 不能仅因缺少 Write 就拒绝 |
-| 应用已有标签 | Triage 或更高 |
-| 新建标签 | Write 或更高 |
-| 添加子 issue | Triage 或更高 |
+| Create an issue | The Read role can create issues; do not refuse merely because Write is missing |
+| Apply existing labels | Triage or higher |
+| Create a new label | Write or higher |
+| Add a sub-issue | Triage or higher |
 
-还要考虑令牌的 Issues 写权限及仓库限制. 无法从只读信息确定时如实说明, 不把角色视作操作成功的保证. 如果只能创建普通 issue, 在确认草稿时明确提出不带标签或不建立父子关系的方案, 不静默降级.
+Also consider the token's Issues write permission and repository restrictions. When read-only information cannot determine this, state it honestly and do not treat the role as a guarantee that the operation will succeed. If only plain issues can be created, explicitly propose in the draft confirmation a plan without labels or without parent-child relationships; do not degrade silently.
 
-权限依据: [仓库角色](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization), [子 issue 权限](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues).
+Permission references: [repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization), [sub-issue permissions](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues).
 
-## 创建标签与子 issue
+## Creating Labels and Sub-Issues
 
-仅执行已经确认的写操作. 创建标签示例:
+Execute only write operations that have already been confirmed. Example of creating a label:
 
 ```bash
 gh label create NAME --repo HOST/OWNER/REPO --color d73a4a --description "标签用途"
 ```
 
-先读取本机能力, 不以失败的创建命令试探:
+First read the local capabilities; do not probe with a failing create command:
 
 ```bash
 gh issue create --help
 ```
 
-帮助中存在 `--parent` 时, 使用它创建并关联子 issue:
+When the help includes `--parent`, use it to create and link the sub-issue:
 
 ```bash
 gh issue create --repo HOST/OWNER/REPO --title "标题" --body-file /path/to/body.md --parent PARENT_NUMBER
 ```
 
-不支持 `--parent` 时, 先用普通 `gh issue create` 创建子 issue, 记录返回编号, 再读取内部 id 并挂接:
+When `--parent` is not supported, first create the sub-issue with a plain `gh issue create`, record the returned number, then read the internal id and attach it:
 
 ```bash
 gh issue create --repo HOST/OWNER/REPO --title "标题" --body-file /path/to/body.md
@@ -57,21 +57,21 @@ gh api --hostname HOST repos/OWNER/REPO/issues/CHILD_NUMBER --jq .id
 gh api --hostname HOST --method POST repos/OWNER/REPO/issues/PARENT_NUMBER/sub_issues -F sub_issue_id=CHILD_ID
 ```
 
-+ 创建命令按已确认草稿附加 `--label`, 示例省略的标签不表示可以丢弃.
-+ `CHILD_ID` 是上一步实际取得的整数 id, 不使用 issue number 替代. 父对象必须是 issue, 不能是 PR.
-+ GitHub 支持每个父 issue 最多 100 个子 issue, 嵌套最多 8 层. 企业实例还需考虑实际版本的支持情况.
-+ 能力不足时在确认前说明. 执行中的权限, API 或关联失败不触发改写父正文的降级方案.
++ Add `--label` to the create commands as the confirmed draft requires; a label omitted from an example does not mean it may be discarded.
++ `CHILD_ID` is the integer id actually obtained in the previous step; do not substitute the issue number. The parent object must be an issue, not a PR.
++ GitHub supports at most 100 sub-issues per parent issue and at most 8 levels of nesting. Enterprise instances also need to consider what the actual version supports.
++ When capabilities are insufficient, explain this before confirmation. Permission, API, or linking failures during execution do not trigger a degradation that rewrites the parent body.
 
-## 核对与部分失败
+## Verification and Partial Failures
 
-读取每个父 issue 的全部子 issue, 对照返回的编号和 URL 核对关联:
+Read all sub-issues of each parent issue and verify the links against the returned numbers and URLs:
 
 ```bash
 gh api --hostname HOST --paginate 'repos/OWNER/REPO/issues/PARENT_NUMBER/sub_issues?per_page=100' --jq '.[] | {number,html_url}'
 ```
 
-+ 创建成功但关联失败: 报告父子双方 URL 和失败原因, 将子 issue 标为未挂接, 不重新创建或自动修改父正文.
-+ 命令失败但返回了 URL: 先读取实际 issue 和关联状态, 不把非零退出码等同于未发生写入.
-+ 403 或 422: 报告错误, 停止后续依赖操作. 标签失败时也不擅自改成无标签创建.
-+ 网络中断导致状态不明: 先只读核对; 无法确认时列为未确认, 不自动重试写操作.
-+ 已有高度相似 issue: 在草稿中提供链接供用户决定, 不自动补充到已有 issue.
++ Created successfully but linking failed: report the URLs of both the parent and the child and the reason for the failure, mark the sub-issue as not attached, and do not recreate it or automatically modify the parent body.
++ Command failed but a URL was returned: first read the actual issue and linking state; do not equate a non-zero exit code with no write having occurred.
++ 403 or 422: report the error and stop subsequent dependent operations. When labeling fails, do not change it to unlabeled creation on your own.
++ Network interruption leaves the state unknown: verify read-only first; when you cannot confirm, list it as unconfirmed and do not automatically retry write operations.
++ A highly similar issue already exists: provide the link in the draft for the user to decide, and do not automatically append to the existing issue.

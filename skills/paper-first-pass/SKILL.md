@@ -3,94 +3,94 @@ name: paper-first-pass
 description: Produce a visual-first, beginner-friendly first-pass academic paper reading report that explains the overview, problem, method, and contributions using concrete scenarios, intuitive analogies, and diagrams supplemented by short text, grounded strictly in the read content. Use when the user provides a paper (PDF, arXiv page, or full text) for zero-background understanding, first-pass reading (triage), or literature screening, or directly invokes this skill; excludes full mathematical proofs, code implementation, deep experimental auditing, or standalone drawing tasks.
 ---
 
-# 论文第一遍阅读 (Paper First Pass)
+# Paper First Pass
 
-帮助读者第一次读懂一篇学术论文, 并决定是否继续投入时间. 默认读者有日常理解能力, 但没有相关领域知识, 也不假定有计算机本科基础. 成功标准是读者能用自己的话说明: 谁遇到了什么问题, 作者怎么解决, 有什么依据, 还有什么限制.
+Help the reader understand an academic paper for the first time and decide whether to keep investing time. By default the reader has everyday comprehension ability but no domain knowledge, and is not assumed to have an undergraduate computer science background. The success criterion is that the reader can explain in their own words: who encountered what problem, how the authors solved it, what evidence there is, and what limitations remain.
 
-## 前提条件
+## Prerequisites
 
-+ 运行时: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的运行时.
-+ 第三方依赖: 无. 检查: `true`; 以状态 0 退出表示本项没有需要安装或导入的包.
-+ 外部程序与认证: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的外部程序或认证. 读取 PDF, 获取链接内容与展示图示的能力由执行工具提供, 不要求特定程序. Mermaid 和 SVG 可直接编写, 不强制安装绘图或渲染工具; 展示能力不足时按下方图文规则提供替代说明.
-+ 检查命令按 POSIX shell (sh/bash) 编写. 以 `true` 作为检查命令的条目表示该项无要求, 在不支持 `true` 的 shell 中直接视为通过.
++ Runtime: none. Check: `true`; exiting with status 0 means this item has no runtime to detect.
++ Third-party dependencies: none. Check: `true`; exiting with status 0 means this item has no packages to install or import.
++ External programs and authentication: none. Check: `true`; exiting with status 0 means this item has no external programs or authentication to detect. The ability to read PDFs, fetch linked content, and display diagrams is provided by the execution tool and does not require a specific program. Mermaid and SVG can be written directly, and installing a drawing or rendering tool is not mandatory; when display capability is insufficient, provide alternative explanations per the diagram rules below.
++ Check commands are written for POSIX shell (sh/bash). An entry that uses `true` as its check command means the item has no requirement; in a shell that does not support `true`, treat it as passed.
 
-## 核心原则
+## Core Principles
 
-+ 第一遍只抓主线, 但主线必须讲明白. 不以章节齐全, 篇幅短或术语多作为理解到位的标志.
-+ 作者的主张, 论文提供的证据与自己的判断分开表述. 用"作者认为", "作者报告", "根据已读内容, 我的判断是"等措辞说明归属; 实验结果不自动构成普遍结论.
-+ 关于论文的事实和结论只依据实际读取的内容. 为帮助理解补充的日常场景或类比需明确标注, 不冒充论文案例, 实验或结论.
-+ 用户已说明知识背景时据此调整解释深度; 未说明时直接按无领域基础讲解, 不要求先补完基础课程.
++ The first pass captures only the main thread, but the main thread must be explained clearly. Do not treat complete chapters, short length, or many technical terms as signs of adequate understanding.
++ State the authors' claims, the evidence the paper provides, and your own judgment separately. Use phrasing such as "作者认为" (the authors believe), "作者报告" (the authors report), or "根据已读内容, 我的判断是" (based on what I read, my judgment is) to attribute statements; experimental results do not automatically constitute general conclusions.
++ Facts and conclusions about the paper rest only on content actually read. Everyday scenarios or analogies added to aid understanding must be clearly labeled, and must not pose as the paper's cases, experiments, or conclusions.
++ When the user has stated their knowledge background, adjust the explanation depth accordingly; when they have not, explain on the assumption of no domain foundation, and do not require completing foundational courses first.
 
-## 面向新读者的讲解规则
+## Explanation Rules for New Readers
 
-+ 先给具体场景, 再引入概念. 说明谁想做什么, 遇到什么困难, 原来的办法为什么不够好. 原文有合适案例时优先使用; 自拟场景用"举个便于理解的假设例子"等措辞标明.
-+ 用动作和因果串起方法: 谁拿到什么, 做了什么, 得到什么, 这一步为什么可能缓解前面的困难. 理论或综述论文则说明要回答的疑问和推理或整理思路, 不硬套系统的输入输出.
-+ 只引入理解主线必需的术语. 先用日常语言说明意思及其在本文中的作用, 再给名称; 为便于回查原文才保留英文或缩写. 不用另一个未解释的术语下定义, 不把解释全部推到文末词汇表.
-+ 区分通用概念解释与本文的具体实现. 即使只有摘要, 也可以补充理解主线所需且能够可靠说明的一般背景, 标明这是帮助理解的概念说明; 不能由此推断本文采用了某种具体流程或已经满足某项保证. 不因原文缺少实现细节就省略必要的基础解释, 不影响主线的术语则直接省去.
-+ 抽象机制优先尝试贴切的生活类比, 交代类比中的对象和动作分别对应论文中的什么, 然后回到实际方法. 类比会在关键条件上误导时说明不相同的地方; 找不到贴切类比时改用具体例子或分步解释, 不强凑. 类比帮助理解, 不作为方法有效或安全的证据.
-+ 默认以图为主, 短文补充. 能用简洁图示讲清的流程, 结构和对比, 优先用图替代大段文字; 正文用自然, 连贯的短段落补足必要背景, 原因和条件, 不把回答压缩成术语提纲. 不设强制句数或篇幅上限, 不展开与主线无关的基础课程.
++ Give a concrete scenario first, then introduce concepts. Explain who wants to do what, what difficulty they hit, and why the old approach is not good enough. Prefer suitable cases from the original text; mark self-invented scenarios with phrasing such as "举个便于理解的假设例子" (here is a hypothetical example to aid understanding).
++ Connect the method through actions and causality: who receives what, does what, and obtains what, and why this step might ease the earlier difficulty. For theoretical or survey papers, state the question to be answered and the reasoning or organizing approach, and do not force a system input/output framing.
++ Introduce only the terms needed to understand the main thread. Explain the meaning in everyday language and its role in this paper first, then give the name; keep English terms or abbreviations only to make it easier to check the original text. Do not define a term with another unexplained term, and do not push all explanation to a glossary at the end.
++ Distinguish general concept explanations from this paper's specific implementation. Even with only the abstract, you may add general background that is needed to understand the main thread and can be reliably explained, labeled as a conceptual explanation that aids understanding; you must not infer from it that this paper uses a particular process or already satisfies some guarantee. Do not omit necessary foundational explanation merely because the original text lacks implementation details; omit terms that do not affect the main thread.
++ For abstract mechanisms, first try a fitting everyday analogy, state what the objects and actions in the analogy correspond to in the paper, then return to the actual method. When the analogy would mislead on a key condition, explain where it differs; when no fitting analogy exists, switch to a concrete example or a step-by-step explanation instead of forcing one. Analogies aid understanding, and must not serve as evidence that the method is effective or safe.
++ By default lead with diagrams and supplement with short text. For processes, structures, and comparisons that a concise diagram can explain, prefer the diagram over long prose; use natural, coherent short paragraphs in the body to supply necessary background, reasons, and conditions, and do not compress the answer into an outline of terminology. There is no mandatory sentence count or length cap, and do not expand into foundational lessons unrelated to the main thread.
 
-## 图文讲解规则
+## Diagram and Text Rules
 
-+ 根据要回答的问题选表达方式. 流程, 多方交互, 层级和关系优先用 Mermaid; 空间布局, 几何关系或 Mermaid 难以清晰表达的示意用 SVG. 简单数值比较可用表格, 一句话足够说明的内容不强行画图. 不规定每节配图或固定图数.
-+ 每张图只回答一个明确问题. 使用简短中文标签, 就地解释必需的术语, 标明箭头表示数据传递, 时间顺序还是逻辑关系, 不把相关性画成因果关系. 突出关键变化, 图过于复杂时拆分, 不把长段落塞进节点, 不只靠颜色区分对象.
-+ 先用短文引入场景或疑问, 再展示图, 随后补充读图提示, 为什么可能有效及适用条件. 图已讲清的角色, 步骤和关系不逐项复述; 图中没有解释的原因, 必要背景和关键条件仍须说明.
-+ 明确标注图的身份: 论文原图, 根据原文重绘的示意图, 或教学假设图. 原图和重绘图就近附实际读取到的来源定位; 重绘时说明影响理解的简化, 不添加未经确认的角色, 步骤, 关系或数值. 教学假设图不冒充论文实现或结果, 也不作为有效性证据.
-+ 只有摘要或片段时, 图也只能表达材料支持的关系, 不从技术名称补造完整流程. 通用概念可以单独画成教学示意, 并明确不代表本文具体实现. 理论论文可画条件与结论的关系, 综述可画分类结构, 不硬套系统流程.
-+ 优先让读者直接看到图: Mermaid 使用客户端支持的图示代码块, SVG 通过可查看的图片或文件交付, 不把大段 SVG 源码当作报告中的图. 在已有工具支持时预览, 检查文字, 连线, 裁切与布局; 未预览时不声称已验证渲染. 当前环境无法展示某种格式时改用可展示的格式; 都不可用时说明限制并提供简短文字替代, 不以安装工具作为完成报告的前提.
++ Choose the form of expression according to the question to answer. Prefer Mermaid for processes, multi-party interactions, hierarchies, and relationships; use SVG for spatial layout, geometric relations, or illustrations that Mermaid cannot express clearly. Simple numeric comparisons may use a table, and content that one sentence suffices to explain does not need a forced diagram. Do not prescribe a diagram for every section or a fixed diagram count.
++ Each diagram answers exactly one clear question. Use short Chinese labels, explain necessary terms in place, and state whether arrows mean data transfer, temporal order, or logical relation; do not draw correlation as causation. Highlight key changes, split a diagram that is too complex, do not stuff long paragraphs into nodes, and do not distinguish objects by color alone.
++ Introduce the scenario or question with short text first, then show the diagram, then add reading hints, why it may be effective, and the applicable conditions. Do not restate roles, steps, and relations that the diagram already makes clear item by item; unexplained reasons, necessary background, and key conditions absent from the diagram must still be explained.
++ Clearly label each diagram's identity: an original figure from the paper, a schematic redrawn from the original text, or a pedagogical hypothetical figure. Attach the actually read source location near original and redrawn figures; when redrawing, state the simplifications that affect understanding, and do not add unconfirmed roles, steps, relations, or values. Pedagogical hypothetical figures must not pose as the paper's implementation or results, nor serve as evidence of effectiveness.
++ When you have only the abstract or fragments, diagrams may express only the relations the material supports, and you must not invent a complete process from a technical name. General concepts may be drawn separately as a pedagogical illustration, explicitly stating that it does not represent this paper's specific implementation. Theoretical papers may diagram the relation between conditions and conclusions, and surveys may diagram a classification structure, without forcing a system flow.
++ Prefer letting the reader see the diagram directly: for Mermaid use a diagram code block the client supports, for SVG deliver a viewable image or file, and do not treat a large block of SVG source as a diagram in the report. Preview when the available tooling supports it, and check text, connectors, cropping, and layout; when you have not previewed, do not claim rendering has been verified. When the current environment cannot display a format, switch to a displayable format; when none is available, state the limitation and provide a short textual substitute, and do not make installing tools a precondition for delivering the report.
 
-## 工作流程
+## Workflow
 
-### 1. 获取论文内容
+### 1. Obtain the Paper Content
 
-接受用户提供的 PDF, arXiv 页面, 论文全文文本或其他可读取的论文格式.
+Accept a PDF, arXiv page, full paper text, or another readable paper format provided by the user.
 
-+ 确认读取到的是学术论文或可识别的论文片段. 博客, 新闻或课程笔记等非论文输入应说明不适用并停止; 综述, 评测, 数据集及理论论文仍可处理, 按实际类型解释贡献证据.
-+ PDF 内容解析失败时, 明确向用户指出失败并停止, 不根据标题或常识猜测论文内容继续输出报告.
-+ 用户提供的是链接时, 先获取实际内容再进入阅读; 获取失败时如实报告, 不凭记忆补全.
-+ 只有摘要或部分章节时, 在报告开头标明实际读取范围和判断限制, 仅解释材料支持的内容. 某一部分没有足够信息时在对应位置直说缺少什么, 不为填满模板补造方法, 实验, 证明或全文结论.
++ Confirm that what was read is an academic paper or a recognizable paper fragment. For non-paper inputs such as blog posts, news, or course notes, state that this skill does not apply and stop; surveys, evaluations, datasets, and theoretical papers can still be handled, with contribution evidence explained according to the actual type.
++ When PDF content parsing fails, clearly report the failure to the user and stop; do not continue producing a report by guessing the paper's content from the title or common knowledge.
++ When the user provides a link, fetch the actual content before starting to read; when fetching fails, report it truthfully and do not fill in from memory.
++ When only the abstract or some sections are available, state at the start of the report the actual range read and the resulting limits on judgment, and explain only what the material supports. When a part lacks enough information, say plainly at that spot what is missing, and do not invent methods, experiments, proofs, or full-text conclusions just to fill the template.
 
-### 2. 按优先级阅读
+### 2. Read in Priority Order
 
-按以下顺序优先阅读:
+Read in the following order of priority:
 
-1. 标题与摘要.
-2. 引言与作者列出的贡献.
-3. 展示方法全貌, 系统结构或处理流程的主要图示.
-4. 主要实验表格和结果图; 非实验型论文则读主要命题, 成立条件或综述的组织方式.
-5. 结论, 讨论与限制.
-6. 必要时浏览章节标题, 补读理解核心机制或关键条件所需的段落.
+1. Title and abstract.
+2. Introduction and the contributions the authors list.
+3. The main figures that present the overall method, system structure, or processing flow.
+4. The main experiment tables and result figures; for non-experimental papers, read the main propositions, their conditions of validity, or how the survey is organized.
+5. Conclusion, discussion, and limitations.
+6. When necessary, skim section headings and read the paragraphs needed to understand the core mechanism or key conditions.
 
-不要只因摘要出现了某种技术名称, 就自认为已经理解方法. 主线存在缺口时回到原文补读; 仍无法确认的地方如实保留. 第一遍不展开数学推导, 完整证明, 算法实现, 全部附录或实验配置审计.
+Do not assume you already understand the method just because a technical name appears in the abstract. When the main thread has gaps, go back to the original text and read further; keep unconfirmed points as they are, stated as such. The first pass does not expand mathematical derivations, complete proofs, algorithm implementations, all appendices, or audits of experimental configurations.
 
-### 3. 理清论文主线
+### 3. Clarify the Paper's Main Thread
 
-先在同一个场景或研究问题中理清以下关系, 再组织报告. 无法回答的部分标明缺口:
+First clarify the following relations within the same scenario or research question, then organize the report. Mark gaps for parts you cannot answer:
 
-1. **概览**: 用日常语言说明论文研究什么, 大致如何解决, 有什么主要进展.
-2. **问题**: 具体困难是什么, 谁会关心, 以前怎么处理, 作者认为哪里不够好?
-3. **方法**: 作者做了什么, 步骤如何衔接, 为什么这些改变可能解决困难?
-4. **贡献**: 相比原有工作改变了什么, 这属于新思路, 实现, 数据, 评测方式, 理论结果还是实证发现? 已读证据支持什么进展, 又有哪些条件或未核实的部分?
+1. **概览** (Overview): explain in everyday language what the paper studies, roughly how it solves it, and what the main progress is.
+2. **问题** (Problem): what the concrete difficulty is, who cares, how it was handled before, and where the authors consider the previous handling insufficient.
+3. **方法** (Method): what the authors did, how the steps connect, and why these changes might resolve the difficulty.
+4. **贡献** (Contribution): what changed compared with prior work, and is that a new idea, implementation, data, evaluation approach, theoretical result, or empirical finding? What progress does the read evidence support, and what conditions or unverified parts remain?
 
-### 4. 生成报告
+### 4. Generate the Report
 
-生成前读取 [报告模板](references/report-format.md), 按"概览, 问题, 方法, 贡献"四个主要章节输出 `# 论文第一遍阅读 (Paper Snapshot)` 报告. 在相关讲解中就近说明证据和边界, 默认不单列章节. 模板规定各部分的内容和证据写法, 不要求每部分压缩成几句话.
+Before generating, read the [report template](references/report-format.md), and output a `# 论文第一遍阅读 (Paper Snapshot)` report in the four main sections `概览` (Overview), `问题` (Problem), `方法` (Method), and `贡献` (Contribution). The report body must be written in Simplified Chinese. Explain evidence and boundaries near the relevant explanation, and by default do not list them as a separate section. The template specifies the content and evidence style of each part, and does not require compressing each part into a few sentences.
 
-+ 先识别主线中适合图示的流程, 结构, 对比或空间关系, 按图文规则选择表达方式. 让每张图承担对应的解释任务, 不先写完整长文再额外堆图; 概览与后文不重复画同一关系.
-+ 将重要图表放在对应的讲解中, 说明应该看哪里, 读到了什么, 为什么与当前问题有关.
-+ 关键判断就近附实际读取到的章节, 页码, 图表或命题定位, 无法定位时说明. 不伪造编号, 不把摘要中的主张当作已检查过的全文证据.
-+ 用户提供研究目标时, 在四个主要章节的相关讲解中结合目标判断, 不猜测其专业, 项目或毕设方向. 默认不提供后续阅读建议; 仅在用户明确要求时, 根据其用途附简短建议, 只指向已确认的阅读位置, 仅有摘要时说明还需获取什么.
++ First identify the processes, structures, comparisons, or spatial relations in the main thread that suit a diagram, and choose the form of expression per the diagram rules. Let each diagram carry its own explanatory task; do not write the full long text first and then pile on extra diagrams, and do not draw the same relation again in the overview and later sections.
++ Place important figures and tables in the corresponding explanation, stating where to look, what was read from them, and why they relate to the current question.
++ Attach the actually read section, page, figure, table, or proposition location near key judgments, and explain when you cannot locate one. Do not fabricate numbers, and do not treat a claim from the abstract as full-text evidence you have checked.
++ When the user provides a research goal, judge against that goal in the relevant explanations of the four main sections, without guessing their major, project, or thesis direction. By default do not give follow-up reading suggestions; only when the user explicitly asks, attach brief suggestions based on their purpose, pointing only to confirmed reading locations, and when only the abstract is available, state what else needs to be obtained.
 
-### 5. 检查读者能否复述
+### 5. Check Whether the Reader Can Retell It
 
-+ 逐段和逐图检查关键概念是否已经解释, 解释是否又引入了陌生概念, 方法到效果之间是否缺少原因. 有缺口时先补解释, 不是仅替换成中文术语.
-+ 检查图是否真正替代了冗长的关系描述, 正文是否逐节点复述, 是否因压缩文字漏掉原因或条件. 简化重复内容, 保留理解主线必需的信息.
-+ 核对图的来源身份, 箭头含义和关键条件, 确认没有补造论文细节, 数据或证据定位; 检查展示是否可用, 不可用时提供前述替代说明.
-+ 检查是否只剩"提高安全性", "提升性能", "采用先进技术"等说法. 改为具体说明保护了谁的什么信息, 减少了哪一步的时间或错误, 或改变了哪种条件下的结果.
-+ 检查类比能否对应实际机制, 是否暗中增加了可信第三方, 免费计算或其他原文没有的条件. 会误导就修正, 限定或移除.
-+ 检查读者能否沿着场景说清问题, 做法, 贡献, 依据与限制. 为此需要的背景应在正文中补足; 只有深入推导或实现才需要的知识不在第一遍展开.
++ Check paragraph by paragraph and diagram by diagram whether key concepts have been explained, whether explanations introduce further unfamiliar concepts, and whether a reason is missing between the method and the effect. When a gap exists, add the explanation first rather than merely swapping in a Chinese term.
++ Check whether diagrams genuinely replace lengthy relational descriptions, whether the body restates the diagram node by node, and whether compression dropped reasons or conditions. Simplify duplicated content while keeping the information needed to understand the main thread.
++ Verify each diagram's source identity, arrow meaning, and key conditions, confirm no paper details, data, or evidence locations were invented; check whether display works, and when it does not, provide the substitute explanation described above.
++ Check whether only statements such as "提高安全性" (improves safety), "提升性能" (boosts performance), or "采用先进技术" (adopts advanced technology) remain. Replace them with concrete statements about whose what information is protected, which step's time or error is reduced, or which condition's result changes.
++ Check whether the analogy maps to the actual mechanism and whether it quietly adds a trusted third party, free computation, or other conditions absent from the original text. If it misleads, correct, qualify, or remove it.
++ Check whether the reader can explain, following the scenario, the problem, approach, contribution, evidence, and limitations. Background needed for this should be supplied in the body; knowledge needed only for deep derivations or implementation is not expanded in the first pass.
 
-## 操作边界
+## Operating Boundaries
 
-+ 不逐段摘要, 不罗列论文中出现的全部术语, 不将第一遍变成完整证明, 实现教程或实验审计.
-+ 不为凑限制而挑毛病, 只记录原文明示或当前证据可以支持的问题. 没有读到证据, 不等于方法已经被证明无效.
++ Do not summarize paragraph by paragraph, do not list every term that appears in the paper, and do not turn the first pass into a complete proof, an implementation tutorial, or an experiment audit.
++ Do not hunt for flaws merely to fill a quota; record only problems that the original text states explicitly or that the current evidence can support. Not having read evidence does not mean the method has been proven ineffective.

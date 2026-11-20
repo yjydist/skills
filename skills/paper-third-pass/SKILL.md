@@ -3,82 +3,82 @@ name: paper-third-pass
 description: Conduct a third-pass deep reading of an academic paper by reconstructing its methods, evidence, mathematical derivations, and optional code implementation, producing either a full 20-section report or a selective report focused on specific questions with unchecked scope explicitly noted. Use when the user needs deep verification, reproduction planning, critical analysis, a selective deep dive into second-pass questions, or directly invokes this skill.
 ---
 
-# 论文第三遍阅读 (Paper Third Pass)
+# Paper Third Pass
 
-对一篇学术论文执行第三遍深度阅读: 终极目标不是生成更长的摘要, 而是让用户获得解释, 复现, 批判和扩展这篇论文的能力, 达到 "理解 -> 验证 -> 批判 -> 复现 -> 修改 -> 使用" 的程度. 核心工作是重建论文的完整逻辑链, 深入机制, 数学与实验三个层面, 并在有代码时用代码验证论文描述. 本 skill 可以接续 paper-second-pass, 也可以直接使用. 下列八个目标用于完整模式, 选择性模式只执行解决指定问题所需的部分.
+Perform a third-pass deep reading of an academic paper: the ultimate goal is not to produce a longer summary, but to give the user the ability to explain, reproduce, critique, and extend the paper, reaching the level of "understand -> verify -> critique -> reproduce -> modify -> use". The core work is to reconstruct the paper's complete logical chain, going deep into the mechanism, mathematics, and experiment levels, and to verify the paper's description with code when code is available. This skill can continue from paper-second-pass or be used directly. The eight goals below apply to the full mode; the selective mode executes only the parts needed to resolve the specified questions.
 
-## 前提条件
+## Prerequisites
 
-+ 运行时: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的运行时.
-+ 第三方依赖: 无. 检查: `true`; 以状态 0 退出表示本项没有需要安装或导入的包.
-+ 外部程序与认证: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的外部程序或认证. 读取 PDF, 获取链接内容与访问代码仓库的能力由执行工具提供, 不要求特定程序; 代码不可访问时按正文说明如实标注未检查.
-+ 检查命令按 POSIX shell (sh/bash) 编写. 以 `true` 作为检查命令的条目表示该项无要求, 在不支持 `true` 的 shell 中直接视为通过.
++ Runtime: none. Check: `true`; exiting with status 0 means there is no runtime to detect for this item.
++ Third-party dependencies: none. Check: `true`; exiting with status 0 means there are no packages to install or import for this item.
++ External programs and authentication: none. Check: `true`; exiting with status 0 means there are no external programs or authentication to detect for this item. The ability to read PDFs, fetch linked content, and access code repositories is provided by the execution tool and requires no specific program; when code is not accessible, mark it as unchecked per the body's instructions.
++ Check commands are written for a POSIX shell (sh/bash). An item whose check command is `true` means that item has no requirement; in a shell that does not support `true`, treat it as passing.
 
-## 核心原则
+## Core Principles
 
-+ 重建而非复述: 第三遍的价值在于从零重建论文的 problem, method 与 evidence 链条, 能独立推导和讲解, 而不是复述论文写了什么.
-+ 真正的分析而非描述: 在机制层面解释为什么这个设计能工作, 在数学层面弄清每个关键公式的含义与推导, 在实验层面判断证据是否真的支撑结论; 停留在 "论文做了什么" 的描述不算完成.
-+ 区分 essential mechanism, implementation choice, optimization trick, engineering convenience, historical convention: 每个设计判断它属于哪一类, 不把工程细节当成核心机制, 也不漏掉伪装成细节的关键设计.
-+ 四类信息措辞分离: author claim (作者声称), paper evidence (论文内证据), agent inference (自己的推断), speculation (推测). 重要判断必须标注属于哪一类, 不把推断写成论文内容.
-+ 缺信息时写 Unknown 或 Not specified, 不虚构 implementation details, 不为显得完整而填补不存在的细节.
-+ 有代码时用代码验证论文描述: 检查实现与论文公式和描述是否一致; 两者冲突时必须显式指出, 不默认任何一方正确.
-+ 不因有代码就跳过论文: 代码是验证手段, 不是替代品; 论文的动机, 假设与 claim 仍需从论文本身重建.
++ Reconstruct rather than restate: the value of the third pass is rebuilding the paper's problem, method, and evidence chain from scratch so you can derive and explain it independently, not restating what the paper says.
++ Real analysis rather than description: explain at the mechanism level why the design works, establish at the mathematical level what each key equation means and how it is derived, and judge at the experiment level whether the evidence really supports the conclusions; staying at "what the paper did" does not count as done.
++ Distinguish essential mechanism, implementation choice, optimization trick, engineering convenience, historical convention: decide which class every design belongs to, do not mistake engineering details for core mechanisms, and do not miss key designs disguised as details.
++ Separate the four kinds of information in wording: author claim, paper evidence, agent inference, speculation. Important judgments must state which class they belong to, and inference must never be written as paper content.
++ When information is missing, write Unknown or Not specified; do not fabricate implementation details and do not fill gaps with details that do not exist just to look complete.
++ When code is available, verify the paper's description with code: check whether the implementation matches the paper's equations and description; when the two conflict, state it explicitly and do not assume either side is correct.
++ Do not skip the paper because code exists: code is a verification tool, not a substitute; the paper's motivation, assumptions, and claims must still be reconstructed from the paper itself.
 
-## 工作流程
+## Workflow
 
-### 1. 获取输入与确认上下文
+### 1. Acquire Input and Confirm Context
 
-论文原文是必要输入, 接受 PDF, arXiv 页面或全文文本. 代码仓库是可选的验证材料, 不能单独替代论文. 只有前序报告或代码时, 先获取可明确对应的原文, 无法取得则请求补充. 链接内容获取失败时说明原因并停止; 非论文输入说明不适用并停止.
+The paper text is the required input; accept a PDF, an arXiv page, or full text. A code repository is optional verification material and cannot replace the paper on its own. With only a prior report or code, first obtain the paper text that clearly corresponds to it, and request it when it cannot be obtained. When fetching linked content fails, explain why and stop; for non-paper input, state that it is not applicable and stop.
 
-+ 论文内容解析失败时, 明确向用户指出失败并停止, 不根据标题或常识猜测论文内容继续输出报告.
-+ 用户提供第二遍报告 (Second-Pass Reading Report) 时, 以其为起点, 第三遍的优先级问题可直接继承其 Third-Pass Decision 一节; 但关键判断必须回原文验证, 不沿用未经验证的结论.
-+ 未提供第二遍报告时不强制先跑前两遍, 直接进入第三遍.
++ When parsing the paper's content fails, tell the user explicitly that it failed and stop; do not guess the paper's content from the title or common knowledge and keep producing a report.
++ When the user provides a second-pass report (Second-Pass Reading Report), start from it, and the third pass may inherit its priority questions directly from its Third-Pass Decision section; but key judgments must be verified against the original paper, and unverified conclusions must not be carried over.
++ When no second-pass report is provided, do not require running the first two passes first; proceed directly to the third pass.
 
-### 2. 选择深读模式
+### 2. Choose the Deep-Reading Mode
 
-+ 用户明确要求完整深读或限定问题时, 优先遵循该范围.
-+ 用户未指定范围, 且第二遍建议为 `SELECTIVE DEEP READ` 并列出具体问题时, 使用选择性模式.
-+ 其他情况默认完整模式. 用户明确要求选择性深读但没有可确定的问题时, 先询问关注点, 不擅自扩为完整阅读.
-+ 选择性模式读取 [选择性报告模板](references/selective-report-format.md), 按问题读取相关论文内容和必要上下文, 验证前序判断, 按需检查代码. 不要求执行全部八个目标或输出 20 节, 不将未检查的内容视为无问题.
++ When the user explicitly asks for a full deep read or limits the questions, follow that scope first.
++ When the user does not specify a scope and the second pass recommends `SELECTIVE DEEP READ` with concrete questions listed, use the selective mode.
++ In all other cases, use the full mode by default. When the user explicitly asks for a selective deep read but no determinable questions exist, ask for the focus first and do not expand it into a full reading on your own.
++ The selective mode reads the [selective report template](references/selective-report-format.md), reads the paper content relevant to the questions plus the necessary context, verifies prior judgments, and inspects code as needed. It does not require executing all eight goals or outputting 20 sections, and it does not treat unchecked content as problem-free.
 
-### 3. 完整范围阅读
+### 3. Full-Scope Reading
 
-完整模式按以下范围阅读, 范围大于第二遍:
+The full mode reads the following scope, which is wider than the second pass:
 
 1. Title, Abstract, Introduction
-2. Related Work (用于判断 novelty 与定位)
-3. Method / Approach 全部细节
-4. 全部关键 equations, 逐个弄清
-5. 全部 Algorithms
+2. Related Work (used to judge novelty and positioning)
+3. All details of Method / Approach
+4. All key equations, clarified one by one
+5. All Algorithms
 6. Experiments, Ablations, Analysis
 7. Limitations, Conclusion
 8. Relevant Appendix: implementation details, hyperparameters, dataset details
-9. 有代码仓库且可访问时, 检查核心实现: model definition, training loop, loss, preprocessing, evaluation, default config
+9. When a code repository exists and is accessible, inspect the core implementation: model definition, training loop, loss, preprocessing, evaluation, default config
 
-### 4. 完整模式的八个目标
+### 4. The Eight Goals of the Full Mode
 
-阅读完成后依次完成以下八个目标, 每个目标的产出写入报告对应小节:
+After reading, complete the following eight goals in order; each goal's output goes into the corresponding section of the report:
 
-+ **(a) 重建论文**: 沿链条重建完整逻辑链: problem -> formulation -> assumptions -> design requirements -> method -> justification -> implementation -> experiment design -> evidence -> limitations. 每个环节问: 论文为什么这样设计, 换一种设计会怎样.
-+ **(b) 机制理解**: 对每个关键设计回答六个问题: 它解决什么问题, 不用它会怎样, 为什么这样设计而不是别的方式, 与哪些已有设计相关, 它的代价是什么, 它是核心机制还是实现选择. 每个设计标注五分类: essential mechanism / implementation choice / optimization trick / engineering convenience / historical convention.
-+ **(c) 数学理解**: 对每个关键公式回答模板中的要素 (见报告模板第 5 节): formal meaning, intuition, derivation, assumptions, edge cases, 与核心 idea 的 connection. 标准公式说明来源和作用即可, 不逐行推导.
-+ **(d) 实验重建**: 对每个主要实验沿链条重建: claim -> hypothesis -> experimental design -> control -> metric -> result -> interpretation -> alternative explanation. 主动检查 confounders 与 cherry-picking: baseline 强度, 超参搜索是否对等, 指标是否只报有利项, seed 与方差是否报告.
-+ **(e) 复现蓝图**: 生成足以复现的蓝图: environment, data, model, training, evaluation, expected outputs, reproduction risks. 只填论文 (或代码) 中可靠且确定的内容, 缺失项明确列入 Missing information, 不猜测.
-+ **(f) 代码级理解**: 有代码时建立 paper concept -> code location 的映射, 只追核心 execution path (model definition, training loop, loss, evaluation), 不逐文件罗列. 无代码时如实说明, 不猜测代码结构.
-+ **(g) 批判性分析**: 从 novelty, correctness, evidence quality, generality, efficiency, reproducibility, hidden assumptions, missing experiments 八个维度批判; 每条批判绑定证据或推理, 不写空泛评价.
-+ **(h) 研究延伸**: 提出 3-7 个研究方向: simplification (能否更简单达到同样效果), extension, transfer (迁移到别的领域), combination (与哪些方法结合), failure-driven research (针对论文的失败模式设计研究). 每个方向给出 hypothesis 与最小验证实验; 必须从论文出发, 不做无边界的 brainstorm.
++ **(a) Reconstruct the paper**: rebuild the complete logical chain along: problem -> formulation -> assumptions -> design requirements -> method -> justification -> implementation -> experiment design -> evidence -> limitations. For each link ask: why did the paper design it this way, and what would happen with a different design.
++ **(b) Mechanism understanding**: for each key design answer six questions: what problem does it solve, what happens without it, why design it this way rather than another, which existing designs is it related to, what does it cost, and is it a core mechanism or an implementation choice. Tag each design with one of five classes: essential mechanism / implementation choice / optimization trick / engineering convenience / historical convention.
++ **(c) Mathematical understanding**: for each key equation cover the elements in the template (see section 5 of the report template): formal meaning, intuition, derivation, assumptions, edge cases, and the connection to the core idea. For standard equations, stating the source and role is enough; do not derive them line by line.
++ **(d) Experiment reconstruction**: for each main experiment rebuild along: claim -> hypothesis -> experimental design -> control -> metric -> result -> interpretation -> alternative explanation. Actively check confounders and cherry-picking: baseline strength, whether hyperparameter search is symmetric, whether metrics report only favorable items, and whether seeds and variance are reported.
++ **(e) Reproduction blueprint**: produce a blueprint sufficient for reproduction: environment, data, model, training, evaluation, expected outputs, reproduction risks. Fill in only what is reliable and definite in the paper (or code); list missing items explicitly under Missing information; do not guess.
++ **(f) Code-level understanding**: when code exists, build a paper concept -> code location mapping, tracing only the core execution path (model definition, training loop, loss, evaluation) rather than listing files one by one. When no code exists, state it honestly and do not guess the code structure.
++ **(g) Critical analysis**: critique across eight dimensions: novelty, correctness, evidence quality, generality, efficiency, reproducibility, hidden assumptions, missing experiments; bind every critique to evidence or reasoning and avoid vague evaluations.
++ **(h) Research extensions**: propose 3-7 research directions: simplification (can the same effect be achieved more simply), extension, transfer (to another field), combination (with which methods), failure-driven research (research designed around the paper's failure modes). Give each direction a hypothesis and a minimal verification experiment; it must start from the paper, with no unbounded brainstorm.
 
-### 5. 生成报告
+### 5. Generate the Report
 
-完整模式按照 [完整报告模板](references/report-format.md) 的 20 节结构输出 `# Deep Reading Report`. 选择性模式按照 [选择性报告模板](references/selective-report-format.md) 输出围绕问题的报告, 不补齐未研究的章节.
+The full mode outputs `# Deep Reading Report` following the 20-section structure of the [full report template](references/report-format.md). The selective mode outputs a report centered on the questions following the [selective report template](references/selective-report-format.md), without filling in unstudied sections.
 
-+ Evidence Index 的定位必须来自实际读取的内容, 严禁伪造; 无法定位的判断如实说明.
-+ 完整模式的代码不可用或未检查时, 在 Paper -> Code Mapping 一节写明: `Official implementation was not available / not inspected.`, 不猜测代码结构.
++ Evidence Index locations must come from content actually read; fabrication is strictly forbidden; judgments that cannot be located must say so.
++ In the full mode, when code is unavailable or unchecked, state it in the Paper -> Code Mapping section as: `Official implementation was not available / not inspected.` and do not guess the code structure.
 
-## 操作边界
+## Operating Boundaries
 
-+ 不把第三遍写成更长的摘要, 不复述前两遍报告的全部内容.
-+ 不逐段翻译论文.
-+ 不为显得完整而填补不存在的细节; 缺失的 implementation details 如实写 Unknown / Not specified.
-+ 不模拟具体 conference 的评分标准给出打分, 除非用户明确要求.
-+ 研究延伸必须从论文的具体内容出发, 每个方向给出可检验的 hypothesis.
++ Do not turn the third pass into a longer summary, and do not restate the entire first two reports.
++ Do not translate the paper paragraph by paragraph.
++ Do not fill gaps with details that do not exist just to look complete; write missing implementation details honestly as Unknown / Not specified.
++ Do not simulate a specific conference's scoring rubric to assign scores unless the user explicitly asks.
++ Research extensions must start from the paper's concrete content, and each direction must give a testable hypothesis.

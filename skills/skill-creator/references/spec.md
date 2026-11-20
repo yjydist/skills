@@ -1,12 +1,12 @@
-# Agent Skills 规范
+# Agent Skills Specification
 
-本文件汇总 [Agent Skills 规范](https://agentskills.io/specification) 定义的硬约束, 作为 skill-creator 创建和校验 skill 时的唯一规则来源.
+This file consolidates the hard constraints defined by the [Agent Skills specification](https://agentskills.io/specification) and serves as the single source of rules when skill-creator creates and validates a skill.
 
-标准只约束目录形状和 `SKILL.md` 的 frontmatter. 正文格式, 脚本语言, 加载时机, 调用方式和分发格式由各客户端自行决定, 不属于标准.
+The standard constrains only the directory shape and the `SKILL.md` frontmatter. Body format, script language, load timing, invocation method, and distribution format are decided by each client and are not part of the standard.
 
-## 目录结构
+## Directory Structure
 
-一个 skill 是一个目录, 至少包含 `SKILL.md`:
+A skill is a directory containing at least `SKILL.md`:
 
 ```text
 skill-name/
@@ -17,12 +17,12 @@ skill-name/
 `-- ...               # additional files or directories
 ```
 
-+ `SKILL.md` 是入口. 客户端在激活 skill 时读取完整正文.
-+ `scripts/`, `references/` 和 `assets/` 是标准推荐的约定目录, 不是必需的.
-+ 标准允许目录中出现其他文件或子目录. 它们是否被加载或执行取决于客户端.
-+ 目录名必须与 frontmatter 的 `name` 相同 (双方按 NFKC 归一化后比较).
++ `SKILL.md` is the entry point. Clients read the complete body when they activate the skill.
++ `scripts/`, `references/`, and `assets/` are convention directories recommended by the standard, not mandatory.
++ The standard allows other files or subdirectories in the directory. Whether they are loaded or executed depends on the client.
++ The directory name must equal the frontmatter `name` (compared after NFKC normalization on both sides).
 
-最小 `SKILL.md`:
+Minimal `SKILL.md`:
 
 ```markdown
 ---
@@ -30,62 +30,62 @@ name: skill-name
 description: Describe what this skill does and when to use it.
 ---
 
-## 前提条件
+## Prerequisites
 
-+ <运行时名称与最低版本>.
-  检查: `<可执行的版本检查命令>`
-+ <第三方依赖包; 无依赖时写 无>.
-  检查: `<可执行的依赖检查命令>`
-+ <外部程序与认证; 没有时写 无>.
-  检查: `<可执行的检查命令>`
++ <runtime name and minimum version>.
+  Check: `<executable version-check command>`
++ <third-party dependency packages; write "None" when there are none>.
+  Check: `<executable dependency-check command>`
++ <external programs and authentication; write "None" when there are none>.
+  Check: `<executable check command>`
 
-## 流程
+## Workflow
 
-1. 读取必要输入.
-2. 按步骤执行并输出结果.
+1. Read the required input.
+2. Execute the steps and produce the result.
 ```
 
-示例中的 `## 前提条件` 是本流程的强制项, 不是 Agent Skills 标准的要求: 标准只约束目录形状和 frontmatter, 最小示例保留该节是为了与下文要求一致. 新建或改进 skill 时按实际运行时, 依赖, 外部程序和认证填写, 不能删掉这一节, 也不要保留占位符交付.
+The section `## Prerequisites` is mandatory for this workflow, not an Agent Skills standard requirement: the standard constrains only the directory shape and the frontmatter, and the minimal example keeps that section to stay consistent with the requirements below. When creating or improving a skill, fill it in from the actual runtime, dependencies, external programs, and authentication; do not delete this section, and do not leave placeholders in a deliverable.
 
-## 运行前提
+## Runtime Prerequisites
 
-skill-creator 及其产出的 skill 用 `SKILL.md` 的 `## 前提条件` 一节声明整个 skill 所有执行路径需要的运行时, 最低版本, 第三方依赖, 外部程序和认证; 不能只列当前请求用到的项. 该要求适用于 skill-creator 自身, 以及本流程新建或改进的 skill; 未改动的既有 skill 不因本次规范更新而回溯强制补上该节, 但下次改进该 skill 时必须补上. 每个条目给出可执行的检查命令. 检查命令按目标平台书写; 平台不唯一时明确所用 shell, 并在需要时给出等价命令 (例如 POSIX shell (sh/bash) 与 Windows PowerShell). 命令的脚本自身路径按执行时所在目录书写; 命令指向 skill 内部其他文件或依赖目录时, 路径以 skill 目录为基准书写. 执行时脚本按自身位置解析 skill 内部路径, 不以当前工作目录作为 skill 内部路径的解析基准. 文档同时给出在 skill 目录内与其他目录下的正确写法. 已安装版本低于要求时按缺失处理.
+skill-creator and the skills it produces declare, in the `## Prerequisites` section of `SKILL.md`, the runtime, minimum version, third-party dependencies, external programs, and authentication required by all execution paths of the whole skill; listing only the items the current request uses is not enough. This requirement applies to skill-creator itself and to skills that this workflow creates or improves; an unmodified existing skill is not retroactively forced to add the section by this specification update, but the next improvement to that skill must add it. Every entry gives an executable check command. Write check commands for the target platform; when the platform is not unique, state the shell used and give equivalent commands where needed (for example POSIX shell (sh/bash) and Windows PowerShell). Write a command's own script path for the directory it is run from; when a command points to another file inside the skill or to a dependency directory, base the path on the skill directory. At runtime the script resolves skill-internal paths from its own location and does not use the current working directory as the base for skill-internal paths. Documents state the correct form both inside the skill directory and from other directories. Treat an installed version below the requirement as missing.
 
-需要安装第三方依赖时, 安装依赖所用的包管理器 (例如 `npm`) 同样属于外部程序, 必须列入 `## 前提条件` 并给出可执行的检查命令; 命令不存在时按缺失处理. 这是本流程对 skill 的要求, 不是 Agent Skills 标准对 skill 的强制项, 写作时不要把它表述为标准要求.
+When third-party dependencies must be installed, the package manager used for the installation (for example `npm`) is also an external program and must be listed in `## Prerequisites` with an executable check command; a missing command counts as missing. This is this workflow's requirement for skills, not a mandatory item of the Agent Skills standard, so do not present it as a standard requirement when writing.
 
-检查顺序: 运行时 → 版本比较 → 依赖目录 → 包可导入 → 外部程序与认证. 任一项不满足时停止执行, 不继续产出, 并按五段报告: 缺少项, 检测结果, 要求, 修复命令, 影响. 随后询问用户选择修复后继续, 授权降级或终止; 没有降级路径时只提供修复和终止. 用户未选择前不继续, 不默认降级.
+Check order: runtime → version comparison → dependency directory → packages importable → external programs and authentication. When any item is unmet, stop execution, do not continue producing, and report in five sections: 缺少项, 检测结果, 要求, 修复命令, 影响. Then ask the user to choose repair-then-continue, authorized degradation, or termination; when no degradation path exists, offer only repair and termination. Do not continue and do not degrade by default before the user chooses.
 
-第三方依赖只按 `## 前提条件` 列出的清单安装. skill 可以在自身目录创建依赖目录并按需安装, 但不能把 `package.json`, 锁文件或其他依赖清单提交到仓库. 依赖目录存在但包缺失时可以直接安装; 安装失败按前提缺失处理并报告原始错误. 修复命令执行成功后重新执行本节的全部前提检查 (运行时, 版本比较, 依赖目录, 包可导入, 外部程序与认证); 全部通过后才继续执行, 重新检查仍失败时按安装失败处理并重新阻断. 依赖目录以外的路径不被自动修改.
+Install third-party dependencies only from the list in `## Prerequisites`. A skill may create a dependency directory inside its own directory and install into it as needed, but it must not commit `package.json`, a lock file, or any other dependency manifest to the repository. When the dependency directory exists but packages are missing, install directly; when the installation fails, treat it as a missing prerequisite and report the original error. After the repair command succeeds, re-run every prerequisite check in this section (runtime, version comparison, dependency directory, packages importable, external programs and authentication); continue only after everything passes, and when the re-check still fails treat it as an installation failure and block again. Paths outside the dependency directory are not modified automatically.
 
-分发 skill 时排除 `node_modules` 等依赖目录, 不要把依赖目录打进分发产物; 使用者在目标环境按 `## 前提条件` 重新安装依赖, 不复制依赖目录代替安装.
+When distributing a skill, exclude dependency directories such as `node_modules` and do not ship the dependency directory in the distribution package; users reinstall dependencies in the target environment per `## Prerequisites` instead of copying the dependency directory in place of installation.
 
-## SKILL.md 格式
+## SKILL.md Format
 
-`SKILL.md` 由 YAML frontmatter 和其后的 Markdown 正文组成. frontmatter 以单独一行 `---` 开始, 以单独一行 `---` 结束.
+`SKILL.md` consists of YAML frontmatter followed by a Markdown body. The frontmatter starts with a `---` line on its own and ends with a `---` line on its own.
 
-### frontmatter 字段
+### frontmatter Fields
 
-| 字段 | 必填 | 约束 |
+| Field | Required | Constraint |
 | --- | --- | --- |
-| `name` | 是 | NFKC 归一化后 1-64 字符; 只含 Unicode 小写字母和数字, 以及连字符 `-`; 不以连字符开头或结尾; 不含连续连字符; 与父目录名在 NFKC 归一化后相同. |
-| `description` | 是 | 1-1024 字符; 非空; 使用 English 作为自然语言, 说明做什么和何时使用. |
-| `license` | 否 | 许可证名称, 或指向 skill 目录内许可证文件的引用. |
-| `compatibility` | 否 | 1-500 字符; 说明运行环境要求, 如目标产品, 系统包, 网络访问. |
-| `metadata` | 否 | 字符串键到字符串值的映射. |
-| `allowed-tools` | 否 | 空格分隔的工具名字符串; 实验性字段, 支持程度因客户端而异. |
+| `name` | yes | After NFKC normalization, 1-64 characters; only Unicode lowercase letters and digits, plus the hyphen `-`; does not start or end with a hyphen; contains no consecutive hyphens; equal to the parent directory name after NFKC normalization. |
+| `description` | yes | 1-1024 characters; non-empty; uses English as its natural language and states what the skill does and when to use it. |
+| `license` | no | A license name, or a reference to a license file inside the skill directory. |
+| `compatibility` | no | 1-500 characters; describes runtime environment requirements such as target products, system packages, and network access. |
+| `metadata` | no | A mapping from string keys to string values. |
+| `allowed-tools` | no | A space-separated string of tool names; an experimental field whose support varies by client. |
 
 ### name
 
-+ 按官方 `skills-ref` 参考实现, 校验前先去除首尾空白并做 NFKC 归一化; 其后所有检查和长度计数都针对这个结果.
-+ 去除首尾空白后必须满足本条下面的 Unicode 小写字母, 数字和连字符规则. 首尾空白只是被忽略, 不是放宽字符集: `name: " pdf-processing "` 归一化后为 `pdf-processing`, 合法; 但 `pdf processing` 去掉首尾空白后中间仍有空格, 仍属非法.
-+ 长度 1-64 字符, 按归一化后的字符计数, 不按字节.
-+ 只允许 Unicode 小写字母和数字, 以及连字符 `-`. 例如 `a-z`, `é`, `技能` 都合法; 采用兼容字符时以 NFKC 归一化后的结果判断.
-+ 必须全部为小写, 不能含大写字母.
-+ 不能以连字符开头或结尾.
-+ 不能出现连续连字符.
-+ 必须与父目录名在 NFKC 归一化后完全一致. 这样同一名称的 NFC 与 NFD 写法可以匹配同一目录. 父目录名只做 NFKC 归一化, 不执行 `name` 字段的去除首尾空白步骤, 因此目录名带首尾空白时视为不一致. 校验时使用解析后的实际目录名: 通过符号链接调用时, 比较目标是链接指向的目录名, 而不是链接名.
++ Following the official `skills-ref` reference implementation, strip leading and trailing whitespace and apply NFKC normalization before validating; every later check and length count applies to that result.
++ After stripping leading and trailing whitespace, the Unicode lowercase letter, digit, and hyphen rules below must hold. Stripping only ignores surrounding whitespace; it does not relax the character set: `name: " pdf-processing "` normalizes to `pdf-processing` and is valid, but `pdf processing` still contains a space in the middle after stripping and remains invalid.
++ Length 1-64 characters, counted in characters after normalization, not in bytes.
++ Only Unicode lowercase letters and digits, plus the hyphen `-`. For example `a-z`, `é`, and `技能` are all valid; with compatibility characters, judge by the NFKC-normalized result.
++ Everything must be lowercase; uppercase letters are not allowed.
++ Must not start or end with a hyphen.
++ Must not contain consecutive hyphens.
++ Must exactly match the parent directory name after NFKC normalization. This lets the NFC and NFD spellings of the same name match the same directory. The parent directory name is only NFKC-normalized and does not go through the `name` field's whitespace-stripping step, so a directory name with leading or trailing whitespace counts as a mismatch. Validation uses the resolved actual directory name: when invoked through a symbolic link, the comparison target is the directory name the link points to, not the link name.
 
-合法示例:
+Valid examples:
 
 ```yaml
 name: pdf-processing
@@ -94,45 +94,45 @@ name: 技能
 name: café
 ```
 
-非法示例:
+Invalid examples:
 
 ```yaml
-name: PDF-Processing   # 含大写字母
-name: -pdf             # 以连字符开头
-name: pdf--processing  # 含连续连字符
-name: pdf_processing   # 含下划线
-name: 技能!            # 含非字母数字字符
+name: PDF-Processing   # contains uppercase letters
+name: -pdf             # starts with a hyphen
+name: pdf--processing  # contains consecutive hyphens
+name: pdf_processing   # contains an underscore
+name: 技能!            # contains non-alphanumeric characters
 ```
 
 ### description
 
-+ 长度 1-1024 字符, 不能为空.
-+ 使用 English 作为自然语言, 说明 skill 做什么, 以及何时使用.
-+ 包含能帮助客户端识别相关任务的具体对象名, 动作和格式词; 即使目标用户的日常请求为中文或中英混用, `description` 仍以英文编写, 并将请求中的任务动作, 对象和交付物映射为对应的英文触发短语.
-+ 描述会进入客户端的 skill 列表, 是激活前唯一的匹配依据.
++ Length 1-1024 characters and must not be empty.
++ Uses English as its natural language and states what the skill does and when to use it.
++ Contains the specific object names, actions, and format words that help clients recognize relevant tasks; even when the target users' everyday requests are in Chinese or mixed Chinese and English, write `description` in English and map the task actions, objects, and deliverables in those requests to accurate English trigger phrases.
++ The description enters the client's skill list and is the only matching signal available before activation.
 
-合格示例:
+Valid example:
 
 ```yaml
 description: Extract text and tables from PDFs, fill forms, and merge documents. Use when working with PDF files, forms, or document extraction requests.
 ```
 
-不合格示例:
+Invalid example:
 
 ```yaml
 description: Helps with PDFs.
 ```
 
-不合格示例只有领域, 没有具体动作和触发语境.
+The invalid example names only a domain, with no specific action or trigger context.
 
 ### license
 
-+ 可选.
-+ 写许可证名称, 或指向 skill 目录内的许可证文件.
-+ 标准没有规定长度和固定取值.
-+ 建议保持简短.
++ Optional.
++ Write a license name, or point to a license file inside the skill directory.
++ The standard defines neither a length nor fixed values.
++ Keep it short by default.
 
-示例:
+Example:
 
 ```yaml
 license: Apache-2.0
@@ -140,26 +140,26 @@ license: Apache-2.0
 
 ### compatibility
 
-+ 可选.
-+ 提供时长度 1-500 字符.
-+ 说明目标产品, 需要的系统包, 网络访问或其他环境前提.
-+ 大多数 skill 不需要此字段.
++ Optional.
++ Length 1-500 characters when provided.
++ Describes the target product, required system packages, network access, or other environment prerequisites.
++ Most skills do not need this field.
 
-示例:
+Example:
 
 ```yaml
-compatibility: 需要 Python 3.9+ 和 git.
+compatibility: Requires Python 3.9+ and git.
 ```
 
 ### metadata
 
-+ 可选.
-+ 必须是映射, 键和值都是字符串.
-+ 标准允许客户端用此字段存放额外属性.
-+ 键名建议保持唯一, 避免与其他 skill 或客户端冲突.
-+ 未加引号的数字和布尔值会被 YAML 解析为非字符串, 必要时加引号.
++ Optional.
++ Must be a mapping whose keys and values are both strings.
++ The standard lets clients store extra properties in this field.
++ Keep key names unique by default to avoid conflicts with other skills or clients.
++ Unquoted numbers and booleans are parsed by YAML as non-strings; quote them when necessary.
 
-示例:
+Example:
 
 ```yaml
 metadata:
@@ -169,140 +169,140 @@ metadata:
 
 ### allowed-tools
 
-+ 可选.
-+ 必须是空格分隔的字符串, 不是列表.
-+ 表示 skill 可以预先获准使用的工具.
-+ 这是实验性字段, 不同客户端的支持程度不同; 不能假设所有客户端都会执行该声明.
++ Optional.
++ Must be a space-separated string, not a list.
++ Declares the tools the skill may be pre-authorized to use.
++ This is an experimental field with differing support across clients; do not assume every client honors the declaration.
 
-示例:
+Example:
 
 ```yaml
 allowed-tools: Bash(git:*) Read
 ```
 
-### 非标准字段
+### Non-standard Fields
 
-标准没有定义上述六个字段之外的 frontmatter 字段. 客户端可能忽略不认识的字段, 也可能自行解释. 因此:
+The standard defines no frontmatter fields beyond the six above. Clients may ignore fields they do not recognize, or may interpret them on their own. Therefore:
 
-+ 非标准字段不能作为 skill 正确运行的前提.
-+ 依赖非标准字段时, 必须标注适用的客户端, 并提供不依赖该字段的替代做法.
-+ `scripts/validate_skill.mjs` 把非标准字段列为警告, 严格模式下视为错误.
++ A non-standard field cannot be a precondition for the skill to run correctly.
++ When relying on a non-standard field, mark the applicable client and provide an alternative that does not depend on it.
++ `scripts/validate_skill.mjs` reports non-standard fields as warnings and treats them as errors in strict mode.
 
-### 正文
+### Body
 
-+ frontmatter 之后是 Markdown 正文, 标准不限制正文格式.
-+ 客户端激活 skill 时会加载完整正文.
++ The Markdown body follows the frontmatter; the standard does not constrain its format.
++ Clients load the complete body when they activate the skill.
 
-## 渐进披露
+## Progressive Disclosure
 
-标准建议按三层组织内容:
+The standard recommends organizing content in three layers:
 
-1. metadata: `name` 和 `description`, 启动时加载, 约 100 token.
-2. instructions: `SKILL.md` 正文, 激活时加载, 建议少于 5000 token.
-3. resources: `scripts/`, `references/` 和 `assets/` 中的文件, 按需加载.
+1. metadata: `name` and `description`, loaded at startup, about 100 tokens.
+2. instructions: the `SKILL.md` body, loaded on activation, recommended under 5000 tokens.
+3. resources: files in `scripts/`, `references/`, and `assets/`, loaded on demand.
 
-`SKILL.md` 正文建议保持在 500 行以内. 超过时把细节移入参考文件或脚本.
+Keep the `SKILL.md` body within 500 lines by default. When it grows beyond that, move details into reference files or scripts.
 
-## 文件引用
+## File References
 
-Agent Skills 规范推荐的写法是相对 skill 根目录的路径. `scripts/validate_skill.mjs` 的引用检查以此为主: 先按 skill 根目录解析, 找不到再按链接所在文件目录解析.
+The Agent Skills specification recommends paths relative to the skill root. The reference check in `scripts/validate_skill.mjs` is primarily based on that: resolve against the skill root first, then against the directory of the file containing the link.
 
-这个回退是校验器的兼容行为, 不是标准要求: 按标准写的 skill 应只使用相对 skill 根目录的路径, 换成其他客户端时才能解析到同一目标. 两种写法都能通过本 skill 的校验器, 但只能按所在文件目录解析的链接会得到警告, 提示改为相对 skill 根目录. 绝对路径链接 (`/...`) 的目标必须真实存在: 目标不存在按本地链接目标不存在报错, 目标存在时才给可移植性警告. 解析后落在 skill 目录外的链接同样能通过校验, 但会得到可移植性警告.
+This fallback is a compatibility behavior of the validator, not a standard requirement: a skill written to the standard should use only paths relative to the skill root so that another client resolves the same target. Both forms pass this skill's validator, but a link that can only be resolved from its own file's directory gets a warning suggesting the skill-root-relative form. The target of an absolute-path link (`/...`) must really exist: a nonexistent target is reported as a local link target that does not exist, and only an existing target gets a portability warning. Links that resolve outside the skill directory also pass validation but get a portability warning.
 
-+ 在 `SKILL.md` 中引用时, 使用相对 skill 根目录的路径, 例如 `references/REFERENCE.md` 或 `scripts/extract.py`. `SKILL.md` 位于根目录, 相对所在文件和相对 skill 根目录在它上面指向同一位置.
-+ 在 `references/` 内的文件互相链接时, 标准写法仍是相对 skill 根目录: 链接同目录的 `b.md` 写 `references/b.md`, 链接 `scripts/extract.py` 写 `scripts/extract.py`. 相对所在文件目录的写法 (`b.md`, `../scripts/extract.py`) 只有本 skill 的校验器接受, 换客户端可能失效, 并且会触发警告.
-+ 不要使用以 `/` 开头的绝对路径链接, 不要使用 Windows 盘符 (如 `C:\work\demo.md`) 或 UNC 路径 (反斜杠形式如 `\\server\share\demo.md`, 正斜杠形式如 `//server/share/demo.md`), 也不要链接到 skill 目录外的文件: 它们在分发后无法解析到同一目标. 绝对路径链接的目标不存在时校验器直接报错 (按本地链接目标不存在处理), 目标存在时给可移植性警告; Windows 盘符或 UNC 路径一律给可移植性警告; 目录外链接给可移植性警告.
-+ 同一个链接只按一种基准书写, 不要混用两种基准.
-+ 从 `SKILL.md` 直接引用, 保持一层深度.
-+ 避免参考文件再引用其他参考文件, 形成多层链.
-+ 需要读取参考文件时, 在正文说明读取条件和用途.
++ When referencing from `SKILL.md`, use paths relative to the skill root, such as `references/REFERENCE.md` or `scripts/extract.py`. `SKILL.md` sits at the root, so relative to the file and relative to the skill root are the same location for it.
++ When files inside `references/` link to each other, the standard form is still relative to the skill root: link a sibling `b.md` as `references/b.md` and `scripts/extract.py` as `scripts/extract.py`. The file-relative forms (`b.md`, `../scripts/extract.py`) are accepted only by this skill's validator, may break in another client, and trigger a warning.
++ Do not use absolute-path links starting with `/`, Windows drive letters (such as `C:\work\demo.md`), or UNC paths (backslash form such as `\\server\share\demo.md`, forward-slash form such as `//server/share/demo.md`), and do not link to files outside the skill directory: after distribution they cannot resolve to the same target. A nonexistent absolute-path link target is a direct error (treated as a local link target that does not exist), an existing one gets a portability warning; Windows drive-letter or UNC paths always get a portability warning; out-of-directory links get a portability warning.
++ Write each link against exactly one base; do not mix the two bases.
++ Reference directly from `SKILL.md` and keep it one level deep.
++ Avoid reference files that reference further reference files, which creates multi-level chains.
++ When a reference file must be read, state the reading condition and purpose in the body.
 
-示例 (`SKILL.md` 中的写法):
+Example (the form used in `SKILL.md`):
 
 ```markdown
-需要完整字段表时读取 `references/spec.md`.
-生成文件后运行 `scripts/validate_skill.mjs`.
+Read `references/spec.md` when you need the full field table.
+Run `scripts/validate_skill.mjs` after generating a file.
 ```
 
-## 资源目录职责
+## Resource Directory Responsibilities
 
-| 目录 | 放什么 | 加载或执行方式 | 约束 |
+| Directory | What goes in it | How it is loaded or executed | Constraint |
 | --- | --- | --- | --- |
-| `scripts/` | 确定, 可重复执行的代码 | 由执行者运行, 不进入上下文 | 自包含或明确声明依赖; 错误信息可操作; 处理边界情况 |
-| `references/` | 按分支读取的文档, 规范, 模板说明 | 需要时读取 | 单个文件保持聚焦; 文件越小, 按需加载越省上下文 |
-| `assets/` | 进入产物的静态资源 | 通常由脚本读取, 不直接进入上下文 | 模板, 图片, 数据文件; 路径由脚本或正文明确引用 |
+| `scripts/` | Deterministic, repeatable code | Run by the executor, does not enter the context | Self-contained or explicitly declaring dependencies; actionable error messages; handles edge cases |
+| `references/` | Documents, specifications, and template descriptions read on some branches | Read when needed | Keep each file focused; smaller files save context when loaded on demand |
+| `assets/` | Static resources that enter the deliverable | Usually read by scripts, does not enter the context directly | Templates, images, and data files; paths referenced explicitly by a script or the body |
 
-脚本语言没有标准限制. 常见选择是 Python, Bash 和 JavaScript, 实际支持取决于客户端.
+Script languages are not restricted by the standard. Common choices are Python, Bash, and JavaScript; actual support depends on the client.
 
-## 标准字段与厂商扩展
+## Standard Fields and Vendor Extensions
 
-### 可移植的标准内容
+### Portable Standard Content
 
-+ frontmatter 的六个标准字段.
-+ 目录名与 `name` 一致.
-+ `SKILL.md` 加 `scripts/`, `references/`, `assets/` 的目录约定.
-+ 相对 skill 根目录的一层文件引用.
-+ Markdown 正文中的步骤和说明.
++ The six standard frontmatter fields.
++ A directory name matching `name`.
++ The `SKILL.md` plus `scripts/`, `references/`, `assets/` directory convention.
++ One-level file references relative to the skill root.
++ Steps and explanations in the Markdown body.
 
-只依赖这些内容时, skill 可以在不同客户端之间迁移.
+When a skill depends only on these, it can move between clients.
 
-### 常见厂商扩展
+### Common Vendor Extensions
 
-下表只说明差异, 不构成推荐用法. 具体客户端行为以目标客户端当前文档为准 (下表信息截至 2026-10).
+The table below describes differences only and is not a recommendation. Follow the target client's current documentation for its actual behavior (table information current as of 2026-10).
 
-| 来源 | 机制 | 其他客户端的行为 |
+| Source | Mechanism | Behavior in other clients |
 | --- | --- | --- |
-| Claude Code | 额外 frontmatter, 如 `disable-model-invocation`, `user-invocable`, `argument-hint`, `context`, `agent`, `hooks`, `model`, `disallowed-tools`, `shell` | 本地加载通常忽略不认识的字段, 因此不会得到相同的调用控制或执行行为; 但 claude.ai 上传, Skills API 和 `package_skill.py` 会拒绝标准外字段并报 `Unexpected key(s)`, 不能假设所有路径都忽略 |
-| Claude Code | `${CLAUDE_SKILL_DIR}` 等变量替换, `` !`command` `` 动态上下文注入 | 不会替换或执行, 文本可能原样出现 |
-| Codex 与 ChatGPT | 可选的 `agents/openai.yaml`, 包含界面元数据, 调用策略和工具依赖 | 忽略该文件, 界面和调用策略不生效 |
-| Claude Code, Codex, Vercel | plugin 或插件目录, marketplace manifest | 安装和分发方式不同, 不属于 Agent Skills 标准 |
-| 各客户端 | `allowed-tools` 的具体语法和权限语义 | 字段属于标准, 但支持程度和解释不同, 不能依赖统一的权限行为 |
+| Claude Code | Extra frontmatter such as `disable-model-invocation`, `user-invocable`, `argument-hint`, `context`, `agent`, `hooks`, `model`, `disallowed-tools`, `shell` | Local loading usually ignores unrecognized fields, so the same invocation control or execution behavior is not obtained; but claude.ai upload, the Skills API, and `package_skill.py` reject non-standard fields with `Unexpected key(s)`, so do not assume every path ignores them |
+| Claude Code | Variable substitution such as `${CLAUDE_SKILL_DIR}`, and dynamic context injection such as `` !`command` `` | Not substituted or executed; the text may appear verbatim |
+| Codex and ChatGPT | An optional `agents/openai.yaml` holding UI metadata, invocation policy, and tool dependencies | The file is ignored; UI and invocation policy have no effect |
+| Claude Code, Codex, Vercel | A plugin or plugin directory, and a marketplace manifest | Installation and distribution differ and are not part of the Agent Skills standard |
+| Various clients | The concrete syntax and permission semantics of `allowed-tools` | The field is standard, but support and interpretation differ, so uniform permission behavior cannot be relied on |
 
-使用厂商扩展时:
+When using vendor extensions:
 
-+ 核心流程必须只依赖标准内容.
-+ 在正文中标注扩展适用的客户端.
-+ 提供不使用该扩展时的替代步骤.
-+ 不把厂商的工具名, 元数据文件或调用方式写成通用规则.
-+ 不把"忽略"当作唯一行为: 部分上传或打包路径会直接拒绝未知字段, 使用前按目标分发路径验证.
++ The core workflow must depend only on standard content.
++ Mark the applicable client for the extension in the body.
++ Provide alternative steps for when the extension is unavailable.
++ Do not present a vendor's tool names, metadata files, or invocation method as a general rule.
++ Do not treat "ignored" as the only behavior: some upload or packaging paths reject unknown fields outright, so verify against the target distribution path before use.
 
-## 校验脚本覆盖的检查
+## Checks Covered by the Validation Script
 
-`## 前提条件` 一节的存在性与条目内容不在 `scripts/validate_skill.mjs` 的自动检查范围内, 必须人工核对; 该节是本流程的强制项, 不是 Agent Skills 标准的要求, 因此脚本输出 `校验通过.` 只表示标准约束通过, 不代表该节已满足.
+The presence and content of the `## Prerequisites` section are outside the automatic checks of `scripts/validate_skill.mjs` and must be confirmed manually; that section is mandatory for this workflow, not a requirement of the Agent Skills standard, so the script printing `校验通过.` only means the standard constraints pass and does not mean the section is satisfied.
 
-`scripts/validate_skill.mjs` 把标准的明确违规作为错误:
+`scripts/validate_skill.mjs` treats clear violations of the standard as errors:
 
-+ frontmatter 缺失或不可解析.
-+ `name` 缺失, 不是字符串, 长度或字符集不合法, 或与目录名不一致.
-+ `description` 缺失, 不是字符串, 为空或超长.
-+ `license`, `compatibility`, `metadata`, `allowed-tools` 的类型, 长度或空格分隔格式不合法. `allowed-tools` 是空格分隔的字符串, 含逗号, 分号或空格以外的空白字符 (如制表符) 即报错.
-+ 正文为空.
-+ `SKILL.md` 或 `references/` 下的 Markdown 参考文件 (`*.md`) 中的本地链接目标不存在, 包括以 `/` 开头的绝对路径链接指向不存在的目标. 本地链接先按 skill 根目录解析, 未找到再按链接所在文件目录解析. 解析路径前先对目标做 HTML 实体解码和百分号解码: 命名 HTML 实体按完整实体表解码 (`decode-named-character-reference`), 例如 `&sol;` 按 `/` 处理, `&amp;` 按 `&` 处理; 数字实体按码点解码, 无效码点 (NUL, 代理区 U+D800-U+DFFF, 超出 U+10FFFF) 按 U+FFFD 替换, 与 Python `html.unescape` 一致. 与 Python `html.unescape` 一致, legacy 命名实体 (如 `&amp`, `&lt`, `&gt`, `&quot`, `&nbsp`, `&copy`, `&reg` 等) 与数字实体 (如 `&#65`, `&#x41`) 允许省略结尾分号: 命名实体先按完整名称查找, 未命中时取最长的 legacy 名称前缀, 其余字符原样保留, 因此 `&ampb` 按 `&b` 处理, `&#65b` 按 `Ab` 处理; 非 legacy 名称省略分号时不解码 (如 `&hellip` 保留原文), 未知实体保留原文. `%20` 按空格处理, `%25` 按 `%` 处理, 其他百分号转义同理. 因此文件名含空格时链接写 `%20`, 含 `%` 时写 `%25`. 链接检查使用 CommonMark 解析: 覆盖 Markdown 链接与行内 HTML 属性, 跳过外部链接, 纯锚点, 行内代码, 围栏代码块, 缩进代码块, HTML 注释和原始 HTML 块中的内容; 原始 HTML 块内的链接不检查, 块外的链接照常检查. 同一行内指向同一目标的多条链接按 "行号 + 解码后的完整目标 (含片段与查询)" 去重, 只报告一次, 不同行或不同目标分别报告; 同一路径但片段或查询不同时分别报告. 链接标签回溯不设固定长度上限, 以空行或文本开头为终止. 行内 `<a href>` 与 `<img src>` 目标也按本地链接检查. 行内标签可以跨行 (只要 CommonMark 仍把整段识别为行内 HTML), 属性可以写在标签内的任意一行, 目标缺失按属性值所在行报告行号; 标签从标签名之后到 `>` 的总长有上限 (2048 字符), 超限时按普通文本处理, 避免未闭合的 `<a` 吞掉后文. 属性值内的换行按 HTML 规则处理: 引号内的换行属于属性值, 未加引号的值在换行等空白处结束. 反斜杠转义的 HTML 标签 (如 `\<a href="x">`) 在 CommonMark 中是字面文本, 不是标签, 因此不按链接检查. CommonMark 自动链接 (如 `<https://example.com>`) 与片段锚点 (`#...`) 不自动检查, 需要人工核对: 脚本不判断外部 URL 是否可达, 也不校对标题锚点是否存在. 纯锚点只跳过存在性检查, 其中的控制字符仍按下面的规则检查. 脚注标签 (`[^1]: ...`) 不按引用定义处理. 参考文件链接扫描只覆盖 `references/` 下不在隐藏文件或依赖目录中的 `.md` 文件; `references/` 下的其他文本文件 (如 `references/a.txt`) 中的链接不自动检查, 需要人工核对.
-+ 本地链接目标包含 NUL 或 Unicode Cc 类控制字符 (含 C0, DEL 与 C1). 检查对象是完整链接目标, 含 `#` 后的片段与 `?` 后的查询, 不因按路径解析而截断, 因此片段或查询中的控制字符同样报错; HTML 实体与百分号编码按与路径解析相同的顺序解码后再判断. 纯锚点与仅含查询的目标也检查, 不因跳过存在性检查而豁免; 外部链接仍不做控制字符检查: 带 scheme 的目标 (如 `http:`, `https:`) 与不构成 Windows UNC 路径的 `//` 开头目标都属外部链接; 正斜杠 UNC 形式 (`//host/share/...`) 不是外部链接, 与 Windows 盘符路径一样检查控制字符, 并按不可移植路径给出警告. 这类目标不进入文件系统调用, 直接报错并给出转义后的目标. 行内链接目标, 行内 HTML 属性目标与引用式定义目标 (`[标签]: 目标`) 都检查: 定义目标即使因控制字符未被 CommonMark 解析, 也按定义起始行起的原始文本扫描并报同样的错误, 该标签仍视为已定义, 因此引用它时不再报定义缺失; 脚注定义 (`[^1]: 目标`) 不是链接, 不检查. 原始文本扫描只把 `]` 前存在未转义 `[` 或 `![` 的目标视为行内链接, 普通文本中的闭括号后紧跟圆括号不算链接, 不检查. CommonMark 允许目标另起一行: 行内链接可在开括号 `(` 后换行一次, 引用式定义可在冒号后换行一次, 续行缩进可包含任意空格与制表符; 只允许一个换行, 目标本身仍须在同一行内写完. 这类跨行目标的控制字符错误按链接或定义的起始行报告, 不按目标所在的续行. 该回退只适用于目标行其余部分为空或只有合法标题; 目标后出现其他文本时该行不构成定义, 按定义不存在报错.
-+ 引用式链接定义不存在. 正文中 `[文本][标签]` 形式的引用式链接没有对应的 `[标签]: 目标` 定义时报错. 定义存在时其目标按上面的本地链接规则检查, 不重复报错. 与链接检查使用同一套屏蔽文本, 代码块和原始 HTML 块内的 `[文本][标签]` 不计; 空标签的折叠引用 (`[文本][]`) 和快捷引用 (`[标签]`) 不做存在性检查, 需要人工核对. 定义标签内允许反斜杠转义 (如 `[a\]b]: 目标`), 只有未转义的 `]` 才闭合标签. 定义可以写在同一行, 也可以把目标写在下一行; 列表项和块引用内的定义按 CommonMark 规则识别. 目标后可跟可选标题 (`"标题"`, `'标题'` 或 `(标题)`), 标题可以与目标同行或独占紧随的一行, 也可以在后续行闭合. 缺失定义只在 AST 未解析为链接的文本中扫描, 因此与 CommonMark 解析结果一致. 仍有三类写法不登记定义, 引用方会报 `引用式链接定义不存在`, 属于错误而不是警告, 人工核对无法消除, 需要改写: 紧跟普通正文行或列表项行的 `[标签]: 目标` (如 `Some text` 换行 `[标签]: real.md`) 是段落的惰性续行, 定义不能打断段落, 应把定义顶格放在块首, 即与上一段之间空一行, 或把它移到文档或章节开头. 列表项内容中相对列表项内容缩进 4 个空格的 `[文档]: 目标` 属于缩进代码, 应写成同行的 `- [文档]: 目标`, 或把定义移到列表之外顶格书写. `[标签]:` 之后紧跟 `---`, `===`, `==` 或 `# 标题` 这类块级标记时, 该行按 Setext 标题下划线, 分隔线或 ATX 标题处理, 不构成定义, 应把目标与标题写在同一行 (如 `[标签]: 目标 "标题"`), 不要依赖跨行的块级标记.
++ Missing or unparsable frontmatter.
++ `name` missing, not a string, invalid in length or character set, or inconsistent with the directory name.
++ `description` missing, not a string, empty, or too long.
++ Invalid type, length, or space-separated format for `license`, `compatibility`, `metadata`, or `allowed-tools`. `allowed-tools` is a space-separated string; a comma, semicolon, or whitespace character other than a space (such as a tab) is an error.
++ Empty body.
++ A local link target in `SKILL.md` or in a Markdown reference file (`*.md`) under `references/` that does not exist, including an absolute-path link starting with `/` that points to a nonexistent target. Local links resolve against the skill root first, then against the directory of the file containing the link. Before resolving a path, decode HTML entities and percent escapes in the target: named HTML entities are decoded using the full entity table (`decode-named-character-reference`), for example `&sol;` becomes `/` and `&amp;` becomes `&`; numeric entities are decoded by code point, and invalid code points (NUL, the surrogate range U+D800-U+DFFF, anything above U+10FFFF) are replaced with U+FFFD, consistent with Python `html.unescape`. As with Python `html.unescape`, legacy named entities (such as `&amp`, `&lt`, `&gt`, `&quot`, `&nbsp`, `&copy`, `&reg`) and numeric entities (such as `&#65`, `&#x41`) may omit the closing semicolon: a named entity is looked up by full name first, and when that fails the longest legacy name prefix is taken and the remaining characters are kept verbatim, so `&ampb` is treated as `&b` and `&#65b` as `Ab`; a non-legacy name without a semicolon is not decoded (for example `&hellip` is kept verbatim), and unknown entities are kept verbatim. `%20` becomes a space, `%25` becomes `%`, and other percent escapes work the same way. So write `%20` in a link when the filename contains a space and `%25` when it contains `%`. The link check uses CommonMark parsing: it covers Markdown links and inline HTML attributes and skips content in external links, pure anchors, inline code, fenced code blocks, indented code blocks, HTML comments, and raw HTML blocks; links inside raw HTML blocks are not checked, while links outside those blocks are checked as usual. Multiple links on the same line pointing to the same target are deduplicated by "line number plus the full decoded target (including fragment and query)" and reported once, while different lines or different targets are reported separately; the same path with a different fragment or query is reported separately. Link label backtracking has no fixed length limit and terminates at a blank line or the start of the text. Inline `<a href>` and `<img src>` targets are also checked as local links. An inline tag may span lines (as long as CommonMark still recognizes the whole span as inline HTML), attributes may appear on any line inside the tag, and a missing target is reported with the line number of the line holding the attribute value; the total length from after the tag name to `>` is capped (2048 characters), and beyond that the span is treated as ordinary text to stop an unclosed `<a` from swallowing the rest of the document. Newlines inside an attribute value follow HTML rules: a newline inside quotes belongs to the value, and an unquoted value ends at whitespace such as a newline. A backslash-escaped HTML tag (such as `\<a href="x">`) is literal text in CommonMark, not a tag, so it is not checked as a link. CommonMark autolinks (such as `<https://example.com>`) and fragment anchors (`#...`) are not checked automatically and need manual review: the script neither judges whether an external URL is reachable nor verifies that a heading anchor exists. A pure anchor skips only the existence check; control characters in it are still checked by the rule below. A footnote label (`[^1]: ...`) is not treated as a reference definition. The reference-file link scan covers only `.md` files under `references/` that are not in hidden files or dependency directories; links in other text files under `references/` (such as `references/a.txt`) are not checked automatically and need manual review.
++ A local link target containing NUL or a Unicode Cc control character (including C0, DEL, and C1). The check applies to the complete link target, including the fragment after `#` and the query after `?`, and is not truncated by path resolution, so control characters in a fragment or query are errors too; HTML entities and percent escapes are decoded in the same order as path resolution before judging. Pure anchors and targets containing only a query are checked as well and are not exempted by skipping the existence check; external links still get no control-character check: targets with a scheme (such as `http:`, `https:`) and `//`-prefixed targets that do not form a Windows UNC path are both external links, while a forward-slash UNC form (`//host/share/...`) is not an external link and is checked for control characters like a Windows drive-letter path, with a non-portable-path warning. Such targets never reach a filesystem call; they are reported directly as errors together with the escaped target. Inline link targets, inline HTML attribute targets, and reference definition targets (`[标签]: 目标`) are all checked: even when a definition target was not parsed by CommonMark because of control characters, it is still scanned as raw text from the definition's start line and the same error is reported, and the label still counts as defined, so a reference to it is not reported as a missing definition; a footnote definition (`[^1]: 目标`) is not a link and is not checked. Raw-text scanning treats only targets with an unescaped `[` or `![` before the `]` as inline links; a closing bracket immediately followed by a parenthesis in ordinary text is not a link and is not checked. CommonMark allows a target on the next line: an inline link may break once after the opening parenthesis `(`, a reference definition may break once after the colon, and continuation indentation may contain any spaces and tabs; only one newline is allowed and the target itself must still fit on one line. A control-character error for such a multi-line target is reported at the link's or definition's start line, not at the continuation line holding the target. That fallback applies only when the rest of the target line is empty or holds a valid title; other text after the target means the line is not a definition and the definition is reported as missing.
++ Missing reference link definitions. A reference link of the form `[文本][标签]` in the body with no corresponding `[标签]: 目标` definition is an error. When the definition exists, its target is checked by the local link rules above without a duplicate error. The same masked text is used as in the link check, so `[文本][标签]` inside code blocks and raw HTML blocks does not count; collapsed references with an empty label (`[文本][]`) and shortcut references (`[标签]`) get no existence check and need manual review. A definition label may contain backslash escapes (such as `[a\]b]: 目标`), and only an unescaped `]` closes the label. A definition may be written on one line or with the target on the next line; definitions inside list items and block quotes are recognized by CommonMark rules. An optional title may follow the target (`"标题"`, `'标题'`, or `(标题)`), on the same line, on its own line immediately after, or closed on a later line. Missing definitions are scanned only in text that the AST did not parse as a link, so the result matches CommonMark parsing. Three forms still do not register a definition and make the referring side report `引用式链接定义不存在`; these are errors rather than warnings, cannot be cleared by manual review, and must be rewritten: a `[标签]: 目标` immediately after an ordinary paragraph line or list-item line (such as `Some text` then a newline and `[标签]: real.md`) is a lazy continuation of the paragraph, and a definition cannot interrupt a paragraph, so place the definition flush at the start of a block, that is with a blank line between it and the previous paragraph, or move it to the start of the document or section. A `[文档]: 目标` inside list-item content indented 4 spaces relative to that content is indented code, so write it on the same line as `- [文档]: 目标`, or move the definition outside the list and flush left. When `[标签]:` is immediately followed by a block-level marker such as `---`, `===`, `==`, or `# 标题`, the line is treated as a Setext heading underline, a thematic break, or an ATX heading and does not form a definition, so write the target and title on the same line (for example `[标签]: 目标 "标题"`) and do not rely on a block-level marker on a separate line.
 
-脚本把可移植性和冗余问题作为警告:
+The script treats portability and redundancy problems as warnings:
 
-+ 非标准 frontmatter 字段.
-+ `scripts/` 或 `references/` 中未被 `SKILL.md` 直接引用或正文提到的文件. 只有 `SKILL.md` 自身的 Markdown 链接, 行内 HTML 链接和正文纯文本提及能豁免; 参考文件之间的链接 (含行内 HTML 链接) 不算, 只用于互引和链接存在性检查. 顶层文件, `assets/`, 隐藏文件, 依赖目录, `__pycache__` 目录与 `.pyc` 文件不检查: `assets/` 资源可能由脚本在运行时拼接路径, 顶层文件如 `LICENSE` 属于随 skill 分发的材料, 不是激活时加载的上下文, 依赖目录由安装命令生成, 不是源文件, `__pycache__` 与 `.pyc` 是本地 Python 解释器生成的字节码缓存, 也不是源文件. 依赖目录指路径中任一分量属于固定集合 `node_modules`, `vendor`, `third_party`, `venv`, `virtualenv`, `site-packages` 时跳过, 该集合是本校验器的约定, 不是 Agent Skills 标准要求; 集合之外的目录 (如 `references/custom/`) 仍按未引用文件检查.
-+ 例外: frontmatter `license` 的值整体指向 skill 目录内的现有文件时, 该文件视为已引用. 普通许可证名称(如 `MIT`, `Apache-2.0`)不受影响.
-+ 参考文件互相引用.
-+ 绝对路径链接 (`/...`, 不含 `//` 开头的目标: 构成 UNC 的按下面的 Windows 路径处理, 其余按外部链接跳过), 仅在目标存在时给出: 不可移植. 目标不存在时按上面的链接错误处理.
-+ Windows 盘符路径 (如 `C:\work\demo.md`) 或 UNC 路径 (反斜杠形式如 `\\server\share\demo.md`, 正斜杠形式如 `//server/share/demo.md`): 不可移植. 这类路径在其它平台上无法解析, 一律给警告, 不做目标存在性检查. 正斜杠 UNC 形式 (`//host/share/...`) 按 Windows UNC 路径处理, 不是外部链接; 带协议的外部链接 (如 `http://example.com/a.md`, `https://example.com/a.md`) 仍按外部链接跳过.
-+ 解析后落在 skill 目录外的链接: 不可移植.
-+ 链接路径大小写与磁盘不一致: 精确路径不存在, 但按大小写折叠能找到磁盘上的同名路径时, 按可移植性警告处理, 该目标仍视为已引用. 上述结论在 POSIX 文件系统上成立: 同一份文档在大小写敏感与不敏感文件系统上得到一致的结论. 在大小写不敏感的文件系统上, 解析可能先返回磁盘的规范大小写, 该警告可能不触发, 需要在目标平台人工核对; 路径分量大小写不一致在分发后可能失效.
-+ 参考文件中只能按所在文件目录解析的链接: 建议改为相对 skill 根目录. 两种基准都能解析时不给该警告; `SKILL.md` 内的链接不触发该警告.
-+ 正文超过 500 行.
++ Non-standard frontmatter fields.
++ Files in `scripts/` or `references/` that `SKILL.md` neither references directly nor mentions in the body. Only Markdown links, inline HTML links, and plain-text mentions in `SKILL.md` itself exempt a file; links between reference files (including inline HTML links) do not count and are used only for cross-referencing and link existence checks. Top-level files, `assets/`, hidden files, dependency directories, `__pycache__` directories, and `.pyc` files are not checked: `assets/` resources may have their paths assembled by scripts at runtime, top-level files such as `LICENSE` are material distributed with the skill rather than context loaded on activation, dependency directories are produced by an install command and are not source files, and `__pycache__` and `.pyc` are bytecode caches generated by a local Python interpreter, not source files. A dependency directory is one where any path component belongs to the fixed set `node_modules`, `vendor`, `third_party`, `venv`, `virtualenv`, `site-packages`; that set is this validator's convention, not a requirement of the Agent Skills standard, and directories outside the set (such as `references/custom/`) are still checked as unreferenced files.
++ Exception: when the frontmatter `license` value as a whole points to an existing file inside the skill directory, that file counts as referenced. Ordinary license names (such as `MIT`, `Apache-2.0`) are unaffected.
++ Reference files referencing each other.
++ Absolute-path links (`/...`, excluding targets that start with `//`: those forming a UNC path are handled by the Windows path rule below and the rest are skipped as external links), reported only when the target exists: non-portable. A nonexistent target is handled by the link error above.
++ Windows drive-letter paths (such as `C:\work\demo.md`) or UNC paths (backslash form such as `\\server\share\demo.md`, forward-slash form such as `//server/share/demo.md`): non-portable. Such paths cannot be resolved on other platforms, so they always get a warning and no target existence check. A forward-slash UNC form (`//host/share/...`) is treated as a Windows UNC path, not an external link; external links with a protocol (such as `http://example.com/a.md`, `https://example.com/a.md`) are still skipped as external links.
++ Links that resolve outside the skill directory: non-portable.
++ A link path whose case differs from the disk: when the exact path does not exist but a case-folded lookup finds a path with the same name on disk, report a portability warning and still treat the target as referenced. The conclusion above holds on POSIX filesystems: the same document reaches consistent conclusions on case-sensitive and case-insensitive filesystems. On a case-insensitive filesystem the resolution may return the disk's canonical case first and the warning may not trigger, so confirm manually on the target platform; a case mismatch in a path component may break after distribution.
++ Links in reference files that can only be resolved from their own file's directory: suggesting the skill-root-relative form. No warning is given when both bases resolve; links inside `SKILL.md` do not trigger this warning.
++ A body longer than 500 lines.
 
-对参考文件互引, 脚本检查 Markdown 链接与行内 HTML 链接形式; 正文中的纯文本提及不会触发警告, 需要人工核对.
+For cross-references between reference files, the script checks Markdown links and inline HTML link forms; plain-text mentions in the body do not trigger the warning and need manual review.
 
-frontmatter 使用 `yaml` 包按 YAML 1.2 core schema 解析, 支持该库接受的完整 YAML 语法. 与 PyYAML 的 YAML 1.1 行为不同:
+The frontmatter is parsed by the `yaml` package against the YAML 1.2 core schema, supporting the full YAML syntax that library accepts. This differs from PyYAML's YAML 1.1 behavior:
 
-+ `yes`, `no`, `on`, `off` 按字符串处理, 不再转换为布尔值; 形如日期的纯量按字符串处理, 不再转换为日期; 六十进制整数和浮点数不再识别. 这些差异只影响字段类型判断, 不是解析错误.
-+ 重复键按解析错误处理: 同一映射中键重复时 frontmatter 视为不可解析, 校验失败并以状态 1 退出. PyYAML 接受重复键并让后者覆盖前者, 不报错也不警告, 因此同一份 frontmatter 在 YAML 1.1 下能通过, 在本校验器中会报错.
-+ `<<` 合并键不再展开: YAML 1.2 core schema 不包含合并键, `<<` 按普通映射键处理, 其值不会被合并进所在映射. 因此 `metadata: {<<: *defaults}` 里的 `<<` 是值为映射的普通键, 本校验器报 `metadata.<< 的值必须是字符串` 并以状态 1 退出; PyYAML 按 YAML 1.1 展开合并, 同一份 frontmatter 在 1.1 下能通过. 需要共享或复用字段时显式写出每个键值, 不要使用 `<<`.
-+ 解析错误文案来自 `yaml` 库, 与 PyYAML 不同. 例如重复键报 `无法解析 frontmatter: Map keys must be unique`, 错误前缀和行号由本校验器补充, 冒号后的具体原因由库给出.
++ `yes`, `no`, `on`, and `off` are treated as strings and no longer converted to booleans; scalars that look like dates are treated as strings and no longer converted to dates; sexagesimal integers and floats are no longer recognized. These differences affect only field type judgment and are not parse errors.
++ Duplicate keys are treated as parse errors: when a key repeats in the same mapping, the frontmatter counts as unparsable, validation fails, and the process exits with status 1. PyYAML accepts duplicate keys and lets the later one override the earlier one without an error or warning, so the same frontmatter passes under YAML 1.1 but is an error in this validator.
++ The `<<` merge key is no longer expanded: the YAML 1.2 core schema does not include merge keys, so `<<` is treated as an ordinary mapping key and its value is not merged into the containing mapping. Therefore the `<<` in `metadata: {<<: *defaults}` is an ordinary key whose value is a mapping, and this validator reports `metadata.<< 的值必须是字符串` and exits with status 1; PyYAML expands the merge per YAML 1.1 and the same frontmatter passes under 1.1. When fields must be shared or reused, write every key and value explicitly instead of using `<<`.
++ Parse error messages come from the `yaml` library and differ from PyYAML. For example a duplicate key reports `无法解析 frontmatter: Map keys must be unique`; this validator supplies the error prefix and line number, while the library provides the specific reason after the colon.
 
-这是相对 YAML 1.1 的行为变化, 按新语义编写 frontmatter: 每个映射的键保持唯一, 不要依赖重复键的覆盖顺序; 不要使用 `<<` 合并键, 需要复用字段时显式写出; 也按 YAML 1.2 core schema 理解纯量类型. 使用 `--verbose` 时输出 `frontmatter 解析器: yaml <版本>`.
+These are behavior changes relative to YAML 1.1, so write frontmatter to the new semantics: keep the keys of each mapping unique and do not rely on the override order of duplicate keys; do not use `<<` merge keys and write reused fields explicitly; and read scalar types according to the YAML 1.2 core schema. With `--verbose` the output includes `frontmatter 解析器: yaml <版本>`.
 
-默认情况下警告不影响退出状态; `--strict` 把警告升级为错误.
+By default warnings do not affect the exit status; `--strict` promotes warnings to errors.

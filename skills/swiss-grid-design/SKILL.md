@@ -3,72 +3,72 @@ name: swiss-grid-design
 description: Create, refine, or review visual designs for web pages, apps, dashboards, posters, slides, and documents using Swiss International Style grids, restrained typography hierarchy, square corners, neutral palettes, a single accent color, and asymmetric balance. Use when the user requests Swiss International Style, strict grid layouts, restrained typography, or explicitly invokes this skill.
 ---
 
-# 瑞士网格设计
+# Swiss Grid Design
 
-用网格, 字体, 对齐和留白组织信息, 形成清晰, 理性, 克制的视觉系统. 不通过机械加入红色方块, Helvetica 或可见网格线来模拟历史海报.
+Organize information with grids, type, alignment, and whitespace to form a clear, rational, restrained visual system. Do not simulate historical posters by mechanically adding red squares, Helvetica, or visible grid lines.
 
-## 前提条件
+## Prerequisites
 
-+ 运行时: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的运行时.
-+ 第三方依赖: 无. 检查: `true`; 以状态 0 退出表示本项没有需要安装或导入的包.
-+ 外部程序与认证: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的外部程序或认证. 本 skill 只提供设计规则, 不附带字体, 图像素材或制作工具, 实际输出所用的工具依任务而定.
-+ 检查命令按 POSIX shell (sh/bash) 编写. 以 `true` 作为检查命令的条目表示该项无要求, 在不支持 `true` 的 shell 中直接视为通过.
++ Runtime: None. Check: `true`; exit status 0 means there is no runtime to detect for this item.
++ Third-party dependencies: None. Check: `true`; exit status 0 means there are no packages to install or import for this item.
++ External programs and authentication: None. Check: `true`; exit status 0 means there are no external programs or authentication to detect for this item. This skill only provides design rules and ships no fonts, image assets, or production tools; the tools used for the actual output depend on the task.
++ Check commands are written for a POSIX shell (sh/bash). An item whose check command is `true` means that item has no requirement; treat it as passing directly in shells that do not support `true`.
 
-## 适用与优先级
+## Applicability and Precedence
 
-+ 本 skill 指导视觉设计, 不替代任务所需的制作工具或交付格式. 根据用户要求输出作品, 实现, 设计方案或评审意见, 不默认只生成提示词.
-+ 先遵循用户的明确要求及其提供的品牌规范, 模板和现有设计系统. 修改现有作品时保留任务范围以外的内容和结构. 用户指定其他风格时, 不强行套用本风格.
-+ 下述视觉规则都是默认值. 品牌规范, 可读性, 交互语义, 数据辨识或媒介限制与默认值冲突时, 只调整必要部分. 对改变配色, 几何或布局等主要特征的例外, 在交付说明中简述原因.
++ This skill guides visual design; it does not replace the production tools or delivery format a task requires. Produce the work, implementation, design plan, or review feedback the user asks for; do not default to generating only a prompt.
++ Follow the user's explicit requirements and any brand guidelines, templates, and existing design systems they provide first. When modifying existing work, preserve content and structure outside the task scope. When the user specifies another style, do not force this style onto it.
++ The visual rules below are defaults. When brand guidelines, readability, interaction semantics, data legibility, or medium constraints conflict with a default, change only the necessary parts. For exceptions that alter major characteristics such as palette, geometry, or layout, briefly state the reason in the delivery notes.
 
-## 核心规则
+## Core Rules
 
-### 信息与网格
+### Information and Grid
 
-+ 先识别内容层级和阅读顺序, 再选择版式. 每个页面, 画面或主要内容区域应有可辨识的主焦点; 多页作品和长页面可以在不同区域形成各自的焦点, 无须共享唯一焦点.
-+ 让主要容器的起止边界和同层级内容共享对齐线. 内容可以跨列, 留白也可以占据整列. 不要求每个字形边缘都机械贴合网格, 允许文字, 图标和图形做小幅光学校正.
-+ 默认左对齐, 用大标题与小信息, 大图与留白等关系形成非对称平衡. 对比表格, 重复指标和并列选项可以等宽或对称, 不为追求非对称而破坏可比性和阅读顺序.
-+ 先用中性色确认层级, 再加入强调色. 非对称, 红色和大留白都必须服务于内容, 不为了风格而额外添加.
++ Identify the content hierarchy and reading order first, then choose the layout. Every page, screen, or primary content area should have a discernible main focus; multi-page works and long pages may form their own focus in different areas without sharing a single focus.
++ Make the start and end boundaries of primary containers and same-level content share alignment lines. Content may span columns, and whitespace may occupy a full column. Do not require every glyph edge to snap mechanically to the grid; small optical corrections for text, icons, and graphics are allowed.
++ Left-align by default, and create asymmetric balance through relationships such as large headings to small information and large images to whitespace. Comparison tables, repeated metrics, and parallel options may be equal-width or symmetric; do not break comparability and reading order just to pursue asymmetry.
++ Confirm hierarchy with neutral colors first, then add the accent color. Asymmetry, red, and large whitespace must all serve the content; do not add them purely for style.
 
-### 字体与间距
+### Typography and Spacing
 
-+ 默认使用一套无衬线字体体系, 主要字重为 400, 500, 700. 中西文回退字体可以组成同一体系, 不算作额外装饰字体. 等宽字体限于代码, 数字标识等确有需要的内容.
-+ 以字号, 字重, 位置和间距建立明显层级. 每个页面通常使用不超过 5 个主要文字层级, 长文档按语义需要增加. 字号差异应对应不同角色, 不堆叠难以辨别的近似层级.
-+ 同类组件共享间距值, 组间距离应大于组内距离. 数字界面以 8px 为间距基准, 4px 用于微调; 这不要求字高, 行高, 线宽和光学校正都为 8px 的倍数.
-+ 留白用于分组和突出重点. 内容拥挤时先调整分组, 布局和冗余信息, 不直接把所有文字缩小或删除必要内容.
++ Use one sans-serif type system by default, with 400, 500, and 700 as the primary weights. Latin and CJK fallback fonts may form one system and do not count as additional decorative fonts. Reserve monospace fonts for content that genuinely needs them, such as code and numeric identifiers.
++ Establish clear hierarchy through size, weight, position, and spacing. Each page usually uses no more than 5 primary text levels; long documents add levels as semantics require. Size differences should correspond to different roles; do not stack near-identical levels that are hard to distinguish.
++ Components of the same kind share spacing values, and the distance between groups should be greater than the distance within a group. Digital interfaces use 8px as the spacing base, with 4px for fine-tuning; this does not require glyph height, line height, stroke width, and optical corrections to all be multiples of 8px.
++ Use whitespace to group and emphasize. When content feels crowded, adjust grouping, layout, and redundant information first; do not simply shrink all text or delete necessary content.
 
-### 几何与组件
+### Geometry and Components
 
-+ 容器, 卡片, 按钮, 输入框和图片裁切默认方角, 即 `border-radius: 0`. 圆形可用于头像, 单选按钮, 状态点和具有圆形语义的图形. 小圆角, 胶囊或其他形状仅在品牌或控件识别确有需要时采用, 不作为默认装饰.
-+ 优先用留白, 字体层级, 分隔线和背景明度分区. 内容是独立对象, 整块可交互或需要明确边界时才使用卡片; 嵌套容器只有在表达真实层级时保留.
-+ 边框默认细线, 页面默认无阴影. 下拉菜单, 弹出层和对话框需要表达遮挡或层级时, 可以采用克制的中性阴影. 避免无信息作用的渐变, 发光, 毛玻璃和悬浮装饰.
-+ 主按钮使用高对比实色, 次按钮使用清晰边界或文本层级. 输入框保留标签, 可辨识边界和焦点指示; 不通过取消焦点样式获得简洁外观.
++ Containers, cards, buttons, inputs, and image crops are square-cornered by default, that is, `border-radius: 0`. Circles may be used for avatars, radio buttons, status dots, and shapes with circular semantics. Small radii, pills, and other shapes are used only when brand or control recognition genuinely needs them, not as default decoration.
++ Prefer whitespace, type hierarchy, dividers, and background lightness for separation. Use a card only when the content is an independent object, the whole block is interactive, or a clear boundary is needed; keep nested containers only when they express a real hierarchy.
++ Borders are thin lines by default, and pages have no shadow by default. Dropdowns, popovers, and dialogs may use a restrained neutral shadow when they need to express occlusion or layering. Avoid gradients, glows, frosted glass, and floating decoration that carry no information.
++ The primary button uses a high-contrast solid fill; secondary buttons use a clear boundary or text hierarchy. Inputs keep a label, a discernible boundary, and a focus indicator; do not achieve a clean look by removing focus styles.
 
-### 配色与素材
+### Color and Assets
 
-+ 界面和版式的基础配色默认黑, 白, 灰, 加一个红色强调色. 红色可以不用, 品牌色可以替换红色. 强调色用于当前重点或主要操作, 不大面积填充所有模块.
-+ 原始照片, 品牌标识和已有数据编码不受基础调色板强制限制. 不为统一风格擅自改色, 裁掉信息或改动图表中的数值和类别含义.
-+ 错误, 警告, 成功和数据类别可以采用必要的功能色. 同时提供文字, 符号, 线型或其他非颜色线索, 保持同一语义的编码一致. 不让强调色和错误色仅靠颜色表达不同含义.
-+ 图标用于识别和操作, 统一线宽与几何风格. 图片优先矩形, 与容器对齐; 裁切不得损失主题信息. 不为了填空而加入无关图标, 素材图或抽象背景.
++ The base palette for interfaces and layouts is black, white, and gray plus one red accent by default. The red may be omitted, and a brand color may replace it. Use the accent color for the current emphasis or primary action; do not fill every module with large areas of it.
++ Original photos, brand marks, and existing data encodings are not subject to the base palette as a hard constraint. Do not recolor them, crop away information, or change values and category meanings in charts just to unify the style.
++ Error, warning, success, and data categories may use necessary functional colors. Also provide text, symbols, line styles, or other non-color cues, and keep encoding consistent for the same meaning. Do not let the accent color and error color express different meanings through color alone.
++ Use icons for recognition and actions, with consistent stroke width and geometric style. Prefer rectangular images aligned to containers; crops must not lose subject information. Do not add irrelevant icons, stock images, or abstract backgrounds just to fill space.
 
-### 数据与动效
+### Data and Motion
 
-+ 表格的标签列左对齐, 数值列右对齐, 可用时使用等宽数字. 指标通过字号, 位置和分隔线分层, 不默认全部包装成大卡片.
-+ 图表优先中性色, 一个重点系列使用强调色, 标签能直接对应数据时优先直接标注. 多系列难以区分时, 先使用线型, 符号或分面; 仍影响辨识时允许有限的功能色及必要图例. 保留原始数据与既定编码.
-+ 动效只用于反馈, 状态切换和帮助理解空间关系. 采用短促的透明度或位移过渡, 尊重减少动态效果的系统偏好; 避免持续漂浮, 装饰性视差和反复闪烁.
++ In tables, left-align the label column, right-align the numeric column, and use tabular figures when available. Layer metrics through size, position, and dividers; do not default to wrapping everything in large cards.
++ Charts prefer neutral colors, with one emphasized series in the accent color, and direct labels when labels can map directly to data. When multiple series are hard to distinguish, use line styles, symbols, or faceting first; when legibility still suffers, limited functional colors and necessary legends are allowed. Preserve the original data and established encoding.
++ Use motion only for feedback, state transitions, and helping users understand spatial relationships. Use brief opacity or position transitions and respect the system's reduced-motion preference; avoid continuous floating, decorative parallax, and repeated flicker.
 
-## 执行流程
+## Workflow
 
-1. 确认媒介, 用户目标, 核心内容和必须遵循的现有规范. 保留原文的语言, 事实和数据. 只有缺失信息会实质改变结果时才询问, 常规视觉选择直接采用默认值.
-2. 建立阅读顺序和主焦点, 选择网格与文字角色. 没有既定参数或需要跨媒介适配时, 读取 [设计参考](references/design-guide.md) 中的相关章节; 生成下游提示词时读取其中的模板.
-3. 完成中性色结构, 再加入必要强调色, 素材, 状态和交互. 实现时复用既有组件和设计变量, 不因应用本 skill 重写无关部分.
-4. 按实际输出条件检查结果. 数字界面检查窄屏, 长文本, 键盘焦点和缩放; 静态作品按成品尺寸和观看距离检查. 只有设计说明或图像预览时, 明确区分已观察的问题与未验证的运行行为.
-5. 删除不承载信息, 识别或交互作用的元素, 不按固定比例删减. 修正问题后按用户要求交付, 简述影响整体风格的例外和实际验证结果.
+1. Confirm the medium, the user's goal, the core content, and any existing specifications that must be followed. Preserve the language, facts, and data of the source material. Ask only when missing information would materially change the result; adopt the defaults for routine visual choices.
+2. Establish reading order and main focus, and choose the grid and text roles. When no parameters are specified or cross-medium adaptation is needed, read the relevant sections of the [design reference](references/design-guide.md); when generating a downstream prompt, read the template there.
+3. Complete the neutral structure first, then add the necessary accent color, assets, states, and interactions. When implementing, reuse existing components and design tokens; do not rewrite unrelated parts just because you applied this skill.
+4. Check the result under the actual output conditions. For digital interfaces, check narrow screens, long text, keyboard focus, and zoom; for static work, check at the finished size and viewing distance. When only a design description or image preview is available, clearly separate observed problems from unverified runtime behavior.
+5. Remove elements that carry no information, recognition, or interaction, and do not cut by a fixed ratio. After fixing problems, deliver as the user requests, briefly describing exceptions that affect the overall style and the verification actually performed.
 
-## 交付前检查
+## Pre-Delivery Checks
 
-+ 主焦点和阅读顺序是否清楚, 主要容器是否共享对齐线?
-+ 字体与间距是否一致, 留白是否表达分组而非挤占必要内容?
-+ 方角和中性色是否仍是默认特征, 例外是否有具体功能依据?
-+ 图片与数据是否保留原意, 状态与系列是否能通过非颜色线索辨识?
-+ 数字界面是否满足 [设计参考](references/design-guide.md#数字界面的可读性与交互检查) 中适用的检查项, 静态作品是否在目标输出条件下可读?
-+ 装饰是否具有明确作用, 汇报是否只包含实际完成的验证?
++ Are the main focus and reading order clear, and do primary containers share alignment lines?
++ Are typography and spacing consistent, and does whitespace express grouping rather than crowd out necessary content?
++ Are square corners and neutral colors still the default characteristics, and do exceptions have a concrete functional basis?
++ Do images and data retain their original meaning, and can states and series be distinguished through non-color cues?
++ Do digital interfaces satisfy the applicable checks in the [design reference](references/design-guide.md#readability-and-interaction-checks-for-digital-interfaces), and are static works legible under the target output conditions?
++ Does decoration serve a clear purpose, and does the report contain only verification actually completed?

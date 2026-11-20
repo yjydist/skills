@@ -19,16 +19,16 @@ const DOCUMENTATION_FILES = [
 ];
 
 const REQUIRED_SKILL_SECTIONS = [
-  "适用与门槛",
-  "意图收集",
-  "内容去向",
-  "描述与触发",
-  "正文与自由度",
-  "脚手架与校验",
-  "验证",
-  "改进现有 skill",
-  "交付说明",
-  "操作边界",
+  "When to Create",
+  "Intent Gathering",
+  "Content Placement",
+  "Description and Triggers",
+  "Body and Degrees of Freedom",
+  "Scaffolding and Validation",
+  "Verification",
+  "Improving Existing Skills",
+  "Delivery Notes",
+  "Operating Boundaries",
 ];
 
 const HARD_CONSTRAINT_NUMBER_PATTERN = /(?<![0-9])(?:64|1024|500|5000)(?![0-9])/g;
@@ -106,7 +106,9 @@ function inlineCodeTokens(text) {
 }
 
 function declaredDependencyFragment(section, label) {
-  const match = section.match(/(?:npm 包|第三方依赖)\s+([\s\S]*?)安装在/u);
+  const match = section.match(
+    /(?:npm 包|第三方依赖|npm packages?|third-party dependencies?)\s+([\s\S]*?)(?:安装在|installed in)/u
+  );
   assert.ok(match, label + " 缺少声明第三方依赖包名的片段");
   return { fragment: match[0], names: inlineCodeTokens(match[1]) };
 }
@@ -269,7 +271,7 @@ test("SKILL.md 声明运行前提和阻断流程", () => {
     "utf8"
   );
   const body = skillBody(text);
-  assert.ok(levelTwoHeadings(body).includes("前提条件"));
+  assert.ok(levelTwoHeadings(body).includes("Prerequisites"));
   const textOnly = prose(body);
   for (const expected of [
     "Node.js 20",
@@ -278,55 +280,55 @@ test("SKILL.md 声明运行前提和阻断流程", () => {
     "mdast-util-from-markdown",
     "decode-named-character-reference",
     "缺少项, 检测结果, 要求, 修复命令, 影响",
-    "授权降级",
-    "重新执行",
-    "重新检查",
+    "authorized degradation",
+    "re-run",
+    "re-check",
   ]) {
     assert.ok(textOnly.includes(expected), expected);
   }
   assert.match(
     textOnly,
-    /修复命令执行成功后重新执行本节的全部前提检查/u,
+    /After the fix command succeeds, re-run every prerequisite check in this section/u,
     "缺少修复后重新执行前提检查的步骤"
   );
   assert.match(
     textOnly,
-    /\+ npm, 随 Node\.js 一起安装, 用于安装依赖\./u,
+    /\+ npm, installed with Node\.js, used to install dependencies\./u,
     "前提条件缺少 npm 作为安装依赖的外部程序"
   );
   assert.match(
     textOnly,
-    /检查: `npm -v`/u,
+    /Check: `npm -v`/u,
     "前提条件缺少 npm 的可执行检查命令"
   );
   assert.match(
     textOnly,
-    /无其他外部程序与认证要求\. 检查: `true`/u,
+    /No other external programs or authentication are required\. Check: `true`/u,
     "npm 之外的其余外部程序与认证必须保持为无, 并给出可执行的检查命令"
   );
   assert.match(
     textOnly,
-    /仍失败时按安装失败处理/u,
+    /If it still fails, treat it as an installation failure/u,
     "复检失败时缺少重新阻断的说明"
   );
   assert.match(
     textOnly,
-    /没有降级路径时只提供修复和终止/u,
+    /When no degradation path exists, offer only repair and termination/u,
     "缺少无降级路径时只提供修复和终止的规则"
   );
   assert.match(
     textOnly,
-    /用户未选择前不继续, 不默认降级/u,
+    /Do not continue and do not degrade by default before the user chooses/u,
     "缺少用户未选择前不继续且不默认降级的规则"
   );
   assert.match(
     textOnly,
-    /列出所有执行路径需要的/u,
+    /list .* required by all execution paths/u,
     "缺少把只在部分执行路径使用的依赖一并列入前提条件的规则"
   );
   assert.match(
     textOnly,
-    /未运行校验脚本时[\s\S]*?逐项列出实际核对项和结果/u,
+    /When the validation script is not run[\s\S]*?list each checked item and its result/u,
     "缺少未运行校验脚本时逐项列出实际核对项和结果的规则"
   );
   assert.match(body, /npm install --no-save --no-package-lock --prefix/u);
@@ -357,19 +359,19 @@ test("SKILL.md 每个前提条件条目都有检查命令", () => {
     path.join(ROOT, "skills/skill-creator/SKILL.md"),
     "utf8"
   );
-  const section = levelTwoSection(skillBody(text), "前提条件");
+  const section = levelTwoSection(skillBody(text), "Prerequisites");
   assert.ok(section, "缺少前提条件节");
   const entries = section
     .split(/\n(?=\+ )/u)
     .filter((entry) => entry.startsWith("+ "));
   const lastDeclaration = entries.findIndex((entry) =>
-    /^\+ 无其他外部程序与认证要求/u.test(entry)
+    /^\+ No other external programs or authentication are required/u.test(entry)
   );
   assert.ok(lastDeclaration >= 0, "缺少外部程序与认证条目");
   const declarations = entries.slice(0, lastDeclaration + 1);
   for (const entry of declarations) {
     const label = entry.split("\n", 1)[0];
-    const hasInlineCheck = /检查[^:\n]*: `[^`\n]+`/u.test(entry);
+    const hasInlineCheck = /Check[^:\n]*: `[^`\n]+`/u.test(entry);
     const hasFencedCheck = /```[^\n]*\n[\s\S]*?\bnode\b[\s\S]*?```/u.test(
       entry
     );
@@ -388,17 +390,17 @@ test("SKILL.md 声明前提条件在创建和改进流程中的要求", () => {
   const textOnly = prose(skillBody(text));
   assert.match(
     textOnly,
-    /新 skill 的 `SKILL\.md` 必须包含 `## 前提条件`[\s\S]*?缺少该节时不交付/u,
+    /A new skill's `SKILL\.md` must include `## Prerequisites`[\s\S]*?Do not deliver it without this section/u,
     "新 skill 缺少前提条件节时必须阻断交付"
   );
   assert.match(
     textOnly,
-    /现有 skill 缺少 `## 前提条件` 时补上[\s\S]*?不按当前请求裁剪/u,
+    /If an existing skill lacks `## Prerequisites`, add it[\s\S]*?do not trim it to the current request/u,
     "改进现有 skill 时必须补齐前提条件节, 且不按请求裁剪"
   );
   assert.match(
     textOnly,
-    /用户授权降级时, 记录缺少项, 跳过的步骤, 未验证项和对产物的影响/u,
+    /When the user authorizes degradation, record the missing items, skipped steps, unverified items, and impact on the deliverable/u,
     "交付说明缺少降级影响的记录要求"
   );
 });
@@ -408,19 +410,19 @@ test("最小 SKILL.md 示例包含前提条件节", () => {
     path.join(ROOT, "skills/skill-creator/references/spec.md"),
     "utf8"
   );
-  const match = text.match(/最小 `SKILL\.md`:\n\n```markdown\n([\s\S]*?)\n```/u);
+  const match = text.match(/Minimal `SKILL\.md`:\n\n```markdown\n([\s\S]*?)\n```/u);
   assert.ok(match, "缺少最小 SKILL.md 示例");
   const headings = levelTwoHeadings(match[1]);
-  assert.ok(headings.includes("前提条件"), "最小示例缺少前提条件节");
-  assert.ok(headings.includes("流程"), "最小示例缺少流程节");
+  assert.ok(headings.includes("Prerequisites"), "最小示例缺少前提条件节");
+  assert.ok(headings.includes("Workflow"), "最小示例缺少流程节");
   assert.ok(
-    headings.indexOf("前提条件") < headings.indexOf("流程"),
+    headings.indexOf("Prerequisites") < headings.indexOf("Workflow"),
     "最小示例的前提条件节应位于流程之前"
   );
-  assert.match(match[1], /检查: `[^`\n]+`/u, "前提条件条目缺少检查命令");
+  assert.match(match[1], /Check: `[^`\n]+`/u, "前提条件条目缺少检查命令");
   assert.match(
     prose(text),
-    /`## 前提条件` 是本流程的强制项/u,
+    /`## Prerequisites` is mandatory for this workflow/u,
     "缺少该节属于流程强制项而非标准要求的说明"
   );
 });
@@ -450,7 +452,7 @@ test("文档声明的依赖包名与依赖清单一致", () => {
     path.join(ROOT, "skills/skill-creator/SKILL.md"),
     "utf8"
   );
-  const skillSection = levelTwoSection(skillBody(skillText), "前提条件");
+  const skillSection = levelTwoSection(skillBody(skillText), "Prerequisites");
   assert.ok(skillSection, "缺少前提条件节");
   const skillDeclaration = declaredDependencyFragment(
     skillSection,
@@ -528,25 +530,45 @@ test("文档中的依赖检查命令可从对应目录执行", () => {
 });
 
 test("文档说明脚本路径仍随当前目录书写", () => {
-  const documents = [
-    path.join(ROOT, "skills/skill-creator/SKILL.md"),
-    path.join(ROOT, "docs/skill-creator.md"),
-  ];
-  for (const document of documents) {
-    const text = prose(fs.readFileSync(document, "utf8"));
-    assert.match(
-      text,
-      /在 skill 目录运行 `node scripts\/check_dependencies\.mjs`/u,
-      document
-    );
-    assert.match(
-      text,
-      /在仓库根目录运行 `node skills\/skill-creator\/scripts\/check_dependencies\.mjs`/u,
-      document
-    );
-    assert.match(text, /其他目录使用绝对路径/u, document);
-    assert.doesNotMatch(text, /任意目录/u, document);
-  }
+  const skillText = prose(
+    fs.readFileSync(path.join(ROOT, "skills/skill-creator/SKILL.md"), "utf8")
+  );
+  assert.match(
+    skillText,
+    /Run `node scripts\/check_dependencies\.mjs` from the skill directory/u,
+    "skills/skill-creator/SKILL.md"
+  );
+  assert.match(
+    skillText,
+    /run `node skills\/skill-creator\/scripts\/check_dependencies\.mjs` from the repository root/u,
+    "skills/skill-creator/SKILL.md"
+  );
+  assert.match(
+    skillText,
+    /from other directories, use an absolute path/u,
+    "skills/skill-creator/SKILL.md"
+  );
+  assert.doesNotMatch(
+    skillText,
+    /any directory/u,
+    "skills/skill-creator/SKILL.md"
+  );
+
+  const docsText = prose(
+    fs.readFileSync(path.join(ROOT, "docs/skill-creator.md"), "utf8")
+  );
+  assert.match(
+    docsText,
+    /在 skill 目录运行 `node scripts\/check_dependencies\.mjs`/u,
+    "docs/skill-creator.md"
+  );
+  assert.match(
+    docsText,
+    /在仓库根目录运行 `node skills\/skill-creator\/scripts\/check_dependencies\.mjs`/u,
+    "docs/skill-creator.md"
+  );
+  assert.match(docsText, /其他目录使用绝对路径/u, "docs/skill-creator.md");
+  assert.doesNotMatch(docsText, /任意目录/u, "docs/skill-creator.md");
 });
 
 test("SKILL.md 正文不复制硬约束数字和名称正则", () => {
@@ -627,9 +649,9 @@ test("文档中的相对链接锚点存在", () => {
   }
   for (const expected of [
     "README.md#skills-列表",
-    "skills/skill-creator/references/spec.md#目录结构",
-    "skills/skill-creator/references/spec.md#校验脚本覆盖的检查",
-    "skills/skill-creator/references/spec.md#运行前提",
+    "skills/skill-creator/references/spec.md#directory-structure",
+    "skills/skill-creator/references/spec.md#checks-covered-by-the-validation-script",
+    "skills/skill-creator/references/spec.md#runtime-prerequisites",
   ]) {
     assert.ok(checked.has(expected), expected);
   }

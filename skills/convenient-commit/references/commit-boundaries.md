@@ -1,67 +1,67 @@
-# 提交边界指南
+# Commit Boundary Guide
 
-处理混合改动, 边界难以判断或非交互环境下需要按改动块暂存时使用. 判断拆分是否降低理解成本, 同时保持每条提交的逻辑完整性.
+Use when handling mixed changes, when boundaries are hard to judge, or when hunk staging is needed in a non-interactive environment. Judge whether a split reduces the cost of understanding while keeping each commit logically complete.
 
-## 拆分与合并判断
+## Split or Merge
 
-| 判断 | 适用情况 | 处理 |
+| Decision | When it applies | Handling |
 | --- | --- | --- |
-| 拆分 | 存在可以分别说明, 验证和审查的独立目的 | 按目的分组, 再按依赖排序 |
-| 合并 | 片段没有独立意义, 或必须跨多条差异才能判断同一行为 | 保留完整变化及其必要配套 |
-| 保持 | 已是一条连贯的变化, 拆分只增加跳转和解释成本 | 保持当前边界, 不以行数或文件数要求继续拆分 |
+| Split | There are independent purposes that can be explained, validated and reviewed separately | Group by purpose, then order by dependency |
+| Merge | A fragment has no independent meaning, or the same behavior can only be judged across several diffs | Keep the complete change and its necessary companions |
+| Keep | It is already one coherent change and splitting only adds navigation and explanation cost | Keep the current boundary; do not keep splitting to satisfy a line-count or file-count requirement |
 
-审查每条提交时, 以它的父提交为上下文. 后续提交可以依赖已完成的准备工作, 不要求所有提交都能任意交换顺序或单独 `cherry-pick`. 前面的提交必须无需读取未来的修补就能理解和验证.
+When reviewing each commit, use its parent commit as context. Later commits may rely on completed preparation work; there is no requirement that every commit be arbitrarily reorderable or `cherry-pick`ed alone. Earlier commits must be understandable and verifiable without reading future repairs.
 
-纯重构或机械变更可以独立解释并验证时, 通常与行为变化分开. 为已有行为补充能够通过的特征测试, 也可以作为后续重构的准备提交. 只服务于当前实现的微小辅助函数或局部调整, 不必强行拆出.
+Pure refactors or mechanical changes that can be explained and validated independently are usually kept separate from behavior changes. Adding passing characterization tests for existing behavior can also serve as a preparation commit for a later refactor. Tiny helper functions or local adjustments that only serve the current implementation need not be split out forcibly.
 
-## 五类边界示例
+## Five Boundary Examples
 
-### 1. 修复一个边界条件
+### 1. Fixing One Boundary Condition
 
-修改边界判断, 更新受影响的调用点, 并加入回归测试.
+Change the boundary check, update the affected call sites, and add a regression test.
 
-保留一条提交. 实现与测试共同完成这次修复, 不因跨文件而拆开, 也不拆成修改条件与补测试两条相互补缺的提交.
+Keep one commit. The implementation and the test complete this fix together; do not split them just because they span files, and do not split them into a condition change and a test addition that patch each other up.
 
-### 2. 先重构, 再增加行为
+### 2. Refactor First, Then Add Behavior
 
-先提取重复解析逻辑, 保持行为不变且现有测试通过; 再支持新的输入格式并增加测试.
+First extract the duplicated parsing logic, keeping behavior unchanged and existing tests passing; then support the new input format and add tests.
 
-可以分为两条提交. 第一条完成可验证的重构, 第二条依赖它增加行为. 若提取只是新增行为的几行局部实现, 没有独立价值, 则保留在同一条提交.
+This may be two commits. The first completes a verifiable refactor and the second depends on it to add behavior. If the extraction is only a few local lines of the new behavior with no independent value, keep it in the same commit.
 
-### 3. 接口与调用方联动
+### 3. Interface and Caller Change Together
 
-修改接口字段, 同时更新类型, 调用方和相关测试.
+Change the interface field and update the types, callers and related tests at the same time.
 
-通常保留一条提交, 不按服务端, 类型和客户端机械拆分. 若存在各自可验证的向后兼容步骤, 可以先增加兼容支持, 再迁移调用方, 最后移除旧路径. 每一步都需保持完整, 不留下接口断裂的中间状态.
+Usually keep one commit and do not mechanically split it into server, types and client. If there are separately verifiable backward-compatibility steps, you may first add compatibility support, then migrate the callers, and finally remove the old path. Every step must stay complete and must not leave an intermediate state with a broken interface.
 
-### 4. 新功能夹带全文件格式化
+### 4. New Feature Carrying Whole-File Formatting
 
-新增缓存功能, 同时重新格式化整个模块.
+Add a cache feature and reformat the whole module at the same time.
 
-缓存逻辑与其测试放在一起. 将无关格式化留在工作区, 或在授权范围内单独提交, 保留用户原有改动. 少量直接服务于本次代码的格式调整无需另建提交. 无法可靠分离时重新检查方案, 不通过丢弃内容制造边界.
+Keep the cache logic and its tests together. Leave unrelated formatting in the working tree, or commit it separately within the authorized scope while preserving the user's existing changes. A small formatting adjustment that directly serves this code needs no separate commit. When it cannot be separated reliably, re-check the plan rather than manufacturing a boundary by discarding content.
 
-### 5. 一个较大的功能
+### 5. One Larger Feature
 
-先寻找各自成立且可验证的行为增量, 如先支持一种输入, 再扩展另一种输入.
+First look for behavior increments that each hold on their own and can be validated, for example supporting one input first and then extending to another.
 
-不按定义类型, 添加空实现, 接入调用和补测试机械拆分. 找不到合理的中间状态时, 保留完整变化并说明原因. 独立的配置, 文档或维护改动仍按其目的判断, 不因同属一个大任务就自动合并.
+Do not mechanically split into defining types, adding empty implementations, wiring up call sites and adding tests. When no reasonable intermediate state exists, keep the complete change and explain why. Independent configuration, documentation or maintenance changes are still judged by their own purpose and are not merged automatically just because they belong to the same large task.
 
-## 非交互环境下按改动块暂存
+## Non-Interactive Hunk Staging
 
-仅在已获提交或暂存授权, 且确认已有暂存内容的归属后使用. 补丁应用成功只说明能写入暂存区, 不代表提交边界完整或验证通过.
+Use only when committing or staging is already authorized and the ownership of existing staged content has been confirmed. A successful patch application only shows that it can be written into the index; it does not mean the commit boundary is complete or that validation passes.
 
-1. 使用 `git diff -- <路径>` 读取相对于当前暂存区的未暂存差异, 同时用 `git diff --cached -- <路径>` 确认已有暂存部分. 从真实差异中选择当前目的需要的改动块, 不凭记忆重写内容.
-2. 将选中的补丁写入仓库外的临时文件. 保留文件头, 上下文和正确的改动块行数. 拆分同一改动块时, 确保补丁基于当前暂存区, 且应用后的文件仍有完整意义.
-3. 阅读补丁内容, 确认没有夹带无关改动, 再检查并应用同一份补丁. 以下变量应指向实际创建的临时补丁文件, 并按顺序执行, 检查成功后才应用:
+1. Use `git diff -- <路径>` to read the unstaged diff relative to the current index, and also confirm the already staged part with `git diff --cached -- <路径>`. Choose the hunks the current purpose needs from the real diff and do not rewrite content from memory.
+2. Write the selected patch into a temporary file outside the repository. Keep the file header, context and correct hunk line counts. When splitting one hunk, make sure the patch is based on the current index and that the resulting file still has complete meaning.
+3. Read the patch content to confirm it carries no unrelated changes, then check and apply the same patch. The variables below should point to the temporary patch file actually created, and be executed in order, applying only after the check succeeds:
 
 ```bash
 git apply --cached --check -- "$commit_patch"
 git apply --cached -- "$commit_patch"
 ```
 
-4. 用 `git diff --cached -- <路径>` 和 `git diff -- <路径>` 分别核对选中与剩余内容, 再回到主流程检查完整暂存快照. 若暂存区在检查后发生变化, 重新生成并检查补丁.
+4. Verify the selected and the remaining content separately with `git diff --cached -- <路径>` and `git diff -- <路径>`, then return to the main workflow to check the full staged snapshot. If the index changes after the check, regenerate and check the patch.
 
-+ `git apply --cached` 只修改暂存区, 不会同步修改工作区文件. 不要去掉 `--cached` 后重试, 以免改动用户工作区.
-+ 检查失败时, 重新核对当前暂存区和补丁上下文, 不用强行应用或丢弃剩余改动来消除错误.
-+ 未跟踪文件不出现在普通 `git diff` 中. 整个文件属于当前提交时直接按路径暂存; 确需拆分时, 构造包含 `new file mode`, `--- /dev/null` 和正确目标路径的新文件补丁, 检查内容和文件模式. 不为获取差异而无差别标记全部未跟踪文件.
-+ 无关内容已被暂存时, 仅应用选中补丁并不能隔离它. 仍须遵守主流程对已有暂存内容的保护要求, 无法安全隔离时报告阻塞.
++ `git apply --cached` changes only the index and does not modify the working-tree files. Do not drop `--cached` and retry, or the user's working tree would be modified.
++ When the check fails, re-confirm the current index and the patch context; do not force-apply or discard the remaining changes to make the error go away.
++ Untracked files do not appear in a plain `git diff`. When a whole file belongs to the current commit, stage it directly by path; when it really must be split, construct a new-file patch containing `new file mode`, `--- /dev/null` and the correct target path, and check its content and file mode. Do not mark every untracked file indiscriminately just to obtain a diff.
++ When unrelated content is already staged, applying only the selected patch does not isolate it. Still follow the main workflow's requirement to protect existing staged content; when it cannot be isolated safely, report the blocker.

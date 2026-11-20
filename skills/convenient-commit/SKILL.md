@@ -3,44 +3,44 @@ name: convenient-commit
 description: Plan logical, reviewable Git commit boundaries, draft and validate commit messages, and create Git commits within the authorized scope. Use when committing code, splitting commits, organizing uncommitted changes, drafting commit messages (including Conventional Commits), or planning commit boundaries during development.
 ---
 
-# 便捷提交
+# Convenient Commits
 
-以最小的完整逻辑变化为提交单位, 让提交消息准确解释变化的目的与结果, 降低审查者的理解成本.
+Use the smallest complete logical change as the commit unit, so that commit messages accurately explain the purpose and result of a change and reduce the reviewer's cost of understanding.
 
-## 前提条件
+## Prerequisites
 
-+ 运行时: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的运行时.
-+ 第三方依赖: 无. 检查: `true`; 以状态 0 退出表示本项没有需要安装或导入的包.
-+ 外部程序: Git, 不设最低版本. 本 skill 使用的 `git status`, `git diff`, `git add`, `git commit` 等均为长期稳定接口, 无可依据的版本门槛. 检查: `git --version`; 命令不存在或状态非零按缺失处理. 该命令不读取仓库文件, 与当前工作目录无关.
-+ 目标仓库的访问与写入权限: 无机械检查命令. 仅提交或拆分并提交时需要对目标仓库的本地写入权限; 只有规划拆分或拟定消息的请求不要求写权限. 提交还需满足目标仓库自身要求的验证环境 (提交钩子, lint 或测试脚本), 这些要求在步骤 1 读取仓库说明, 贡献指南及提交和测试约定时确定, 不在本节的机械检查范围内.
-+ 检查命令按 POSIX shell (sh/bash) 编写, 其中的 `git` 命令在各平台一致. 以 `true` 作为检查命令的条目表示该项无要求, 在不支持 `true` 的 shell 中直接视为通过.
-+ 任一机械检查项不满足时停止提交, 不产出提交记录, 报告按五段给出: 缺少项, 检测结果, 要求, 修复命令, 影响. 仅规划或仅拟定消息时不适用本条. 报告后询问用户选择修复后继续, 授权降级或终止; 没有降级路径时只提供修复和终止, 用户未选择前不继续, 不默认降级.
++ Runtime: none. Check: `true`; exit status 0 means this item has no runtime to detect.
++ Third-party dependencies: none. Check: `true`; exit status 0 means this item has no packages to install or import.
++ External programs: Git, with no minimum version. The `git status`, `git diff`, `git add`, `git commit` and similar commands used by this skill are long-stable interfaces, so there is no version threshold to rely on. Check: `git --version`; treat a missing command or a non-zero status as missing. This command does not read repository files and is independent of the current working directory.
++ Access and write permission for the target repository: no mechanical check command. Local write permission on the target repository is needed only when committing, or splitting and committing; a request that only plans a split or drafts messages does not require write permission. Committing must also satisfy the validation environment the target repository itself requires (commit hooks, lint or test scripts); those requirements are determined in step 1 when reading repository instructions, contribution guides, and commit and test conventions, and are outside the mechanical checks in this section.
++ Check commands are written for a POSIX shell (sh/bash); the `git` commands in them behave the same on every platform. An entry whose check command is `true` means the item has no requirement; on a shell that does not support `true`, treat it as passing.
++ When any mechanical check item is not satisfied, stop committing and produce no commit record; report in five sections: 缺少项 (missing items), 检测结果 (check results), 要求 (requirements), 修复命令 (fix command), 影响 (impact). This rule does not apply when only planning or only drafting messages. After reporting, ask the user to choose between fixing and then continuing, authorized degradation, or termination; when no degradation path exists, offer only repair and termination, and do not continue before the user chooses and do not degrade by default.
 
-## 核心原则
+## Core Principles
 
-+ 一条提交服务于一个明确目的. 实现, 调用点, 直接验证该行为的测试及必要文档通常放在一起, 可以跨越多个文件或模块.
-+ 每条提交相对于父提交都应成立. 可以依赖前面的完整变化, 不留下需要后续提交修补的已知构建, 类型或测试错误. 用户明确要求的特殊策略需说明风险.
-+ 需要同步变化的接口与调用方, 依赖声明与锁文件, 源码与仓库要求提交的生成文件, 应保持一致.
-+ 按行为和意图划分边界, 不按文件, 技术层次或操作顺序机械拆分, 不设置固定的行数, 文件数或提交数量指标.
-+ 不混入无关的格式化, 重命名, 重构, 依赖升级或顺手修复. 只服务于当前变化的微小调整, 无需强行另建提交.
++ One commit serves one clear purpose. The implementation, call sites, tests that directly verify the behavior, and necessary documentation usually go together and may span multiple files or modules.
++ Every commit should hold on its own relative to its parent commit. It may rely on earlier complete changes and must not leave known build, type or test errors that a later commit has to repair. Special strategies explicitly requested by the user need their risks stated.
++ Interfaces and their callers that must change together, dependency declarations and lock files, and source code and generated files that the repository requires to be committed should stay consistent.
++ Draw boundaries by behavior and intent, not by mechanically splitting on files, technical layers or order of operations, and do not set fixed targets for line counts, file counts or commit counts.
++ Do not mix in unrelated formatting, renames, refactors, dependency upgrades or incidental fixes. A tiny adjustment that only serves the current change does not need a separate commit.
 
-## 工作流程
+## Workflow
 
-### 1. 确认授权与现状
+### 1. Confirm Authorization and Current State
 
-阅读适用的仓库说明, 贡献指南及提交和测试约定, 遵守更高优先级的指令.
+Read the applicable repository instructions, contribution guides, and commit and test conventions, and follow higher-priority instructions.
 
-根据用户请求选择执行范围:
+Choose the execution scope according to the user's request:
 
-| 请求 | 执行范围 | 交付结果 |
+| Request | Execution scope | Deliverable |
 | --- | --- | --- |
-| 仅规划拆分或审查边界 | 只读检查相关差异, 按步骤 2 分组, 不暂存或提交 | 提交顺序, 拟定标题, 分组理由及验证建议 |
-| 仅拟定或检查消息 | 只读检查用户指定的差异, 读取提交消息指南, 不暂存或提交 | 有实际差异支持的消息草案或修改建议 |
-| 提交或拆分并提交 | 在授权范围内完成后续步骤, 不为每条常规提交重复请求确认 | 实际提交记录, 验证结果及剩余改动 |
+| Only plan a split or review boundaries | Read-only inspection of the relevant diff, grouped per step 2, without staging or committing | Commit order, drafted titles, grouping rationale and validation suggestions |
+| Only draft or check messages | Read-only inspection of the diff the user specified, reading the commit-message guide, without staging or committing | Message drafts or revision suggestions supported by an actual diff |
+| Commit, or split and commit | Complete the following steps within the authorized scope, without asking for confirmation again for each routine commit | Actual commit records, validation results and remaining changes |
 
-用户要求开发功能但未授权提交时, 用核心原则组织修改, 不自行创建提交. 仅拟定消息时先确定描述对象是暂存区, 全部未提交改动还是指定范围; 无法从请求判断且会改变消息含义时再澄清.
+When the user asks for a feature but has not authorized committing, organize the changes with the core principles and do not create commits on your own. When only drafting messages, first determine whether the described object is the index, all uncommitted changes, or a specified range; clarify only when the request cannot decide this and it would change the meaning of the message.
 
-只读检查当前分支, 工作区, 暂存区, 未跟踪文件及近期完整提交消息. 可使用:
+Read-only inspect the current branch, working tree, index, untracked files and recent full commit messages. You may use:
 
 ```bash
 git status --short --branch
@@ -50,30 +50,30 @@ git ls-files --others --exclude-standard
 git log -10 --format='%h%n%B'
 ```
 
-按任务范围选择检查命令. 仓库尚无提交时, 说明没有历史惯例可参考, 不把 `git log` 失败当作内容错误. 区分用户已有改动, 本轮改动及授权范围. 未跟踪文件需单独检查; 改动已存在不代表获得提交授权. 只阅读相关内容, 不无差别输出敏感文件. 遇到未解决冲突或正在进行的合并或变基, 不擅自继续, 终止或替用户解决.
+Choose check commands according to the task scope. When the repository has no commits yet, state that there is no history to follow and do not treat a failing `git log` as a content error. Distinguish the user's existing changes, this round's changes, and the authorized scope. Untracked files need separate inspection; existing changes do not imply authorization to commit them. Read only relevant content and do not dump sensitive files indiscriminately. On unresolved conflicts or an in-progress merge or rebase, do not continue, terminate, or resolve it on the user's behalf without authorization.
 
-### 2. 按目的分组并拟定消息
+### 2. Group by Purpose and Draft Messages
 
-理解全部相关差异, 按目的分组并按依赖排序. 处理混合改动或边界难以判断时, 读取 [提交边界指南](references/commit-boundaries.md).
+Understand all relevant diffs, group by purpose and order by dependency. When handling mixed changes or when a boundary is hard to judge, read the [commit-boundary guide](references/commit-boundaries.md).
 
-拟定或检查消息时, 读取 [提交消息指南](references/commit-messages.md). 为每组先拟一个具体标题, 用它检验目的是否单一. 若必须罗列互不相关的结果才能描述一组, 重新检查边界.
+When drafting or checking messages, read the [commit-message guide](references/commit-messages.md). Draft one concrete title for each group first and use it to test whether the purpose is single. If describing a group requires listing unrelated results, re-check the boundary.
 
-简要说明提交顺序, 每项包含拟定标题, 主要范围, 分组理由或前置依赖, 以及验证方式. 简单任务一两句话即可. 仅规划时到此结束, 不生成或暗示存在真实提交哈希; 已授权提交时继续执行. 新信息导致方案调整时简述原因.
+Briefly state the commit order, including the drafted title, main scope, grouping rationale or prerequisite, and validation method for each item. One or two sentences suffice for simple tasks. Stop here when only planning; do not generate or imply real commit hashes. Continue executing when committing is authorized. When new information changes the plan, briefly state why.
 
-### 3. 按顺序实施或精确暂存
+### 3. Implement in Order or Stage Precisely
 
-开发与提交都已获授权时, 优先按序完成一个完整变化, 验证并提交, 再处理下一组. 对已经存在的混合差异, 按逻辑选择文件或改动块; 同一文件可以分属多条提交, 但每次选中的内容必须形成有效的中间状态.
+When both development and committing are authorized, prefer completing one complete change in order, validating and committing it, then handling the next group. For mixed changes that already exist, choose files or hunks logically; one file may belong to several commits, but the content selected each time must form a valid intermediate state.
 
-+ 整个文件属于当前提交时, 使用明确路径的 `git add -- <路径>`; 需要按改动块暂存且工具支持交互时, 使用 `git add -p -- <路径>`.
-+ 非交互环境下需要按改动块暂存时, 读取 [提交边界指南](references/commit-boundaries.md#非交互环境下按改动块暂存), 先检查补丁再应用到暂存区.
-+ 不盲目使用 `git add .`, `git add -A` 或 `git commit -a`.
-+ 若拆分需要大量人为拼接, 反复恢复文件或留下脆弱中间态, 重新检查边界.
++ When a whole file belongs to the current commit, use `git add -- <路径>` with an explicit path; when you need hunk staging and the tool supports interaction, use `git add -p -- <路径>`.
++ When hunk staging is needed in a non-interactive environment, read the [commit-boundary guide](references/commit-boundaries.md#non-interactive-hunk-staging), check the patch first, then apply it to the index.
++ Do not blindly use `git add .`, `git add -A` or `git commit -a`.
++ If splitting requires heavy manual stitching, repeated file restoration, or leaves fragile intermediate states, re-check the boundary.
 
-**普通 `git commit` 会包含全部暂存内容.** 已有暂存内容超出授权范围时, 必须安全隔离并保留用户原有内容和暂存选择. 无法安全隔离时报告具体阻塞, 不擅自清空, 取消暂存或带入提交.
+**A plain `git commit` includes all staged content.** When staged content exceeds the authorized scope, isolate it safely and preserve the user's existing content and staging choices. When it cannot be isolated safely, report the specific blocker and do not clear, unstage or include it in the commit on your own.
 
-### 4. 验证快照并校准消息
+### 4. Validate the Snapshot and Calibrate the Message
 
-检查完整暂存差异:
+Inspect the full staged diff:
 
 ```bash
 git diff --cached --stat
@@ -81,19 +81,19 @@ git diff --cached --check
 git diff --cached
 ```
 
-确认所有改动都服务于当前目的, 配套更新完整, 没有无关内容, 凭据或临时文件. 按 [消息检查](references/commit-messages.md#消息检查) 校准标题和正文; 范围不符时调整消息或提交边界. 无待提交改动时直接说明, 不创建空提交.
+Confirm that every change serves the current purpose, that companion updates are complete, and that there is no unrelated content, credentials or temporary files. Calibrate the title and body per [Message Checklist](references/commit-messages.md#message-checklist); when the scope does not match, adjust the message or the commit boundary. When there is nothing to commit, say so directly and do not create an empty commit.
 
-按仓库约定运行与当前变化相关的测试, 构建, 类型检查或静态检查, 必要时扩大范围.
+Run the tests, builds, type checks or static checks relevant to the current change per repository convention, and widen the scope when necessary.
 
-**验证对象必须对应本次将提交的快照.** 工作区包含后续提交的代码时, 仅测试整个工作区不能证明当前暂存快照成立. 应按序实现和验证, 或在不影响原工作区的隔离目录中重建并验证待提交快照. 不用破坏性操作或擅自 `stash` 用户改动来腾空工作区. 每条提交都需核对必要验证, 不能用最终状态的通过替代中间提交的验证.
+**The validated object must correspond to the snapshot being committed.** When the working tree contains code for later commits, testing the whole working tree alone does not prove that the current staged snapshot holds. Implement and validate in order, or rebuild and validate the pending snapshot in an isolated directory that does not affect the original working tree. Do not empty the working tree with destructive operations or by stashing the user's changes on your own. Each commit needs its necessary validation; a passing final state cannot substitute for validating intermediate commits.
 
-无法运行检查时记录未验证项和原因. 存在基线失败时, 依据对比证据区分已有问题和本次引入的问题. 无法获得必要验证时披露风险; 用户未授权带风险提交的, 不视为已满足提交条件.
+When checks cannot run, record the unverified items and the reason. On baseline failures, use comparative evidence to separate pre-existing problems from problems introduced by this change. When necessary validation cannot be obtained, disclose the risk; if the user has not authorized committing with risk, treat the commit conditions as unmet.
 
-### 5. 提交并核对结果
+### 5. Commit and Verify the Result
 
-按消息指南写入已核对的消息. 如果钩子修改了文件或提交失败, 重新检查差异和验证结果. 仅将属于当前目的且在授权范围内的修正纳入重试, 不盲目暂存钩子产生的全部改动. 无法在当前范围内修复时报告阻塞, 不绕过失败或把失败尝试报告为已提交.
+Write the calibrated message per the message guide. If a hook modifies files or the commit fails, re-check the diff and validation results. Include in the retry only corrections that serve the current purpose and are within the authorized scope; do not blindly stage everything the hook produced. When it cannot be fixed within the current scope, report the blocker and do not bypass the failure or report a failed attempt as committed.
 
-提交后核对完整消息, 实际改动及剩余工作区状态:
+After committing, verify the full message, the actual change and the remaining working-tree state:
 
 ```bash
 git log -1 --format='%h%n%B'
@@ -101,12 +101,12 @@ git show --format= --stat --patch HEAD
 git status --short
 ```
 
-按提交顺序报告实际完成的短哈希, 标题, 各自目的和验证结果, 并说明未执行的检查, 剩余改动及阻塞.
+Report the actual short hashes, titles, individual purposes and validation results in commit order, and state any checks not run, remaining changes and blockers.
 
-## 操作边界
+## Operating Boundaries
 
-+ 默认只创建新的本地提交. 创建提交不代表获得推送权限.
-+ 未经明确授权, 不执行 `amend`, `rebase`, `squash`, 历史重写或强制推送. 已提交历史的拆分需要单独授权.
-+ 不擅自 `stash`, 丢弃或覆盖用户改动, 不使用 `git reset --hard`, `git clean` 等破坏性操作整理提交.
-+ 不自动改变 Git 身份, 签名, 钩子或仓库配置, 不使用 `--no-verify` 绕过检查.
-+ 不提交私钥, 访问令牌或其他凭据. 无关问题保留原状, 仅在必要时说明.
++ By default create only new local commits. Creating a commit does not imply authorization to push.
++ Without explicit authorization, do not run `amend`, `rebase`, `squash`, history rewriting or force pushes. Splitting already committed history needs separate authorization.
++ Do not stash, discard or overwrite the user's changes on your own, and do not use destructive operations such as `git reset --hard` or `git clean` to organize commits.
++ Do not automatically change Git identity, signing, hooks or repository configuration, and do not bypass checks with `--no-verify`.
++ Do not commit private keys, access tokens or other credentials. Leave unrelated problems as they are and mention them only when necessary.

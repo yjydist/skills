@@ -2,7 +2,7 @@
 // 创建 skill 目录骨架.
 //
 // 名称会按 NFKC 归一化为小写字母, 数字和连字符形式. 目录已存在时拒绝覆盖.
-// 生成的 description 为空, 正文只有带 TODO 的 `## 前提条件` 占位节,
+// 生成的 description 为空, 正文只有带 TODO 的 `## Prerequisites` 占位节,
 // 以便校验脚本在填写前必然失败.
 
 import fs from "node:fs";
@@ -146,18 +146,18 @@ name: "{name}"
 description: ""
 ---
 
-## 前提条件
+## Prerequisites
 
-<!-- TODO: 按实际运行时, 第三方依赖, 外部程序和认证填写下列条目, 缺失的项写 无, 然后删除本行. 检查命令必须可直接执行. -->
+<!-- TODO: Fill in the actual runtime, third-party dependencies, external programs, and authentication below. Write "None" for items that do not apply, then delete this line. Each check command must be directly executable. -->
 
-+ <运行时名称与最低版本>.
-  检查: \`<可执行的版本检查命令>\`
-+ <第三方依赖包; 无依赖时写 无>.
-  检查: \`<可执行的依赖检查命令>\`
-+ <外部程序与认证; 没有时写 无>.
-  检查: \`<可执行的检查命令>\`
++ <runtime name and minimum version>.
+  Check: \`<executable version-check command>\`
++ <third-party dependency packages; write "None" when there are none>.
+  Check: \`<executable dependency-check command>\`
++ <external programs and authentication; write "None" when there are none>.
+  Check: \`<executable check command>\`
 
-<!-- TODO: 填写上方 description, 并在本节之后补充实际流程正文, 同时删除两处 TODO. 占位符不能留在交付物中. -->
+<!-- TODO: Fill in the description above, add the actual workflow body after this section, and delete both TODOs. Do not leave placeholders in the deliverable. -->
 `;
 
 function normalizeName(raw) {
@@ -287,7 +287,7 @@ function main(argv = process.argv.slice(2)) {
   const validatorPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "validate_skill.mjs");
   console.log("已创建: " + resolved);
   console.log(
-    "下一步: 填写 \"## 前提条件\" 的占位内容, description 和流程正文, 再运行 node " +
+    "下一步: 填写 \"## Prerequisites\" 的占位内容, description 和流程正文, 再运行 node " +
       validatorPath +
       " " +
       resolved

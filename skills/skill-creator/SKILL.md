@@ -3,23 +3,23 @@ name: skill-creator
 description: Evaluate whether a request warrants a skill under the Agent Skills standard, gather real requests, design English descriptions and trigger corpora, allocate content across SKILL.md, scripts, references, or assets, scaffold directories, and run mechanical validation. Use when creating, improving, reviewing, or validating a skill, or when asking about SKILL.md structure, description writing, trigger corpora, or skill directory validation.
 ---
 
-# skill 创建与校验
+# Skill Creation and Validation
 
-把会重复出现, 含非显然步骤或域知识, 且触发语境可辨识的请求做成 skill. 只依赖 Agent Skills 标准中定义的结构和字段, 让产出能迁移到不同客户端.
+Turn requests that recur, contain non-obvious steps or domain knowledge, and have a recognizable trigger context into a skill. Depend only on the structure and fields defined by the Agent Skills standard so the output can move between clients.
 
-## 前提条件
+## Prerequisites
 
-+ Node.js 20 或更高版本, 建议 22+. 先检查运行时是否存在: `command -v node`; 再比较版本: `node -e "process.exit(Number(process.versions.node.split('.')[0]) < 20 ? 1 : 0)"`. 两条命令任一非零按缺失处理: 前者说明命令不存在 (运行时未安装或不在 PATH 中, 此时后续 `node` 命令只会返回 127), 后者说明版本低于 20. 两条命令都不读取文件, 与当前工作目录无关. `node -v` 只用于展示当前版本, 不作为判定依据. Node 缺失或版本过低时, 修复命令由执行者按目标平台给出 (例如用 nvm 或系统包管理器安装 Node.js 20+); 不自动安装系统程序.
-+ npm 包 `yaml`, `mdast-util-from-markdown` 和 `decode-named-character-reference`, 安装在 skill 目录的 `node_modules`. 依赖清单以 [dependency-list.mjs](scripts/dependency-list.mjs) 为准: `validate_skill.mjs`, `init_skill.mjs` 和 `check_dependencies.mjs` 都从该文件导入同一个数组, 三个脚本之间增删依赖只改这一处, 不各自维护副本; 同时同步本节的依赖条目与修复命令 (以及 `docs/skill-creator.md` 的依赖说明). 运行以下命令检查依赖可导入; 非零状态即缺失:
++ Node.js 20 or later, 22+ recommended. Check the runtime exists first: `command -v node`; then compare the version: `node -e "process.exit(Number(process.versions.node.split('.')[0]) < 20 ? 1 : 0)"`. Either command returning non-zero counts as missing: the first means the command does not exist (the runtime is not installed or not on `PATH`, in which case later `node` commands only return 127), the second means the version is below 20. Neither command reads files, so both are independent of the current working directory. Use `node -v` only to display the current version, not as the decision criterion. When Node is missing or too old, the executor provides the repair command for the target platform (for example installing Node.js 20+ with nvm or the system package manager); do not install system programs automatically.
++ The third-party dependencies `yaml`, `mdast-util-from-markdown`, and `decode-named-character-reference` are installed in the skill directory's `node_modules`. The dependency list is authoritative in [dependency-list.mjs](scripts/dependency-list.mjs): `validate_skill.mjs`, `init_skill.mjs`, and `check_dependencies.mjs` all import the same array from that file, so adding or removing a dependency across the three scripts changes only that one place instead of keeping separate copies; also update this section's dependency entries and repair command (including the dependency notes in `docs/skill-creator.md`). Run the following command to check that the dependencies import; a non-zero status means they are missing:
 
   ```bash
   cd <skill 目录> && node scripts/check_dependencies.mjs
   ```
 
-  首选写法是 `cd <skill 目录> && node scripts/check_dependencies.mjs`. 脚本内部按自身位置向上解析依赖, 解析目标是 skill 目录的 `node_modules`, 与当前工作目录无关; 但命令中的脚本路径仍须按当前目录书写. 在 skill 目录运行 `node scripts/check_dependencies.mjs`, 在仓库根目录运行 `node skills/skill-creator/scripts/check_dependencies.mjs`, 其他目录使用绝对路径或可解析到该脚本的路径, 照抄上述相对路径会因找不到模块而失败. 通过时输出三个包的版本; 失败时按五段报告并保留原始错误.
-+ npm, 随 Node.js 一起安装, 用于安装依赖. 检查: `npm -v`; 命令不存在或非零状态按缺失处理. npm 缺失时按修复 Node.js 安装处理, 由执行者按目标平台给出修复命令; 不单独安装系统程序. 该检查只查找 PATH 中的 npm, 与当前工作目录无关, 不读取项目文件.
-+ 无其他外部程序与认证要求. 检查: `true`; 该命令不读取文件, 也不依赖 PATH 中的其他程序, 以状态 0 退出表示本项没有需要检测的外部程序或认证.
-+ 本节中 Node.js, npm 与依赖可导入检查命令按 POSIX shell (sh/bash) 编写; Windows PowerShell 使用以下等价命令, 判定规则和退出状态相同: PowerShell 侧 `Get-Command` 失败时把 `$?` 置为 `False`, 不设置 `$LASTEXITCODE`; 判定依据是 `$?`, 不是进程退出码. `$LASTEXITCODE` 没有更新时会保留上一条本机命令的旧值, 因此不能作为判定依据; `node`/`npm` 这类本机命令的 `$?` 由其退出码派生, 判 `$?` 同样正确.
+  The preferred form is `cd <skill 目录> && node scripts/check_dependencies.mjs`. Internally the script resolves dependencies upward from its own location, targeting the skill directory's `node_modules`, independently of the current working directory; the script path in the command must still be written for the current directory. Run `node scripts/check_dependencies.mjs` from the skill directory, run `node skills/skill-creator/scripts/check_dependencies.mjs` from the repository root, and from other directories, use an absolute path or a path that resolves to the script; copying the relative paths above fails because the module cannot be found. On success it prints the versions of the three packages; on failure report in five sections and keep the original error.
++ npm, installed with Node.js, used to install dependencies. Check: `npm -v`; a missing command or non-zero status counts as missing. When npm is missing, treat it as repairing the Node.js installation, with the executor providing the repair command for the target platform; do not install a separate system program. This check only looks for npm on `PATH`, is independent of the current working directory, and reads no project files.
++ No other external programs or authentication are required. Check: `true`; this command reads no files and depends on no other program on `PATH`, and exiting with status 0 means this item has no external programs or authentication to detect.
++ In this section the Node.js, npm, and dependency-import checks are written for a POSIX shell (sh/bash); Windows PowerShell uses the following equivalent commands with the same decision rules and exit statuses: on the PowerShell side a failed `Get-Command` sets `$?` to `False` and does not set `$LASTEXITCODE`, so the criterion is `$?`, not the process exit code. `$LASTEXITCODE` keeps the previous native command's stale value when it is not updated, so it cannot serve as the criterion; for native commands such as `node` and `npm`, `$?` is derived from their exit code, so testing `$?` is equally correct.
 
   ```powershell
   Get-Command node
@@ -30,109 +30,109 @@ description: Evaluate whether a request warrants a skill under the Agent Skills 
   node -e "process.exit(0)"
   ```
 
-  其中 `Get-Command node` 对应 `command -v node`; `Set-Location <skill 目录>` 后运行 `node scripts/check_dependencies.mjs` 对应依赖可导入检查的 `cd <skill 目录> && node scripts/check_dependencies.mjs`, 两行分开执行, 不使用 Windows PowerShell 5.1 不支持的 `&&`; `npm -v` 对应 npm 条目的存在与可执行检查; 最后一条 `node -e "process.exit(0)"` 代替 "无其他外部程序与认证要求" 条目的 `true`.
-+ 执行脚本或产出文件前逐项检查; 任一项不满足时停止, 不继续产出. 检查结果按五段报告: 缺少项, 检测结果, 要求, 修复命令, 影响. 修复命令按缺失项区分: 运行时或外部程序缺失时由执行者按目标平台给出, 第三方依赖缺失时使用本节给出的 npm install 命令.
-+ 依赖缺失时的修复命令, 路径相对本 skill 目录:
+  Here `Get-Command node` corresponds to `command -v node`; `Set-Location <skill 目录>` followed by `node scripts/check_dependencies.mjs` corresponds to `cd <skill 目录> && node scripts/check_dependencies.mjs` for the dependency-import check, and the two lines run separately rather than with the `&&` that Windows PowerShell 5.1 does not support; `npm -v` corresponds to the npm entry's existence and executability check; the last line, `node -e "process.exit(0)"`, replaces `true` for the "No other external programs or authentication are required" entry.
++ Check every item before running a script or producing a file; when any item is unmet, stop and do not continue producing. Report the check result in five sections: 缺少项, 检测结果, 要求, 修复命令, 影响. The repair command depends on the missing item: for a missing runtime or external program the executor provides it for the target platform, and for missing third-party dependencies use the npm install command given in this section.
++ Repair command for missing dependencies, with paths relative to this skill directory:
 
   ```bash
   npm install --no-save --no-package-lock --prefix <skill 目录> yaml mdast-util-from-markdown decode-named-character-reference
   ```
 
-+ 报告后询问用户选择修复后继续, 授权降级或终止; 没有降级路径时只提供修复和终止. 用户未选择前不继续, 不默认降级.
-+ 不自动安装系统程序; 用户授权后可执行修复命令. 依赖目录存在但包缺失时可直接安装; 安装失败按前提缺失处理并报告原始错误. 只写入 skill 目录内的依赖目录, 不修改其他路径.
-+ 修复命令执行成功后重新执行本节的全部前提检查: 先重新检查 Node 可执行 (`command -v node`) 与版本比较, 再重新检查依赖目录, 然后重新检查依赖可导入, 最后重新检查 npm 可用与其他外部程序与认证; 全部通过后才继续产出. 仍失败时按安装失败处理, 保留原始错误并重新阻断, 等待用户选择.
-+ 分发本 skill 或产出的 skill 时排除 `node_modules` 等依赖目录, 不要把依赖目录打进分发产物; 依赖由使用者在目标环境按本节检查并安装. 目标环境缺少依赖时按前述阻断流程处理, 不复制依赖目录代替安装.
++ After reporting, ask the user to choose repair-then-continue, authorized degradation, or termination. When no degradation path exists, offer only repair and termination. Do not continue and do not degrade by default before the user chooses.
++ Do not install system programs automatically; the user may authorize running the repair command. When the dependency directory exists but packages are missing, install directly; when installation fails, treat it as a missing prerequisite and report the original error. Write only to the dependency directory inside the skill directory and modify no other path.
++ After the fix command succeeds, re-run every prerequisite check in this section: re-check that the Node executable exists (`command -v node`) and compare versions, then re-check the dependency directory, then re-check that the dependencies import, and finally re-check that npm is usable and that no other external programs or authentication are required; continue producing only after everything passes. If it still fails, treat it as an installation failure, keep the original error, block again, and wait for the user's choice.
++ When distributing this skill or the skills it produces, exclude dependency directories such as `node_modules` and do not ship the dependency directory in the distribution package; users check and install dependencies in the target environment per this section. When the target environment lacks dependencies, follow the blocking flow above instead of copying the dependency directory in place of installation.
 
-## 适用与门槛
+## When to Create
 
-+ 满足以下条件才创建: 请求会重复出现; 含非显然的步骤, 判断或域知识; 用户请求的语境可以辨识, 并能与同级 skill 区分.
-+ 以下情况不创建: 一次性任务; 模型常识; 已有 skill 已覆盖主要职责; 只是长期保存资料或偏好. 说明理由, 给出修改旧 skill 或改用其他形式的建议.
-+ 一次性任务: 说明请求不具备重复性, 建议直接完成任务, 不创建目录.
-+ 已有 skill 重叠: 指出覆盖该职责的具体 skill, 建议在原 skill 上修改而不是新增.
-+ 用户明确坚持并接受代价时, 说明代价后继续, 不代替用户判断业务价值, 并在交付说明中记录该决定和已说明的代价.
-+ 说明代价至少覆盖三项, 每项给出针对当前请求的具体判断: 长期维护成本 (触发语料, 参考文件和脚本随标准及依赖变化同步更新); 与同级 skill 的触发冲突 (描述过宽时会抢走应由其他 skill 处理的请求); 每次激活的上下文占用 (常驻正文和按需加载的参考文件占用的上下文). 不用"会更难维护"一类无具体对象的说法代替.
++ Create only when all of the following hold: the request will recur; it contains non-obvious steps, judgment, or domain knowledge; the context of the user's request is recognizable and distinguishable from sibling skills.
++ Do not create in these cases: one-off tasks; model common knowledge; an existing skill already covers the main responsibility; the intent is only to store material or preferences long term. Explain the reason and suggest revising the old skill or using another form.
++ One-off task: explain that the request is not recurring and suggest completing the task directly without creating a directory.
++ Overlap with an existing skill: name the specific skill covering that responsibility and suggest modifying the existing skill instead of adding a new one.
++ When the user explicitly insists and accepts the cost, explain the cost and continue; do not judge business value on the user's behalf, and record the decision and the explained cost in the delivery notes.
++ Explaining the cost covers at least three items, each with a concrete judgment for the current request: long-term maintenance cost (the trigger corpus, reference files, and scripts must be kept in sync with standard and dependency changes); trigger conflict with sibling skills (an over-broad description steals requests that other skills should handle); per-activation context cost (the always-resident body and the on-demand reference files both occupy context). Do not substitute vague statements such as "it will be harder to maintain" for a concrete object.
 
-## 意图收集
+## Intent Gathering
 
-+ 收集一组真实或接近真实的请求, 以及期望输出, 输入和成功标准.
-+ 从请求中提炼反复出现的对象, 动作, 格式和边界. 这些材料同时用于 description, 正文和触发语料.
-+ 不逐项盘问. 只有缺失信息会实质改变结构或交付结果时才询问, 其余采用可说明的默认值.
-+ 已有同类 skill 时先读其入口和引用, 判断改旧还是新建.
++ Collect a set of real or near-real requests, plus the expected output, inputs, and success criteria.
++ Extract recurring objects, actions, formats, and boundaries from the requests. This material serves the description, the body, and the trigger corpus at the same time.
++ Do not interrogate item by item. Ask only when the missing information would materially change the structure or the deliverable; otherwise adopt explainable defaults.
++ When a similar skill already exists, read its entry point and references first and decide whether to revise it or create a new one.
 
-## 内容去向
+## Content Placement
 
-| 内容 | 位置 | 判断 |
+| Content | Location | Test |
 | --- | --- | --- |
-| 每次激活都要用的决策规则 | `SKILL.md` | 删除后执行行为会改变 |
-| 确定且可重复执行的操作 | `scripts/` | 成功条件可以机械判定 |
-| 只在部分分支需要的细节 | `references/` | 正文说明何时读取 |
-| 只进入产物, 不进入上下文的内容 | `assets/` | 模板, 图片和数据文件 |
+| Decision rules used on every activation | `SKILL.md` | Execution behavior changes if removed |
+| Deterministic, repeatable operations | `scripts/` | Success conditions can be judged mechanically |
+| Details needed only on some branches | `references/` | The body states when to read them |
+| Content that only enters the deliverable, not the context | `assets/` | Templates, images, and data files |
 
-+ 正文只写决策和去向. 背景, 动机和历史不写.
-+ 细节放在参考文件时, 在正文写清读取条件, 让执行者不需要继续跳转.
-+ 检查每条规则能否改变执行行为. 不能的删除.
++ The body states only decisions and destinations. Leave out background, motivation, and history.
++ When details go into a reference file, state the reading condition in the body so the executor does not have to keep jumping.
++ Check whether each rule can change execution behavior. Remove the ones that cannot.
 
-## 描述与触发
+## Description and Triggers
 
-+ `description` 同时说明做什么和何时使用, 使用 English 作为自然语言, 包含用户请求对应的具体对象, 动作和格式词; 即使目标用户的日常请求或触发语料使用中文或中英混用, `description` 仍以英文编写, 并将请求中的任务动作, 对象和交付物映射为准确的英文触发短语.
-+ 用同级竞争测试检查: 只看所有同级 skill 的描述, 每条目标请求应只定位到本 skill.
-+ 触发条件必须写进 `description`, 不能只放在正文.
-+ 描述公式, 竞争测试和语料构成见 [写作方法](references/writing.md).
++ `description` states both what the skill does and when to use it, uses English as its natural language, and contains the specific objects, actions, and format words from the user's requests; even when the target users' everyday requests or the trigger corpus are in Chinese or mixed Chinese and English, write `description` in English and map the task actions, objects, and deliverables in those requests to accurate English trigger phrases.
++ Check with a sibling competition test: looking only at the descriptions of all sibling skills, each target request should resolve to this skill alone.
++ Trigger conditions must be written into `description`; they cannot live only in the body.
++ The description formula, the competition test, and the corpus composition are in [Writing Method](references/writing.md).
 
-## 正文与自由度
+## Body and Degrees of Freedom
 
-+ 正文按执行顺序组织: 目的和边界, 工作流程, 每步的判断和失败处理, 交付前检查.
-+ 脆弱, 顺序固定或容易出错的步骤给出确切命令, 参数和失败处理.
-+ 存在多种有效做法且依赖上下文的步骤给出目标, 约束和理由, 由执行者判断.
-+ 不要求全篇使用同一种自由度.
-+ 不复制参考文件或脚本中的硬约束. 字段, 命名和目录约束以 [规范](references/spec.md) 为准.
++ Organize the body in execution order: purpose and boundaries, workflow, the judgment and failure handling of each step, pre-delivery checks.
++ For steps that are fragile, order-fixed, or prone to error, give the exact commands, parameters, and failure handling.
++ For steps with several valid approaches that depend on context, give the goal, constraints, and rationale and let the executor decide.
++ Do not require a single degree of freedom across the whole document.
++ Do not copy hard constraints from reference files or scripts. Field, naming, and directory constraints follow the [Specification](references/spec.md).
 
-## 脚手架与校验
+## Scaffolding and Validation
 
-+ 创建目录时运行 [init_skill.mjs](scripts/init_skill.mjs). 名称会归一化; 目录已存在时脚本拒绝覆盖. 在 skill-creator 目录运行:
++ Run [init_skill.mjs](scripts/init_skill.mjs) when creating a directory. Names are normalized; the script refuses to overwrite an existing directory. Run it from the skill-creator directory:
 
   ```bash
   node scripts/init_skill.mjs <name> --path <parent> [--scripts] [--references] [--assets]
   ```
 
-+ `--path` 指向新 skill 的父目录, 通常应显式传入. 省略时脚本使用当前目录: 在 skill-creator 目录里照抄命令会把新 skill 创建到 skill-creator 目录内, 形成嵌套的 skill-creator/<name>. 换个位置运行脚本时同理, 先确认当前目录就是期望的父目录.
-+ 按需要加 `--scripts`, `--references`, `--assets`. 骨架的 `description` 留空, 正文是带 TODO 和占位符的 `## 前提条件` 占位节. 填写 `description` 并通过机械校验还不算完成: 必须替换占位内容, 补上实际流程正文并删除两处 TODO, 占位符不能留在交付物中.
-+ 新 skill 的 `SKILL.md` 必须包含 `## 前提条件`, 按 [运行前提](references/spec.md#运行前提) 列出所有执行路径需要的运行时, 最低版本, 第三方依赖, 外部程序和认证, 并给出可执行的检查命令. 脚手架已生成该节的占位内容, 填写后不得删除该节; 缺少该节时不交付.
-+ 编写完成后运行校验 [validate_skill.mjs](scripts/validate_skill.mjs): 在 skill-creator 目录运行 `node scripts/validate_skill.mjs <skill-dir>`; 在仓库根目录运行 `node skills/skill-creator/scripts/validate_skill.mjs <skill-dir>`. 错误必须修复; 警告默认不阻断, 交付前逐条判断.
-+ 需要把警告也作为失败时加 `--strict`.
-+ 环境缺少 Node.js 或依赖时, 按 "前提条件" 的阻断流程处理, 不运行脚本. 用户授权降级后, 手工创建目录和最小 frontmatter (见 [规范](references/spec.md) 中的最小示例), 再按 "验证" 小节第 1 条的人工核对步骤逐项核对.
++ `--path` points to the parent directory of the new skill and should normally be passed explicitly. When omitted, the script uses the current directory: copying the command verbatim inside the skill-creator directory creates the new skill there as a nested skill-creator/<name>. The same holds when running the script from another location, so confirm that the current directory is the intended parent first.
++ Add `--scripts`, `--references`, `--assets` as needed. The scaffold's `description` is empty and its body is a `## Prerequisites` placeholder section with TODOs and placeholders. Filling in `description` and passing mechanical validation is not completion: replace the placeholder content, add the actual workflow body, and delete both TODOs, because placeholders must not remain in the deliverable.
++ A new skill's `SKILL.md` must include `## Prerequisites` and must use it to list the runtime, minimum version, third-party dependencies, external programs, and authentication required by all execution paths, per [Runtime Prerequisites](references/spec.md#runtime-prerequisites), each with an executable check command. The scaffold already generates this section's placeholder content, so keep the section after filling it in. Do not deliver it without this section.
++ After writing, run validation [validate_skill.mjs](scripts/validate_skill.mjs): from the skill-creator directory run `node scripts/validate_skill.mjs <skill-dir>`; from the repository root run `node skills/skill-creator/scripts/validate_skill.mjs <skill-dir>`. Errors must be fixed; warnings do not block by default and are judged one by one before delivery.
++ Add `--strict` when warnings should also count as failure.
++ When the environment lacks Node.js or dependencies, follow the blocking flow in "Prerequisites" and do not run scripts. After the user authorizes degradation, create the directory and minimal frontmatter by hand (see the minimal example in the [Specification](references/spec.md)), then verify item by item against the manual checks listed in item 1 of the "Verification" section.
 
-## 验证
+## Verification
 
-+ 机械校验优先执行. 未运行校验脚本时, 在交付说明中标注脚手架和校验均为人工执行, 写明未运行的具体原因 (缺少 Node.js, 依赖缺失或权限限制), 并逐项列出实际核对项和结果. 核对范围与 [校验脚本覆盖的检查](references/spec.md#校验脚本覆盖的检查) 等价, 不能只写"已人工核对"而不列项; 该指针即检查项来源, 不另行复制判定细节.
-+ 校验脚本通过后, 仍要按 [规范](references/spec.md#校验脚本覆盖的检查) 中标注"需要人工核对"的项目人工确认, 至少包括 CommonMark 自动链接, 片段锚点, 折叠引用与快捷引用, 纯文本参考互引; 脚本通过不等于这些项目已覆盖.
-+ 准备触发语料: 正例覆盖不同措辞, 负例是近似但应交给其他 skill 或工具的请求, 以及只需模型常识或一次推理, 或属于一次性任务的请求. 太简单, 不需要 skill 的请求不作为正例, 可作为负例, 用来排除过宽描述.
-+ 能启动独立会话时, 用全新上下文试跑, 并尽可能对照无 skill 或旧版本的结果. 不能时人工判断, 标注为未自动验证.
-+ 正例无法定位时, 修改描述或职责边界, 重跑整组语料.
-+ 验证结果区分已验证项和未验证项.
++ Prefer mechanical validation. When the validation script is not run, state in the delivery notes that both scaffolding and validation were performed manually, name the specific reason (missing Node.js, missing dependencies, or permission limits), and list each checked item and its result. The scope is equivalent to [Checks Covered by the Validation Script](references/spec.md#checks-covered-by-the-validation-script); do not write "manually verified" without listing items, because that pointer is the source of the checklist and the judgment details are not duplicated here.
++ After the script passes, still confirm manually the items marked as requiring manual review in the [Specification](references/spec.md#checks-covered-by-the-validation-script), at least CommonMark autolinks, fragment anchors, collapsed and shortcut references, and plain-text cross-references between references; a passing script does not mean those items are covered.
++ Prepare a trigger corpus: positives cover different phrasings; negatives are near-misses that should go to another skill or tool, requests needing only model common knowledge or a single inference, and one-off tasks. A request too simple to need a skill is not a positive, but it works as a negative that rules out an over-broad description.
++ When an independent session can be started, trial-run in a fresh context and compare against the result with no skill or with the previous version where possible. When that is not possible, judge manually and mark the result as not automatically verified.
++ When positives fail to resolve, revise the description or the responsibility boundary and re-run the whole corpus.
++ Separate verified items from unverified items in the verification results.
 
-## 改进现有 skill
+## Improving Existing Skills
 
-+ 先读现有入口和引用, 保持 `name` 与目录不变.
-+ 现有 skill 缺少 `## 前提条件` 时补上: 按 [运行前提](references/spec.md#运行前提) 列出所有执行路径需要的运行时, 最低版本, 依赖, 外部程序和认证, 不按当前请求裁剪.
-+ 优先删除不改变行为的指令, 再从使用反馈中泛化修改, 不只针对单个示例.
-+ 修改后用之前的同一组语料和任务重跑, 确认没有退化.
-+ 用户要求改名时, 说明会改变触发标识, 需要同时调整目录名和 `name`.
++ Read the existing entry point and references first, and keep `name` and the directory unchanged.
++ If an existing skill lacks `## Prerequisites`, add it, listing the runtime, minimum version, dependencies, external programs, and authentication required by all execution paths per [Runtime Prerequisites](references/spec.md#runtime-prerequisites), and do not trim it to the current request.
++ Prefer deleting instructions that do not change behavior, then generalize from usage feedback instead of targeting a single example.
++ After modifying, re-run the same corpus and tasks as before and confirm there is no regression.
++ When the user asks for a rename, explain that it changes the trigger identity and requires adjusting both the directory name and `name`.
 
-## 交付说明
+## Delivery Notes
 
-+ 列出创建或修改的文件.
-+ 列出机械校验, 触发语料和试跑的结果, 区分已验证项和未验证项. 未运行校验脚本时, 写明原因并逐项列出已人工核对的检查项; 未试跑时同样说明原因和人工判断依据.
-+ 说明前提检查结果. 用户授权降级时, 记录缺少项, 跳过的步骤, 未验证项和对产物的影响.
-+ 所在仓库对 skill 目录有额外规范时按规范补充, 并在交付说明中列出. 未执行时说明原因.
-+ 说明产出是否只依赖标准内容, 以及使用了哪些客户端特有机制和对应的替代做法.
-+ 门槛不满足但用户明确坚持创建时, 记录该决定和已说明的代价.
-+ 使用标准外字段或厂商机制时, 记录字段, 受影响客户端, 被忽略或被拒绝的风险, 以及替代做法.
++ List the files created or modified.
++ List the results of mechanical validation, the trigger corpus, and trial runs, separating verified items from unverified ones. When the validation script was not run, state the reason and list the manually checked items one by one; when trial runs were not performed, give the reason and the basis for the manual judgment as well.
++ State the prerequisite check results. When the user authorizes degradation, record the missing items, skipped steps, unverified items, and impact on the deliverable.
++ When the hosting repository has extra rules for skill directories, follow them and list them in the delivery notes. When they were not applied, explain why.
++ State whether the output depends only on standard content, and which client-specific mechanisms are used with their alternatives.
++ When the threshold is unmet but the user explicitly insists on creating the skill, record that decision and the explained cost.
++ When using non-standard fields or vendor mechanisms, record the fields, the affected clients, the risk of being ignored or rejected, and the alternatives.
 
-## 操作边界
+## Operating Boundaries
 
-+ 不在门槛不满足时主动创建 skill, 也不把一次性任务, 模型常识或已有 skill 的职责包装成新 skill; 用户明确坚持时按 "适用与门槛" 小节的代价说明与记录流程执行.
-+ 不复制硬约束到正文, 不把细节堆进入口文档.
-+ 不假设存在子 agent, 浏览器或特定命令; 确需使用时标注适用工具, 并给出标准结构下的替代做法.
-+ 不把未执行的校验或试跑写成已验证.
-+ 不修改与当前 skill 无关的文件.
++ Do not create a skill when the threshold is unmet, and do not repackage one-off tasks, model common knowledge, or responsibilities already covered by an existing skill as a new skill; when the user explicitly insists, follow the cost explanation and recording flow in "When to Create".
++ Do not copy hard constraints into the body, and do not pile details into the entry document.
++ Do not assume the existence of sub-agents, a browser, or specific commands; when one is genuinely needed, mark the applicable tool and give an alternative under the standard structure.
++ Do not write validation or trial runs that were not performed as verified.
++ Do not modify files unrelated to the current skill.

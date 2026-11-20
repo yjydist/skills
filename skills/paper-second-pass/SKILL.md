@@ -3,101 +3,101 @@ name: paper-second-pass
 description: Build an accurate method mental model and experiment-to-claim evidence map for an academic paper, audit whether experiments close the logic chain without treating author claims as facts or fabricating citations, and output a structured 16-section comprehension report with third-pass reading recommendations. Use when the user has completed a first-pass read and wants a second-pass comprehension reading of a paper (PDF, arXiv page, or full text), or directly invokes this skill.
 ---
 
-# 论文第二遍阅读 (Paper Second Pass)
+# Paper Second Pass Reading
 
-对一篇学术论文执行第二遍理解阅读: 目标不是更长更全的摘要, 而是建立方法的准确 mental model 和实验到 claim 的 evidence map. 核心是检查逻辑链 Problem -> Assumptions -> Method -> Mechanism -> Expected effect -> Experiment -> Observation -> Claim 是否闭合, 每个断点都要指出. 本 skill 是 paper-first-pass 的下游, 服务于已决定精读的场景.
+Perform a second-pass comprehension reading of an academic paper: the goal is not a longer and more complete summary, but an accurate mental model of the method and an evidence map from experiments to claims. The core task is to check whether the logic chain Problem -> Assumptions -> Method -> Mechanism -> Expected effect -> Experiment -> Observation -> Claim closes, and to point out every break. This skill is downstream of paper-first-pass and serves scenarios where close reading has already been decided.
 
-## 前提条件
+## Prerequisites
 
-+ 运行时: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的运行时.
-+ 第三方依赖: 无. 检查: `true`; 以状态 0 退出表示本项没有需要安装或导入的包.
-+ 外部程序与认证: 无. 检查: `true`; 以状态 0 退出表示本项没有需要检测的外部程序或认证. 读取 PDF 与获取链接内容的能力由执行工具提供, 不要求特定程序.
-+ 检查命令按 POSIX shell (sh/bash) 编写. 以 `true` 作为检查命令的条目表示该项无要求, 在不支持 `true` 的 shell 中直接视为通过.
++ Runtime: none. Check: `true`; exiting with status 0 means this item has no runtime to detect.
++ Third-party dependencies: none. Check: `true`; exiting with status 0 means this item has no packages to install or import.
++ External programs and authentication: none. Check: `true`; exiting with status 0 means this item has no external programs or authentication to detect. The ability to read PDFs and fetch linked content is provided by the executing tool and does not require a specific program.
++ Check commands are written for a POSIX shell (sh/bash). An item whose check command is `true` means that item has no requirement; in a shell that does not support `true`, treat it as passed directly.
 
-## 核心原则
+## Core Principles
 
-+ 第二遍的价值在于 mental model 和 evidence map 的准确性, 而不是篇幅. 报告不追求更长更全, 质量看逻辑链审计是否到位.
-+ 必须检查逻辑链是否闭合: 方法的机制是否真的指向期望效果, 实验是否真的验证了 claim, 每个断点都要明确指出.
-+ 作者 claim 与自己的判断分开措辞, 重要结论绑定论文内的证据定位.
-+ 不因 outperform 就认为更好, 必须考虑 compute, data, parameter count 等 confounders.
-+ 区分 correlation, empirical evidence 和 causal explanation: 实验显示相关不等于机制得到解释.
-+ 数学阅读服务于理解: 只深入支撑核心贡献的公式, 标准公式说明来源和作用即可, 不逐行推导.
-+ 第一遍报告可作起点, 但关键判断必须回看原论文验证; 缺信息时不猜测 implementation details, 如实写入未解决缺口.
++ The value of the second pass lies in the accuracy of the mental model and the evidence map, not in length. The report does not aim to be longer or more complete; quality is judged by whether the logic-chain audit is thorough.
++ The logic chain must be checked for closure: whether the method's mechanism truly points to the expected effect, and whether the experiments truly validate the claim; every break must be pointed out explicitly.
++ Word the authors' claims and your own judgments separately, and tie important conclusions to evidence locations inside the paper.
++ Do not treat outperforming as being better; confounders such as compute, data, and parameter count must be considered.
++ Distinguish correlation, empirical evidence, and causal explanation: experiments showing correlation do not mean the mechanism has been explained.
++ Math reading serves understanding: go deep only into the equations that support the central contribution; standard equations only need their source and role explained, without line-by-line derivation.
++ The first-pass report may serve as a starting point, but key judgments must be verified against the original paper; when information is missing, do not guess implementation details, and record the unresolved gap truthfully.
 
-## 工作流程
+## Workflow
 
-### 1. 获取输入与确认上下文
+### 1. Acquire Input and Confirm Context
 
-接受用户提供的 PDF, arXiv 页面, 论文全文文本或其他可读取的论文格式.
+Accept a PDF, an arXiv page, full paper text, or another readable paper format provided by the user.
 
-+ 链接输入先获取论文原文, 获取失败时说明原因并停止. 仅有第一遍报告不能替代原文; 非论文输入说明不适用并停止.
-+ PDF 内容解析失败时, 明确向用户指出失败并停止, 不根据标题或常识猜测论文内容继续输出报告.
-+ 用户提供第一遍报告 (Paper Snapshot) 时, 以其为起点并在报告中标注其结论需回原文验证; 未提供时不要求先跑第一遍, 直接进入第二遍.
++ For link inputs, fetch the paper's original text first; when fetching fails, explain why and stop. A first-pass report alone cannot replace the original text; for non-paper input, state that this skill does not apply and stop.
++ When PDF content parsing fails, explicitly tell the user that it failed and stop; do not guess the paper's content from the title or general knowledge and keep producing a report.
++ When the user provides a first-pass report (Paper Snapshot), use it as a starting point and mark in the report that its conclusions need verification against the original text; when it is not provided, do not require running the first pass first; go straight to the second pass.
 
-### 2. 按第二遍范围阅读
+### 2. Read Within the Second-Pass Scope
 
-按以下范围完整阅读:
+Read completely within the following scope:
 
 1. Title, Abstract
 2. Introduction
-3. Related Work (与定位贡献相关的部分)
+3. Related Work (the parts relevant to positioning the contribution)
 4. Method / Approach
 5. Architecture / Algorithm
-6. 核心公式
+6. Core equations
 7. Experiments
 8. Ablation
 9. Analysis / Discussion
 10. Limitations
 11. Conclusion
-12. 必要时: 与主实验直接相关的 appendix 部分
+12. When necessary: appendix sections directly related to the main experiments
 
-明确不做 (留给第三遍): 逐个推导公式, 检查每个证明, 全部 implementation details, 全部 appendix, 复现代码.
+Explicitly out of scope (left for the third pass): deriving equations one by one, checking every proof, all implementation details, the entire appendix, and reproducing code.
 
-### 3. 建立方法 mental model
+### 3. Build a Mental Model of the Method
 
-阅读完成后, 确认以下问题都能回答; 无法回答时如实说明, 不假装理解:
+After reading, confirm that all of the following questions can be answered; when they cannot, say so truthfully rather than pretending to understand:
 
-1. **Inputs / Outputs**: 方法的输入和输出具体是什么?
-2. **Components**: 方法由哪些组件构成, 各自做什么?
-3. **Data flow**: 数据如何在组件间流动, 形状和依赖关系如何?
-4. **Training / Optimization**: 训练目标是什么, loss 由哪些项组成, 优化哪些参数, 是否多阶段?
-5. **Inference**: 推理时与训练有何差异, 额外开销是什么?
-6. **Key innovation**: 真正改变结果的关键机制是哪个, 为什么它可能有效?
-7. **Difference from baseline**: 与 baseline 的结构差异是什么? 适用时使用 `A -> B -> C` vs `A -> X -> B -> C` 的结构对比.
-8. **Why it might work**: 机制层面的因果解释是什么, 论文给出的是解释还是只有相关性证据?
+1. **Inputs / Outputs**: What exactly are the method's inputs and outputs?
+2. **Components**: What components is the method made of, and what does each do?
+3. **Data flow**: How does data flow between components, and what are the shapes and dependencies?
+4. **Training / Optimization**: What is the training objective, which terms make up the loss, which parameters are optimized, and is it multi-stage?
+5. **Inference**: How does inference differ from training, and what is the extra overhead?
+6. **Key innovation**: Which mechanism actually changes the result, and why might it work?
+7. **Difference from baseline**: What is the structural difference from the baseline? When applicable, use the structural comparison `A -> B -> C` vs `A -> X -> B -> C`.
+8. **Why it might work**: What is the causal explanation at the mechanism level, and does the paper give an explanation or only correlational evidence?
 
-### 4. 阅读关键公式
+### 4. Read the Key Equations
 
-只深入支撑核心贡献的关键公式, 每个公式优先回答:
+Go deep only into the key equations that support the central contribution; for each equation, answer first:
 
-+ 它想计算什么, 输入和输出是什么?
-+ 各项分别起什么作用, 去掉某项会怎样?
-+ 它与核心 idea 的关系是什么?
++ What is it meant to compute ( `它想计算什么` ), and what are its inputs and outputs?
++ What role does each term play ( `各项分别起什么作用, 去掉某项会怎样` )?
++ How does it relate to the core idea ( `与核心 idea 的关系` )?
 
-标准公式说明来源和在本方法中的作用即可, 不逐行推导.
+For standard equations, explaining their source and their role in this method is enough; do not derive them line by line.
 
-### 5. 审计实验与映射 claim
+### 5. Audit Experiments and Map Claims
 
-将每个主要 claim 映射到支撑它的实验, 逐项检查:
+Map every major claim to the experiments that support it, checking item by item:
 
-+ **Baselines**: 是否包含强 baseline, 对比是否公平, 预算 / 数据 / 模型大小等 confounders 是否被控制?
-+ **Metrics**: 指标是否真的对应 claim, 是否只报告有利指标?
-+ **Ablations**: 哪些模块真正有效, ablation 结果是否支持论文的 mechanism 解释?
-+ **Generalization**: 是否覆盖不同 dataset, 模型规模, 任务或分布?
-+ **Cost**: 数据量, FLOPs, 参数量, latency, memory, pipeline 复杂度, annotation 成本是否报告?
++ **Baselines**: Are strong baselines included, is the comparison fair, and are confounders such as budget, data, and model size controlled?
++ **Metrics**: Do the metrics really correspond to the claim, and are only favorable metrics reported?
++ **Ablations**: Which modules are truly effective, and do the ablation results support the paper's mechanism explanation?
++ **Generalization**: Do the experiments cover different datasets, model scales, tasks, or distributions?
++ **Cost**: Are data volume, FLOPs, parameter count, latency, memory, pipeline complexity, and annotation cost reported?
 
-### 6. 生成报告
+### 6. Generate the Report
 
-严格按照 [报告模板](references/report-format.md) 的 16 节结构输出 `# Second-Pass Reading Report`.
+Output `# Second-Pass Reading Report` strictly following the 16-section structure of the [report template](references/report-format.md).
 
-+ theory, survey, benchmark 等类型中不适配的项目注明不适用, 按证明, 分类框架或数据集评估等实际证据组织内容, 不硬凑训练或实验细节.
-+ 第 15 节 Third-Pass Decision 给出 `DEEP READ / SELECTIVE DEEP READ / STOP` 三选一.
-+ Evidence Index 的定位必须来自实际读取的内容, 严禁伪造; 无法定位的判断如实说明.
++ For paper types such as theory, survey, or benchmark where items do not fit, mark them as not applicable and organize the content around the actual evidence, such as proofs, a taxonomy, or dataset evaluation, rather than forcing in training or experiment details.
++ Section 15, Third-Pass Decision, gives exactly one of `DEEP READ / SELECTIVE DEEP READ / STOP`.
++ Evidence Index locations must come from content actually read and must never be fabricated; judgments that cannot be located must say so truthfully.
 
-## 操作边界
+## Operating Boundaries
 
-+ 不逐段摘要, 不复述第一遍报告的全部内容.
-+ 不做第三遍的事: 逐个推导公式, 检查证明, 读取全部 implementation details, 复现代码.
-+ 不把作者 claim 当作事实; Limitations 区分作者承认 / 论文可观察 / 自己推测三类.
-+ 缺失信息写入 What I Still Don't Understand, 不猜测 implementation details.
-+ 不沿用第一遍报告的结论而不回原文验证.
++ Do not summarize paragraph by paragraph, and do not restate the entire first-pass report.
++ Do not do third-pass work: deriving equations one by one, checking proofs, reading all implementation details, or reproducing code.
++ Do not treat the authors' claims as facts; Limitations distinguishes three categories: acknowledged by the authors, observable from the paper, and inferred by yourself.
++ Record missing information in What I Still Don't Understand; do not guess implementation details.
++ Do not carry over the first-pass report's conclusions without verifying them against the original text.

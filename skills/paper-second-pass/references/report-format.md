@@ -1,10 +1,10 @@
-# 报告模板
+# Report Template
 
-每次执行 paper-second-pass 都按本模板结构输出报告. 报告标题固定为 `# Second-Pass Reading Report`. 头部字段之后是 16 个编号小节.
+Every paper-second-pass execution outputs a report following this template's structure. The report title is fixed as `# Second-Pass Reading Report`. The header fields are followed by 16 numbered sections.
 
-报告正文使用简体中文, 论文原有术语保留英文原文. 关键判断尽可能给出论文内的证据定位, 引用格式见第 16 节.
+The report body uses Simplified Chinese, and paper terminology keeps its original English wording. For key judgments, give evidence locations inside the paper wherever possible; see Section 16 for the citation format.
 
-## 头部字段
+## Header Fields
 
 ```text
 # Second-Pass Reading Report
@@ -16,22 +16,22 @@
 **First-pass verdict:**  (可选, 用户提供第一遍报告时填写)
 ```
 
-## 16 节结构
+## 16-Section Structure
 
 ### 1. Executive Understanding
 
-用 5-10 句话按逻辑链重建论文, 覆盖以下环节:
+Rebuild the paper according to the logic chain in 5-10 sentences, covering the following stages:
 
 ```text
 Problem -> Gap -> Idea -> Method -> Evidence -> Result
 ```
 
-+ 每个环节至少一句, 不逐段摘要, 不展开细节.
-+ Result 部分只写最重要的结果, 细节留给第 8 节.
++ At least one sentence per stage; do not summarize paragraph by paragraph or expand details.
++ In the Result part, write only the most important results; leave details to Section 8.
 
 ### 2. Problem Formulation
 
-用固定小节块说明论文如何形式化问题:
+Explain how the paper formalizes the problem using a fixed block of subsections:
 
 ```text
 Given: ...
@@ -40,12 +40,12 @@ Constraints: ...
 Evaluation criterion: ...
 ```
 
-+ 论文不是典型 input-output 任务时, 用适合该论文的形式重述问题, 不硬套四项.
-+ 区分论文显式给出的设定与自己补充的理解.
++ When the paper is not a typical input-output task, restate the problem in a form that suits it instead of forcing the four items.
++ Distinguish the setup the paper explicitly gives from your own added understanding.
 
 ### 3. Method Mental Model
 
-先给一个 30 秒能读完的解释, 再给详细流程:
+Give an explanation that takes 30 seconds to read first, then the detailed flow:
 
 ```text
 30-second explanation:
@@ -55,22 +55,22 @@ Detailed flow:
 ...
 ```
 
-+ Detailed flow 的每一步说明它做什么, 为什么需要它, 是否属于论文的创新点.
-+ 沿用 skill 第 3 步的必答问题覆盖: Inputs / Outputs, Components, Data flow, Training / Optimization, Inference, Key innovation.
-+ 与 baseline 对比时使用结构对比, 例如 `A -> B -> C` vs `A -> X -> B -> C`, 并指出差异步骤.
++ For each step of the Detailed flow, explain what it does, why it is needed, and whether it is part of the paper's innovation.
++ Cover the mandatory questions from step 3 of the skill: Inputs / Outputs, Components, Data flow, Training / Optimization, Inference, Key innovation.
++ When comparing with the baseline, use a structural comparison, for example `A -> B -> C` vs `A -> X -> B -> C`, and point out the differing step.
 
 ### 4. Core Components
 
-用 markdown 表格列出真正重要的组件, 只保留理解方法必需的行, 不罗列全部模块:
+List the truly important components in a markdown table, keeping only the rows necessary to understand the method and not enumerating every module:
 
 | Component | Function | Why needed | Novel? | Evidence |
 
-+ Novel? 一列区分 `new` / `existing` / `adapted`, 不确定时如实标注.
-+ Evidence 一列给出论文内定位, 见第 16 节的引用格式.
++ The Novel? column distinguishes `new` / `existing` / `adapted`; mark it truthfully when uncertain.
++ The Evidence column gives the location inside the paper; see Section 16 for the citation format.
 
 ### 5. Key Equations
 
-只列支撑核心贡献的关键公式, 每个公式回答五要素:
+List only the key equations that support the central contribution; each equation answers five elements:
 
 ```text
 Equation: (编号或定位)
@@ -80,12 +80,12 @@ Intuition: 直觉理解, 各项作用, 去掉某项会怎样
 Connection to core idea: 与核心 idea 的关系
 ```
 
-+ 标准公式说明来源和在本方法中的作用即可, 不逐行推导.
-+ 无关键公式时明确写: `No essential equation is required to understand the central contribution.`
++ For standard equations, explaining their source and their role in this method is enough; do not derive them line by line.
++ When there is no key equation, explicitly write: `No essential equation is required to understand the central contribution.`
 
 ### 6. What Is Actually New?
 
-用固定三块区分组合与创新:
+Use three fixed blocks to separate combination from innovation:
 
 ```text
 Known ingredients:
@@ -98,48 +98,48 @@ Potentially novel contribution:
 ...
 ```
 
-+ 方法只是组合已有技术时直接说明, 不拔高.
-+ Potentially novel contribution 使用"作者声称"等措辞标明这是作者的 claim.
++ When the method merely combines existing techniques, say so directly and do not inflate it.
++ In Potentially novel contribution, use wording such as `作者声称` ("the authors claim") to mark this as the authors' claim.
 
 ### 7. Experiment -> Claim Map
 
-用 markdown 表格将主要 claim 映射到支撑实验, 不遗漏论文的主要 claim:
+Use a markdown table to map major claims to the experiments that support them, without omitting any major claim:
 
 | Author Claim | Supporting Experiment | Result | Does it support the claim? | Caveat |
 
-+ Author Claim 使用"作者声称"措辞, 转述不添加.
-+ Result 抄自论文对应 Table 或 Figure, 并附定位.
-+ Does it support the claim? 区分 `fully supported` / `partially supported` / `not supported`, 并说明理由.
-+ Caveat 写 confounders (compute, data, parameter count), 指标选择等保留意见.
++ In Author Claim, use `作者声称` ("the authors claim") wording; paraphrase without adding.
++ In Result, copy from the corresponding Table or Figure in the paper and attach the location.
++ In Does it support the claim?, distinguish `fully supported` / `partially supported` / `not supported` and explain the reason.
++ In Caveat, write confounders (compute, data, parameter count), metric choices, and other reservations.
 
 ### 8. Most Important Results
 
-列出 3-5 个最重要的结果, 每项包含:
+List the 3-5 most important results, each including:
 
-+ Figure / Table 定位
-+ 对比对象 (与哪个 baseline 或设置比较)
-+ 具体数字, 必须抄自论文对应 Table 并附定位, 不凭记忆或概括改写
-+ 该结果是否实际重要, 为什么
++ Figure / Table location
++ The comparison target (which baseline or setting it is compared with)
++ Specific numbers, which must be copied from the corresponding Table in the paper with the location attached, not recalled from memory or rewritten as a summary
++ Whether the result is actually important, and why
 + caveat
 
 ### 9. Ablation Analysis
 
-回答三个问题:
+Answer three questions:
 
-+ 哪些组件被 ablation 证明真正有效, 效果如何?
-+ 哪些设计选择影响有限或未被充分验证?
-+ ablation 结果是否支持论文的 mechanism 解释? 不支持时指出断点.
++ Which components are shown by ablation to be truly effective, and by how much?
++ Which design choices have limited impact or are not sufficiently validated?
++ Do the ablation results support the paper's mechanism explanation? When they do not, point out the break.
 
 ### 10. Assumptions
 
-区分显式假设与推断假设:
+Distinguish explicit assumptions from inferred assumptions:
 
-+ 显式假设: 论文中明确写出的假设.
-+ 推断假设: 方法成立所依赖但论文未明说的假设, 逐条标记 `Inference, not explicitly stated by authors`.
++ Explicit assumptions: assumptions the paper states clearly.
++ Inferred assumptions: assumptions the method relies on but the paper does not state; mark each one with `Inference, not explicitly stated by authors`.
 
 ### 11. Limitations and Failure Modes
 
-用固定三块, 三块性质不同不得混写:
+Use three fixed blocks; the three blocks have different natures and must not be mixed:
 
 ```text
 Authors acknowledge:
@@ -152,44 +152,44 @@ Potential failure modes:
 ...
 ```
 
-+ 第一块是作者自己承认的 limitation.
-+ 第二块是从论文实验和文本中可观察到的问题, 附证据定位.
-+ 第三块是自己的推测, 不得写成事实.
++ The first block is the limitation the authors themselves acknowledge.
++ The second block is problems observable from the paper's experiments and text, with evidence locations attached.
++ The third block is your own inference and must not be written as fact.
 
 ### 12. Cost / Trade-offs
 
-说明方法在以下维度上的代价与权衡:
+Explain the method's costs and trade-offs along the following dimensions:
 
 + quality vs compute, data, latency, memory
-+ 复杂度, engineering effort
-+ interpretability 或其他被牺牲的维度
++ complexity, engineering effort
++ interpretability or other sacrificed dimensions
 
-+ 论文未报告的项如实标注 `not reported`, 不替作者补全.
++ Items the paper does not report must be marked truthfully as `not reported`; do not fill them in on the authors' behalf.
 
 ### 13. Strongest and Weakest Part
 
-各一段:
+One paragraph each:
 
-+ **Strongest part:** 说明论文最有力之处并给出理由.
-+ **Weakest part:** 说明论文最薄弱之处并给出理由.
++ **Strongest part:** explain the paper's strongest aspect and give the reason.
++ **Weakest part:** explain the paper's weakest aspect and give the reason.
 
-+ 理由绑定证据定位, 不写空泛评价.
++ Bind reasons to evidence locations; do not write vague evaluations.
 
 ### 14. What I Still Don't Understand
 
-列出未解决的理解缺口, 可包括: unclear detail, unexplained result, missing baseline, ambiguous formula, insufficient ablation.
+List the unresolved understanding gaps, which may include: unclear detail, unexplained result, missing baseline, ambiguous formula, insufficient ablation.
 
-+ 不硬凑条目, 也不省略真实缺口; 无缺口时如实说明.
++ Do not pad the list, and do not omit real gaps; when there are no gaps, say so truthfully.
 
 ### 15. Third-Pass Decision
 
-给出一个明确判断:
+Give one clear judgment:
 
 ```text
 **Recommendation: DEEP READ / SELECTIVE DEEP READ / STOP**
 ```
 
-三选一. `DEEP READ` 对应完整第三遍; `SELECTIVE DEEP READ` 必须指出具体问题及需要检查的公式, 实验或代码范围, 供第三遍选择性模式使用; `STOP` 说明停止理由, 后续优先级和问题可写不适用, 不为满足数量硬凑. 然后按适用情况回答:
+Choose exactly one. `DEEP READ` corresponds to a complete third pass; `SELECTIVE DEEP READ` must specify the concrete questions and the scope of equations, experiments, or code that need checking, for the third pass's selective mode; `STOP` explains the reason for stopping, and subsequent priorities and questions may be written as not applicable rather than padded to satisfy a count. Then answer according to the applicable case:
 
 **为什么值得 (或不值得) 第三遍:**
 
@@ -205,13 +205,13 @@ Potential failure modes:
 
 **第三遍要解决的具体问题:**
 
-+ 列出具体问题, 例如某公式某项的推导, 某个实验设置的公平性, 某个实现细节; 不写宽泛目标.
++ List concrete questions, such as the derivation of a term in some equation, the fairness of some experimental setting, or some implementation detail; do not write broad goals.
 
 ### 16. Evidence Index
 
-汇总全报告关键判断的论文内定位: Section, Page, Figure, Table, Equation, Appendix.
+Summarize the in-paper locations of the report's key judgments: Section, Page, Figure, Table, Equation, Appendix.
 
-引用格式示例:
+Citation format examples:
 
 ```text
 > Evidence: Section 3.2, p.4
@@ -219,5 +219,5 @@ Potential failure modes:
 > Evidence: Equation (5)
 ```
 
-+ 定位必须来自实际读取的内容, 严禁伪造页码, section, figure 或 table.
-+ 无法给出定位的关键判断, 如实说明.
++ Locations must come from content actually read; fabricating page numbers, sections, figures, or tables is strictly forbidden.
++ For key judgments whose location cannot be given, say so truthfully.

@@ -169,12 +169,12 @@ test("创建请求的目录和骨架", () =>
     const text = fs.readFileSync(path.join(root, "SKILL.md"), "utf8");
     assert.match(text, /name: "my-skill"/u);
     assert.match(text, /description: ""/u);
-    assert.match(text, /^## 前提条件$/mu);
+    assert.match(text, /^## Prerequisites$/mu);
     assert.match(text, /TODO/u);
     assert.match(result.stdout, /名称已归一化: My_Skill -> my-skill/u);
     assert.match(result.stdout, /已创建: /u);
     assert.match(result.stdout, /下一步: /u);
-    assert.match(result.stdout, /前提条件/u);
+    assert.match(result.stdout, /Prerequisites/u);
   }));
 
 test("已存在的目标目录不被覆盖", () =>
@@ -223,8 +223,8 @@ test("填写 description 和正文后通过 strict 校验", () =>
         "description: 处理演示数据. 在用户要求演示时使用."
       )
       .replace(
-        /## 前提条件[\s\S]*$/u,
-        "## 前提条件\n\n+ Node.js 20+.\n  检查: `node --version`\n\n## 流程\n\n1. 执行.\n"
+        /## Prerequisites[\s\S]*$/u,
+        "## Prerequisites\n\n+ Node.js 20+.\n  Check: `node --version`\n\n## Workflow\n\n1. Execute.\n"
       );
     fs.writeFileSync(skillFile, text, "utf8");
     const validation = run(VALIDATOR, [root, "--strict"]);
@@ -247,8 +247,8 @@ test("assets 目录中的文件不触发未引用警告", () =>
           "description: 处理演示数据. 在用户要求演示时使用."
         )
         .replace(
-          "<!-- TODO: 填写上方 description, 并在本节之后补充实际流程正文, 同时删除两处 TODO. 占位符不能留在交付物中. -->",
-          "## 流程\n\n1. 使用 assets/logo.txt.\n"
+          "<!-- TODO: Fill in the description above, add the actual workflow body after this section, and delete both TODOs. Do not leave placeholders in the deliverable. -->",
+          "## Workflow\n\n1. Use assets/logo.txt.\n"
         ),
       "utf8"
     );

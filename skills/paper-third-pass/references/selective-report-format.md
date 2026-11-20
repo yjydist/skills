@@ -1,28 +1,28 @@
-# 选择性深读报告模板
+# Selective Deep-Reading Report Template
 
-仅用于 paper-third-pass 的选择性模式. 报告正文使用简体中文, 保留必要的论文术语. 标题使用 `# 选择性深读报告`, 注明论文标题和实际读取的来源, 按以下四部分输出.
+Used only for paper-third-pass's selective mode. The report body uses Simplified Chinese and keeps the necessary paper terminology. The title is `# 选择性深读报告` (Selective Deep-Reading Report); note the paper title and the sources actually read, and output the following four parts: 阅读范围 (Reading Scope), 逐问题分析 (Per-Question Analysis), 未解决问题 (Unresolved Questions), and 证据索引 (Evidence Index).
 
 ## 1. 阅读范围
 
-+ 列出本次要回答的具体问题, 说明来自用户指定还是第二遍建议.
-+ 列出实际检查的章节, 公式, 图表及代码范围. 代码未提供, 无法访问或未检查时分别如实说明.
-+ 明确未检查的范围. 只读取解决问题所需的部分及必要上下文, 不声称完成全篇审计.
++ List the concrete questions to answer this time, and state whether they come from the user or from the second pass's recommendation.
++ List the sections, equations, figures, tables, and code scope actually inspected. When code is not provided, is inaccessible, or was not inspected, state each case honestly.
++ State the scope not inspected explicitly. Read only the parts needed to resolve the questions plus necessary context; do not claim a full-paper audit was completed.
 
 ## 2. 逐问题分析
 
-每个问题单独分析, 包含以下内容:
+Analyze each question separately, covering the following:
 
-+ 问题及结论: 直接回应问题, 无法确定时说明目前能确定到什么程度.
-+ 推理: 展示必要的公式推导, 实验对比或代码路径, 解释判断如何形成.
-+ 证据: 给出实际读取的论文或代码定位; 关键前序结论必须回原文验证.
-+ 限制: 说明缺失信息, 尚未控制的变量或其他可能解释, 不把未报告的信息补成事实.
++ Question and conclusion: answer the question directly; when it cannot be determined, state how far it can currently be determined.
++ Reasoning: show the necessary equation derivations, experimental comparisons, or code paths, and explain how the judgment was formed.
++ Evidence: give the in-paper or in-code locations actually read; key prior conclusions must be verified against the original paper.
++ Limitations: state missing information, variables not yet controlled, or other possible explanations; do not turn unreported information into facts.
 
-区分作者声称, 论文证据, 自己的推断和推测. 问题之间共享证据时可以交叉引用, 不重复完整摘要. 只有与问题直接相关时才给出复现步骤或研究延伸.
+Distinguish author claims, paper evidence, your own inference, and speculation. When questions share evidence, cross-reference it instead of repeating a full summary. Give reproduction steps or research extensions only when directly relevant to the question.
 
 ## 3. 未解决问题
 
-列出本轮仍无法回答的部分及原因, 给出能解决该缺口的具体下一步. 无缺口时如实说明. 新发现的问题超出当前范围时记录下来, 不自动扩展为全篇深读.
+List the parts still unanswerable in this round and why, and give concrete next steps that could close each gap. When there is no gap, say so honestly. When newly discovered questions fall outside the current scope, record them without automatically expanding into a full deep read.
 
 ## 4. 证据索引
 
-将关键结论对应到 Section, Page, Figure, Table, Equation, Appendix 或代码文件位置. 定位来自本次实际读取的材料, 无法定位时明确说明, 不伪造编号或行号.
+Map key conclusions to Section, Page, Figure, Table, Equation, Appendix, or code file locations. Locations come from the material actually read this time; when a location cannot be given, state it explicitly and do not fabricate numbers or line numbers.

@@ -1,159 +1,159 @@
-# skill 写作方法
+# Skill Writing Method
 
-本文件回答"怎样写得好用".
+This file answers "how to write a skill that is actually usable".
 
-## 1. 描述公式与同级竞争测试
+## 1. Description Formula and Sibling Competition Test
 
-`name` 和 `description` 会进入 skill 列表; 其中 `description` 承担匹配, 是激活前唯一的自然语言匹配依据. 它同时承担两件事: 说明做什么, 说明何时使用.
+`name` and `description` enter the skill list; `description` carries the matching and is the only natural-language matching signal before activation. It carries two things at once: what the skill does, and when to use it.
 
-基本公式:
+Basic formula:
 
 ```text
 <What the skill does and outputs>. Use when <user requests, objects, actions, or formats>.
 ```
 
-写法:
+How to write it:
 
-+ 用第三人称或祈使动词短语开头, 不写 "I can help you" 或 "You can use this".
-+ 写出用户请求对应的具体名词和动词, 不只写领域名.
-+ 说明相邻请求的边界, 让不该触发的请求能被排除.
-+ 始终使用 English 作为自然语言. 即使目标用户的日常请求为中文或中英混用, `description` 仍以英文编写, 并将请求中的具体对象, 动作, 格式词和排除边界映射为准确的英文触发短语.
-+ 把最关键的触发词放在前面. 部分客户端会压缩或截断描述.
++ Start with a third-person or imperative verb phrase; do not write "I can help you" or "You can use this".
++ Write the concrete nouns and verbs of the user's request, not just the domain name.
++ Describe the boundary against adjacent requests so requests that should not trigger can be excluded.
++ Always use English as the natural language. Even when the target users' everyday requests are in Chinese or mixed Chinese and English, write `description` in English and map the concrete objects, actions, format words, and exclusion boundaries in those requests to accurate English trigger phrases.
++ Put the most critical trigger words first. Some clients compress or truncate descriptions.
 
-对比例子:
+Comparison example:
 
 ```yaml
-# 只有主题, 无法判断何时使用
+# Only a topic; cannot tell when to use it
 description: Helps organize meeting content.
 
-# 有动作, 对象和触发语境
+# Has action, object, and trigger context
 description: Turn meeting notes into structured minutes, extract decisions and action items, and assign owners and due dates. Use when the user shares meeting notes, mentions action items, or asks to organize follow-up tasks.
 ```
 
-### 同级竞争测试
+### Sibling Competition Test
 
-测试只用 `description`, 不读正文. 客户端在选择 skill 时看不到正文, 正文写得再清楚也不能补救描述.
+Test only with `description`, without reading the body. Clients cannot see the body when choosing a skill, so a clear body cannot compensate for a weak description.
 
-1. 列出同一仓库或同一安装位置中所有 skill 的 `name` 和 `description`. 竞争范围是本仓库或本安装位置中面向用户的 skill; 外部工具自带的工具型 skill (例如 `.agents/skills` 下的 OpenSpec skill) 默认不参与用户 skill 的触发竞争, 若目标分发环境会加载它们, 则另行测试.
-2. 准备一组目标请求, 保持使用用户的真实请求语言 (如中文日常口语或中英混用), 覆盖不同措辞.
-3. 对每条请求, 只根据各 skill 的英文 `description` 判断哪些 skill 能匹配, 选出最合适的一个.
-4. 合格标准: 每条目标请求只定位到本 skill; 不该由本 skill 处理的请求不会定位到它.
-5. 两个 skill 同时匹配时, 调整职责边界或描述措辞, 直到只有一个匹配.
+1. List the `name` and `description` of every skill in the same repository or installation location. The competition scope is the user-facing skills in this repository or installation location; tool skills shipped with external tools (for example the OpenSpec skills under `.agents/skills`) do not join user-skill trigger competition by default, and are tested separately if the target distribution environment loads them.
+2. Prepare a set of target requests, keeping the user's real request language (such as casual Chinese or mixed Chinese and English) and covering different phrasings.
+3. For each request, judge only from each skill's English `description` which skills match, and pick the most suitable one.
+4. Pass criterion: each target request resolves to this skill alone; a request that this skill should not handle does not resolve to it.
+5. When two skills match at once, adjust the responsibility boundary or the description wording until only one matches.
 
-记录示例:
+Record example:
 
-| 请求 | 可能匹配 | 结论 | 依据 |
+| Request | Possible match | Conclusion | Basis |
 | --- | --- | --- | --- |
-| 把这次会议的待办整理出来 | 本 skill | 本 skill | 英文描述包含 `meeting notes`, `minutes`, `action items`, `follow-up tasks` |
-| 给这次改动写提交消息 | 提交 skill | 其他 skill | 本 skill 的描述不含 `commit` 或代码改动 |
-| 解释一下什么是行动项 | 无 | 不触发 | 属于模型常识, 描述没有要求解释概念 |
+| 把这次会议的待办整理出来 | This skill | This skill | The English description contains `meeting notes`, `minutes`, `action items`, `follow-up tasks` |
+| 给这次改动写提交消息 | A commit skill | Another skill | This skill's description contains neither `commit` nor code changes |
+| 解释一下什么是行动项 | None | No trigger | It is model common knowledge, and the description does not ask for concept explanations |
 
-最后一行同时也是负例: 描述不应宽泛到把常识问答也吸进来.
+The last row is also a negative example: the description should not be so broad that it pulls in common-knowledge Q&A.
 
-## 2. 触发语料的构成
+## 2. Trigger Corpus Composition
 
-触发语料用于验证描述是否能稳定定位. 语料不是单元测试, 不需要覆盖所有分支, 但必须覆盖真实的措辞差异.
+The trigger corpus verifies whether the description resolves reliably. The corpus is not a unit test and does not need to cover every branch, but it must cover real phrasing differences.
 
-正例建议取 5-10 条, 覆盖:
+Take 5-10 positives covering:
 
-+ 明确点名 skill 的请求.
-+ 用户日常口语, 不含 skill 名称.
-+ 只给关键词或对象名的简短请求.
-+ 带完整背景和交付要求的请求.
-+ 与目标请求同义但用词不同的请求.
++ Requests that explicitly name the skill.
++ Everyday user phrasing that does not contain the skill name.
++ Short requests that give only a keyword or an object name.
++ Requests with full context and delivery requirements.
++ Requests synonymous with the target request but worded differently.
 
-负例建议取 3-5 条, 覆盖:
+Take 3-5 negatives covering:
 
-+ 与目标领域接近, 但应由相邻 skill 处理的请求.
-+ 只需模型常识或一次推理的请求.
-+ 一次性任务, 不值得激活 skill.
-+ 需要另一个工具或另一类交付物的请求.
++ Requests close to the target domain that an adjacent skill should handle.
++ Requests needing only model common knowledge or a single inference.
++ One-off tasks not worth activating a skill for.
++ Requests needing another tool or another kind of deliverable.
 
-太简单, 不需要 skill 的请求不要作为正例. 它们会让描述显得过宽, 也无法证明 skill 有价值; 它们是有效的负例, 用来排除过宽的描述.
+Do not use requests that are too simple to need a skill as positives. They make the description look over-broad and cannot show that the skill has value; they are effective negatives that rule out an over-broad description.
 
-每条语料记录:
+Record each corpus entry as:
 
-| 字段 | 内容 |
+| Field | Content |
 | --- | --- |
-| 请求 | 用户原话或接近原话的表述 |
-| 期望归属 | 本 skill, 其他 skill 或无 |
-| 判断依据 | 描述中的哪个词或边界支持这个判断 |
-| 实际结果 | 自动判断或人工判断的结果 |
+| Request | The user's wording or something close to it |
+| Expected owner | This skill, another skill, or none |
+| Basis for judgment | Which word or boundary in the description supports this judgment |
+| Actual result | The automatic or manual judgment result |
 
-修改描述后重跑整组语料, 不只重跑失败的那条. 只修一个用例容易把描述推向另一个极端, 让其他请求失效.
+After changing the description, re-run the whole corpus rather than only the failing entry. Fixing a single case tends to push the description to another extreme and break other requests.
 
-无法启动独立会话时, 由执行者按描述人工判断, 在结果中标注"人工判断", 不写成已自动验证.
+When an independent session cannot be started, the executor judges manually from the description, marks the result 人工判断 (manual judgment), and does not write it as automatically verified.
 
-## 3. 正文模式
+## 3. Body Patterns
 
-正文按执行顺序组织, 常见结构:
+Organize the body in execution order, with this common structure:
 
-1. 目的和适用边界.
-2. 工作流程, 按步骤编号.
-3. 每步需要的输入, 判断条件和失败处理.
-4. 交付前检查或操作边界.
+1. Purpose and applicable boundaries.
+2. Workflow, numbered by step.
+3. The input, judgment conditions, and failure handling each step needs.
+4. Pre-delivery checks or operating boundaries.
 
-写作要求:
+Writing requirements:
 
-+ 每条规则都应能改变执行行为. 只解释来源, 历史或动机的段落删掉.
-+ 决策规则留在正文, 因为它们每次激活都要用.
-+ 确定且可重复执行的操作放进 `scripts/`, 正文说明何时调用和如何读结果.
-+ 只在部分分支需要的细节放进 `references/`, 正文说明读取条件.
-+ 不复制参考文件或脚本中的硬约束. 需要时指向唯一来源, 避免两处漂移.
-+ 正文说明参考文件的读取条件, 让执行者不需要在参考文件之间继续寻找入口.
-+ 参数和分支用表格, 有先后关系的步骤用编号列表, 交付检查用清单.
-+ 不写模板化章节. 骨架存在后很少被删除, 容易留下与 skill 无关的段落.
++ Every rule should be able to change execution behavior. Delete paragraphs that only explain origin, history, or motivation.
++ Keep decision rules in the body, because they are used on every activation.
++ Put deterministic, repeatable operations in `scripts/`, and state in the body when to call them and how to read the result.
++ Put details needed only on some branches in `references/`, and state the reading condition in the body.
++ Do not copy hard constraints from reference files or scripts. Point to the single source when needed, to avoid drift between two copies.
++ State the reading condition of each reference file in the body so the executor does not have to keep hunting for an entry point among reference files.
++ Use tables for parameters and branches, numbered lists for steps with a fixed order, and checklists for pre-delivery checks.
++ Do not write boilerplate sections. Scaffolding is rarely deleted once it exists and easily leaves paragraphs unrelated to the skill.
 
-对比例子:
+Comparison example:
 
 ```markdown
-# 差: 只解释背景, 不改变执行
-PDF 是一种常见的文档格式, 包含文本和图片. 处理 PDF 有很多库,
-选择合适的库需要了解它们的历史和差异.
+# Bad: only explains background, does not change execution
+PDF is a common document format that contains text and images. Processing PDFs involves many libraries,
+and choosing the right one requires understanding their history and differences.
 
-# 好: 直接给出判断和动作
-需要抽取文本时使用 pdfplumber. 输出表格时保留原始行列,
-合并页面时先确认页面顺序.
+# Good: gives the judgment and the action directly
+Use pdfplumber when you need to extract text. Keep the original rows and columns when outputting tables,
+and confirm page order before merging pages.
 ```
 
-## 4. 按步骤分配自由度
+## 4. Assigning Degrees of Freedom per Step
 
-同一个 skill 中, 不同步骤需要不同的具体程度. 不要所有步骤都用同一种写法.
+Within one skill, different steps need different levels of specificity. Do not write every step at the same level.
 
-| 自由度 | 适用步骤 | 写法 | 例子 |
+| Degree of freedom | Applicable steps | How to write | Example |
 | --- | --- | --- | --- |
-| 低 | 结果脆弱, 顺序固定, 容易出错, 成功条件可机械判定 | 给出确切命令, 参数, 判定条件和失败处理 | 生成文件后运行固定校验命令; 编译失败时停止, 不交付部分产物 |
-| 中 | 存在首选模式, 允许有限变化 | 给模板或伪代码, 标明可调参数和约束 | 按给定表格结构输出, 列和顺序固定, 内容由输入决定 |
-| 高 | 多种做法都有效, 需要根据上下文判断 | 给目标, 约束和理由, 由执行者选择 | 评审文档结构时, 说明要检查的维度, 不规定唯一改法 |
+| Low | Fragile results, fixed order, error-prone, success conditions mechanically judgeable | Give the exact commands, parameters, judgment conditions, and failure handling | Run a fixed validation command after generating a file; stop on a compile failure instead of delivering a partial artifact |
+| Medium | A preferred pattern exists and limited variation is acceptable | Give a template or pseudocode and mark the adjustable parameters and constraints | Output according to the given table structure with fixed columns and order, and content determined by the input |
+| High | Several approaches are valid and context decides | Give the goal, constraints, and rationale, and let the executor choose | When reviewing a document structure, describe the dimensions to check without prescribing a single fix |
 
-判断顺序:
+Judgment order:
 
-1. 成功条件能否机械判定? 能, 用低自由度.
-2. 是否存在明显的首选模式? 有, 用中自由度.
-3. 做法是否随输入, 环境或用户目标变化? 是, 用高自由度.
+1. Can the success condition be judged mechanically? If so, use low freedom.
+2. Is there an obvious preferred pattern? If so, use medium freedom.
+3. Does the approach vary with input, environment, or user goal? If so, use high freedom.
 
-反例:
+Counterexamples:
 
-+ 对需要根据输入调整的设计任务给出唯一命令, 执行者只能机械照做或违背指令.
-+ 对必须按固定顺序执行的迁移步骤只写"小心处理", 每次执行结果都可能不同.
-+ 整个 skill 只写原则, 没有可执行的步骤.
-+ 整个 skill 只写固定命令, 没有说明何时该换做法.
++ Giving a single command for a design task that needs adjustment per input leaves the executor to comply mechanically or disobey.
++ Writing only "handle carefully" for migration steps that must run in a fixed order makes every run produce a different result.
++ Writing only principles across the whole skill, with no executable steps.
++ Writing only fixed commands across the whole skill, with no guidance on when to change approach.
 
-## 5. 常见失败清单
+## 5. Common Failure Checklist
 
-| 症状 | 判断依据 | 改法 |
+| Symptom | Basis for judgment | Fix |
 | --- | --- | --- |
-| 描述只写领域 | 描述里没有动作, 对象或触发语境 | 按描述公式补全, 再用同级竞争测试检查 |
-| 触发信息只放在正文 | 描述本身无法定位请求, 需要读正文才知道何时使用 | 把触发条件移到描述, 正文只写执行细节 |
-| 正文复制硬约束 | 名称规则, 字段长度或目录表同时出现在正文和参考/脚本中 | 删掉正文副本, 指向唯一来源 |
-| 参考文件互相引用 | 从参考文件跳到另一个参考文件才能找到规则 | 参考文件之间不互相链接, 所有引用由 SKILL.md 直接指向一层 |
-| 模板残留 | 正文仍有占位符, 待办段或与本 skill 无关的章节 | 删除未使用内容, 只保留会改变行为的规则 |
-| 依赖厂商机制 | 正文要求某个客户端专有的工具名, 变量, 元数据或调用方式 | 标注适用范围, 提供标准结构下的替代做法 |
-| 正文解释动机 | 段落只说明为什么这样做, 不说明做什么 | 删除或压缩成一句判断条件 |
-| 所有步骤同一自由度 | 脆弱步骤没有确切命令, 或灵活步骤被唯一做法锁死 | 按步骤重新分配自由度 |
-| 未被引用的文件 | `scripts/` 或 `references/` 中存在 `SKILL.md` 没有直接引用或提到的文件 | 删除, 或在正文说明何时使用 |
-| 只修好一个用例 | 修改后只重跑失败的那条语料 | 重跑整组语料, 确认没有退化 |
-| 一次性任务做成 skill | 请求不会重复, 或只需模型常识 | 说明不适合新建, 直接完成任务或改用其他形式 |
-| 用测试代替运行 | 只运行单元测试, 没有实际执行脚本或走完流程 | 按实际使用方式运行一次, 记录真实结果 |
-| 正文过长 | 入口接近或超过建议行数, 细节与决策混在一起 | 把细节移入参考文件或脚本, 保留决策和去向 |
-| 交付说明夸大 | 把未执行的检查写成已验证, 或遗漏未验证项 | 分开列出已验证项和未验证项, 附原因 |
+| The description names only a domain | The description has no action, object, or trigger context | Complete it with the description formula and check with the sibling competition test |
+| Trigger information lives only in the body | The description cannot resolve the request, so the body must be read to learn when to use the skill | Move the trigger conditions into the description and keep only execution details in the body |
+| The body copies hard constraints | Name rules, field lengths, or the directory table appear in both the body and a reference or script | Delete the body copy and point to the single source |
+| Reference files reference each other | Finding a rule requires jumping from one reference file to another | Do not link reference files to each other; have `SKILL.md` point to everything one level deep |
+| Template leftovers | The body still has placeholders, TODO sections, or sections unrelated to the skill | Delete unused content and keep only rules that change behavior |
+| Dependence on vendor mechanisms | The body requires a client-proprietary tool name, variable, metadata, or invocation method | Mark the applicable scope and give an alternative under the standard structure |
+| The body explains motivation | A paragraph says why something is done but not what to do | Delete it or condense it into one judgment condition |
+| Every step has the same degree of freedom | Fragile steps have no exact command, or flexible steps are locked into one approach | Reassign the degree of freedom per step |
+| Unreferenced files | `scripts/` or `references/` holds a file that `SKILL.md` neither references nor mentions | Delete it, or state in the body when to use it |
+| Only one case was fixed | Only the failing corpus entry was re-run after the change | Re-run the whole corpus and confirm there is no regression |
+| A one-off task was made into a skill | The request does not recur, or needs only model common knowledge | Explain that a new skill is not suitable, then complete the task directly or use another form |
+| Tests stand in for running the skill | Only unit tests were run; no script was actually executed and no workflow was walked through | Run it the way it is actually used and record the real result |
+| The body is too long | The entry point approaches or exceeds the recommended length and mixes details with decisions | Move details into reference files or scripts and keep decisions and destinations |
+| The delivery notes overstate the work | Executed checks are written as verified, or unverified items are omitted | List verified and unverified items separately, with reasons |

@@ -1,8 +1,8 @@
-# 报告模板
+# Report Template
 
-按以下顺序输出概览, 问题, 方法和贡献四个主要章节, 用一个具体场景或研究问题串起主线, 在相关讲解中就近说明证据与边界. 默认不提供后续阅读建议; 用户明确要求时才根据用途附简短建议, 只指向已确认的阅读位置. 默认以图为主, 短文补充, 按 skill 入口的图文讲解规则选择表达方式. 让图承担流程, 结构和对比的解释, 正文补足背景, 原因和条件, 不逐节点复述. 报告使用简体中文, 不把每节写成一串术语或字段, 不要求每节配图或固定图数. 列表用于并列事项或步骤, 不限制句数和篇幅, 以解释清楚为准.
+Output the four main sections `概览` (Overview), `问题` (Problem), `方法` (Method), and `贡献` (Contribution) in that order, thread the main line through one concrete scenario or research question, and explain evidence and boundaries near the relevant explanation. By default do not provide follow-up reading suggestions; attach brief suggestions based on the purpose only when the user explicitly asks, pointing only to confirmed reading locations. By default lead with diagrams and supplement with short text, choosing the form of expression per the diagram rules at the skill entry. Let diagrams carry the explanation of processes, structures, and comparisons, and let the body supply background, reasons, and conditions rather than restating node by node. The report uses Simplified Chinese; do not write each section as a string of terms or fields, and do not require a diagram or a fixed diagram count per section. Use lists for parallel items or steps, with no cap on sentences or length, and explain clearly rather than concisely.
 
-## 报告开头
+## Report Header
 
 ```text
 # 论文第一遍阅读 (Paper Snapshot)
@@ -13,41 +13,41 @@
 **来源与阅读范围:** 论文链接或用户提供的文件, 实际读取的章节或材料范围.
 ```
 
-只有摘要或部分内容时, 在开头明确本报告只能作初步理解, 哪些判断仍缺材料. 下方各部分只讲已读内容支持的事项, 没有依据时说明缺口, 不用常识填成论文结论.
+When only the abstract or part of the content is available, state clearly at the start that this report can only serve as a preliminary understanding and which judgments still lack material. The sections below cover only what the read content supports; when there is no evidence, state the gap rather than filling it with common knowledge presented as the paper's conclusions.
 
 ## 概览
 
-用通俗的日常语言建立全貌: 这篇论文研究什么, 大致采用什么办法, 已读内容支持怎样的主要进展或认识. 像向没学过该领域的人解释一样讲清楚, 不堆砌术语或过早展开细节, 也不在此处罗列技术组件和贡献清单. 不要求压成一句话.
+Build the overall picture in plain everyday language: what this paper studies, roughly what approach it takes, and what main progress or insight the read content supports. Explain it as if to someone who has never studied the field: do not pile up terms or unfold details prematurely, and do not list technical components and contributions here. No need to compress it into one sentence.
 
-整体关系需要图才能清楚时在此展示总览图, 后文只展开关键变化, 不重复画同一全貌. 简短文字已经足够时不加装饰性总览图.
+When the overall relations need a diagram to be clear, show the overview diagram here, and later sections expand only key changes without drawing the same overall picture again. When short text already suffices, do not add a decorative overview diagram.
 
 ## 问题
 
-从具体的人, 系统或研究疑问出发, 说明想完成什么, 原来怎么做, 卡在哪里, 为什么值得解决. 避免只把论文标题翻译一遍, 或用"效率与安全难以兼顾"代替具体困难.
+Start from concrete people, systems, or research questions, and explain what is to be accomplished, how it was done before, where it gets stuck, and why it is worth solving. Avoid merely translating the paper title once, or replacing a concrete difficulty with "效率与安全难以兼顾" (balancing efficiency and safety is hard).
 
-+ 采用论文案例时附真实定位. 自拟场景先标明"举个便于理解的假设例子", 不让读者误以为它是论文实际研究过的应用.
-+ 介绍旧办法只为解释困难, 不展开完整文献综述. 作者对旧办法的批评用"作者认为"等措辞标明归属.
-+ 旧办法的步骤或瓶颈适合图示时直接画出, 用短文点明卡在哪里及其影响, 不再完整叙述图中流程.
-+ 理论或综述论文可以从具体疑问切入, 不必虚构用户或应用系统.
++ Attach a real location when using the paper's cases. For self-invented scenarios, first mark them as "举个便于理解的假设例子" (here is a hypothetical example to aid understanding) so the reader does not mistake them for applications the paper actually studied.
++ Introduce the old approach only to explain the difficulty, and do not expand into a full literature review. Attribute the authors' criticism of the old approach with phrasing such as "作者认为" (the authors believe).
++ When the old approach's steps or bottlenecks suit a diagram, draw it directly and use short text to point out where it gets stuck and what the impact is, rather than narrating the diagram's flow in full again.
++ Theoretical or survey papers may start from a concrete question without inventing users or application systems.
 
 ## 方法
 
-接着前面的场景, 说明原来怎样做, 作者改变了哪一步, 这一步为什么可能缓解困难. 先讲动作及其作用, 再给必要的技术名称; 不把"使用某技术, 因此提高性能"当作解释.
+Continuing from the earlier scenario, explain how it was done before, which step the authors changed, and why this step might ease the difficulty. Explain the actions and their effects first, then give necessary technical names; do not present "using some technology, therefore performance improves" as an explanation.
 
-+ 多方交互优先用时序图, 多步处理优先用流程图, 核心变化可用前后对比图; 空间或几何机制采用 SVG 示意. 图中讲清谁拿到什么, 谁做什么, 步骤怎样衔接, 正文解释关键变化为什么可能有用, 只展开理解核心思路必需的过程.
-+ 抽象机制可以借助生活类比, 但必须说明对应关系, 再回到论文实际操作. 类比隐藏了关键条件时说明差异, 不用类比证明技术性质.
-+ 方法本身依赖的关键假设, 准备或代价在此就近解释, 不因图示简洁而省略条件; 对照旧工作的整体进步和证据留给贡献部分, 不重复展开.
-+ 理论论文可用条件关系图说明主要命题的含义与推理思路, 保留假设和适用范围, 不把示意当作完整证明; 综述可用分类图说明怎样整理已有研究, 正文解释这种整理帮助回答了什么问题. 不硬套训练或系统流程.
++ Prefer sequence diagrams for multi-party interactions, flowcharts for multi-step processing, and before/after comparison diagrams for core changes; use SVG schematics for spatial or geometric mechanisms. In diagrams make clear who receives what and who does what and how steps connect; in the body explain why key changes might help, expanding only the process needed to understand the core idea.
++ Abstract mechanisms may use everyday analogies, but the correspondence must be stated before returning to the paper's actual operation. When an analogy hides a key condition, explain the difference, and do not use the analogy to prove technical properties.
++ Explain the key assumptions, preparations, or costs the method itself depends on nearby, and do not omit conditions for the sake of a simpler diagram; leave the overall progress and evidence relative to prior work to the contribution section instead of expanding them again.
++ Theoretical papers may use a condition-relation diagram to explain the meaning and reasoning of main propositions, keeping assumptions and scope of applicability, and must not present the schematic as a complete proof; surveys may use a classification diagram to show how existing research is organized, with the body explaining what question this organization helps answer. Do not force training or system flows.
 
-### Mermaid 示例: 缓存改变了哪一步?
+### Mermaid Example: Which Step Does Caching Change?
 
-以下是教学假设示例, 不是任何具体论文的摘要, 不能作为论文事实复用.
+The following is a pedagogical hypothetical example, not a summary of any specific paper, and must not be reused as a fact about a paper.
 
-不足的讲法: "系统引入缓存, 降低查询延迟."
+Insufficient explanation: "The system introduces caching, reducing query latency."
 
-图文讲法:
+Diagram-and-text explanation:
 
-举个便于理解的假设例子: 网站经常被问到同一条资料. 把常用资料的副本留在附近, 这种临时保存的副本叫缓存. 下图只比较一次查询的取回路径, 箭头表示请求或资料的传递.
+举个便于理解的假设例子 (here is a hypothetical example to aid understanding): a website is often asked for the same piece of information. Keep a copy of frequently used information nearby; such a temporarily stored copy is called a cache. The diagram below compares only the retrieval path of one query, and arrows mean transfer of a request or information.
 
 ```mermaid
 flowchart TB
@@ -61,17 +61,17 @@ flowchart TB
     end
 ```
 
-看取回路径的变化: 有可用副本时省去一次远处往返, 因而可能减少等待.
+Look at the change in the retrieval path: with an available copy, one remote round trip is skipped, so waiting may be reduced.
 
-图只画了已有可用副本的情况. 副本可能缺失或过时, 仍需查原文的获取与更新机制; 此图不能证明方案总是更快且正确.
+The diagram only draws the case where a usable copy already exists. Copies may be missing or stale, and you still need the original text for the acquisition and update mechanism; this diagram cannot prove the approach is always faster and correct.
 
-正文补充原因和边界即可, 不再逐条解释每根箭头. 不要求每篇论文照搬缓存例子或再加一段生活类比.
+The body only needs to add reasons and boundaries, without explaining every arrow one by one. Do not require every paper to reuse the cache example or to add another everyday analogy.
 
-### SVG 示例: 哪些位置落在附近范围内?
+### SVG Example: Which Positions Fall Within the Nearby Range?
 
-当要理解的是位置与距离, 用空间示意比把对象连成流程更直接. 下面仍是教学假设: 以位置 A 为中心画一个圆, 圆内表示选定的附近范围, 判断 B 和 C 是否位于范围内. 不含论文数据, 不表示某篇论文采用了这个筛选方法.
+When what needs understanding is position and distance, a spatial schematic is more direct than connecting objects into a flow. The following is still a pedagogical hypothesis: draw a circle centered on position A, with the inside of the circle representing the chosen nearby range, and judge whether B and C fall within it. It contains no paper data and does not imply that any paper uses this filtering method.
 
-以下源码用于演示模板写法. 实际报告应将它保存为 SVG 并展示图片或提供可查看文件, 不把源码作为图交给读者; 环境无法展示时按入口规则替代.
+The following source demonstrates the template style. An actual report should save it as an SVG and show the image or provide a viewable file, not hand the source to the reader as the diagram; when the environment cannot display it, substitute per the entry rules.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-labelledby="title desc">
@@ -93,30 +93,30 @@ flowchart TB
 </svg>
 ```
 
-读图时看点与圆的位置关系, 虚线是半径, 不是处理流程. 只考虑圆内位置能缩小待检查的范围, 但这个规则是否合适取决于距离的定义和半径选择. 圆内不自动等于更优, 此图也不能说明某篇论文的性能结果.
+When reading the diagram, look at the positional relation between points and the circle; the dashed line is the radius, not a processing flow. Considering only positions inside the circle can narrow the range to inspect, but whether this rule is suitable depends on the definition of distance and the choice of radius. Being inside the circle does not automatically mean better, and this diagram also cannot establish any paper's performance results.
 
 ## 贡献
 
-对照已有工作说明原来的办法为什么不够, 作者带来了什么变化, 以及在什么条件下构成进步. 问题部分已经说过的不足只作简短提示, 不重复完整讲解; 方法部分已经讲过的步骤也不重新展开. 贡献可能是新思路, 实现, 数据, 评测方式, 理论结果或实证发现, 不把每项贡献都称为创新或性能提升.
+Compare against existing work to explain why the old approach is insufficient, what change the authors bring, and under what conditions it constitutes progress. Mention shortcomings already stated in the problem section only briefly, without repeating the full explanation; do not re-expand steps already explained in the method section either. Contributions may be a new idea, implementation, data, evaluation approach, theoretical result, or empirical finding; do not call every contribution an innovation or a performance improvement.
 
-紧接各项主要贡献解释作者实际做了什么实验, 论证或整理, 观察到什么, 支持多大范围的主张, 以及相关限制. 将"作者希望达到的效果"与"论文已经展示的结果"分开, 不用技术听起来合理或类比直观代替证据. 已读材料不足以确认比较对象, 贡献或证据时明确说明缺口, 不补造旧方法的不足或进步.
+Immediately after each main contribution, explain what experiments, arguments, or organization the authors actually did, what they observed, how broad a claim is supported, and the relevant limitations. Separate "the effect the authors hope to achieve" from "results the paper has already shown", and do not substitute a plausible-sounding technology or an intuitive analogy for evidence. When the read material is insufficient to confirm the comparison target, contribution, or evidence, state the gap explicitly, and do not invent shortcomings of the old approach or progress over it.
 
-+ 实验论文: 交代在什么任务和材料上试验, 和什么已有办法比较, 怎样衡量好坏. 必要时将术语就地解释, 例如"比较对象是已有的解法, 用来判断新办法到底改善了多少, 论文称它为基线"; 不只罗列数据集, 模型和指标的名称.
-+ 关键数字: 说明它测量的对象, 单位, 比较条件和实际含义. 指标变大或变小为什么有利也要讲清. 百分比与百分点不混用, 原文没有给出的条件不补造.
-+ 少量结果比较可用表格, 趋势或分布优先展示实际读到的原图或依据已读数据重绘的图, 不凭结论文字编造曲线. 正文解释最相关的差异及结论范围, 不逐项重述全部数值.
-+ 理论论文: 说明在什么假设下论证了什么命题, 对实际问题意味着什么. 第一遍只读到命题或证明概述时明确说明, 不声称已经核验完整证明.
-+ 综述, 评测或数据集论文: 按实际情况解释文献覆盖与分类依据, 评测设计或数据质量检查, 以及它们支持的认识. 没有性能实验时不凑性能结论.
-+ 图表确有帮助时放在相关贡献或方法讲解中, 说明关键坐标, 行列或图中角色分别表示什么, 应观察哪一处, 读出了什么. 未看到图表本身时不描述其视觉内容.
-+ 就近说明办法或结论需要的条件, 代价和尚未解决的问题, 必须结合已读原文, 不套用通用缺点清单.
-+ 区分作者明确承认的限制, 从已读证据可以观察到的范围, 以及自己尚未核实的疑问.
-+ 用通俗语言解释假设的含义, 它为什么影响结论; 不只给出假设名称.
-+ 多个条件与结论的依赖关系适合图示时用条件关系图, 将关键条件放在相关结论附近, 不为追求图简洁而隐藏限制. 简单边界直接用短文说明.
-+ 没读到相关证据时写清"当前材料不足以判断", 不说"作者没有做"或"方法无效". 未观察到明显问题时如实说明, 不等同于不存在限制.
++ Experimental papers: state on what tasks and materials the experiments were run, what existing approaches they were compared with, and how good or bad was measured. Explain terms in place when necessary, for example "the comparison target is an existing solution, used to judge how much the new approach actually improves, and the paper calls it a baseline"; do not just list the names of datasets, models, and metrics.
++ Key numbers: explain what they measure, their units, comparison conditions, and actual meaning. Also explain why a metric increasing or decreasing is favorable. Do not mix up percentages and percentage points, and do not invent conditions the original text does not give.
++ A small number of result comparisons may use a table; prefer showing the actually read original figure for trends or distributions, or a figure redrawn from read data, and do not fabricate curves from concluding sentences. The body explains the most relevant differences and the scope of the conclusion, without restating every value item by item.
++ Theoretical papers: explain under what assumptions which proposition was argued, and what it means for practical problems. When the first pass only reads the proposition or an outline of the proof, say so explicitly, and do not claim the complete proof has been verified.
++ Survey, evaluation, or dataset papers: explain the literature coverage and classification basis, the evaluation design or data-quality checks, and the insight they support, according to the actual case. Do not force performance conclusions when there is no performance experiment.
++ When figures and tables genuinely help, place them in the relevant contribution or method explanation, stating what the key axes, rows and columns, or roles in the figure mean, where to look, and what was read from them. Do not describe visual content when you have not seen the figure or table itself.
++ Explain nearby the conditions, costs, and unresolved problems that the approach or conclusion requires, always grounded in the read original text, and do not apply a generic list of weaknesses.
++ Distinguish limitations the authors explicitly acknowledge, the scope observable from read evidence, and your own unverified questions.
++ Explain the meaning of an assumption in plain language and why it affects the conclusion; do not just give the assumption's name.
++ When the dependency of multiple conditions and conclusions suits a diagram, use a condition-relation diagram, placing key conditions near the relevant conclusions, and do not hide limitations to keep the diagram simple. Explain simple boundaries directly in short text.
++ When the relevant evidence has not been read, write clearly "当前材料不足以判断" (the current material is insufficient for a judgment); do not say "作者没有做" (the authors did not do it) or "方法无效" (the method is ineffective). When no obvious problem is observed, say so truthfully; that is not the same as the absence of limitations.
 
-## 证据写法
+## How to State Evidence
 
-在上述讲解中就近给出定位, 不另列一个要求用户来回对照的证据章节. 定位应能说明它支持哪项判断, 例如实际读取到相关材料时写"作者报告在这一设置下缩短了处理时间 (第 4 节, 表 2)."
+Give locations near the explanations above, and do not add a separate evidence section that makes the user cross-check back and forth. A location should show which judgment it supports; for example, when the relevant material was actually read, write "作者报告在这一设置下缩短了处理时间 (第 4 节, 表 2)." (the authors report reduced processing time under this setting (Section 4, Table 2)).
 
-+ 优先使用原文已有的章节标题或编号, 图表, 命题及页码; 页码有歧义时注明是论文印刷页码还是 PDF 页序.
-+ 只有摘要时使用"摘要"定位, 同时写明这是作者的摘要表述, 并未检查支撑该主张的完整实验或证明.
-+ 纯文本没有编号时可以按实际段落标题或可辨认的原文位置说明, 无法定位则直说. 严禁伪造章节, 页码, 图表或公式编号.
++ Prefer section titles or numbers, figures and tables, propositions, and page numbers already present in the original text; when page numbers are ambiguous, state whether they are printed page numbers or PDF page order.
++ With only the abstract, use "摘要" (Abstract) as the location and also state that this is the authors' abstract statement and that the full experiments or proofs supporting the claim have not been checked.
++ For plain text without numbering, describe the actual paragraph heading or a recognizable original location; when you cannot locate it, say so directly. Fabricating section, page, figure, or formula numbers is strictly forbidden.

@@ -1,106 +1,106 @@
-# 设计参考
+# Design Reference
 
-本文件提供无既定设计规范时的起始参数, 媒介适配和提示词模板. 数值是本 skill 的设计默认值, 不是瑞士国际主义的通用标准. 按当前任务读取相关章节, 有现成规范时优先复用.
+This file provides starting parameters, medium adaptation, and a prompt template for cases with no established design specification. The values are this skill's design defaults, not a universal standard of Swiss International Style. Read the relevant sections for the current task, and reuse existing specifications when available.
 
-## 基础设计变量
+## Base Design Variables
 
-### 颜色与边界
+### Color and Boundaries
 
-| 角色 | 默认值 | 用途 |
+| Role | Default | Purpose |
 | --- | --- | --- |
-| 主要文字 | `#111111` | 标题, 正文和核心数值 |
-| 次要文字 | `#595959` | 辅助说明和次要信息 |
-| 主背景 | `#FFFFFF` | 页面和内容区域 |
-| 次背景 | `#F5F5F2` | 轻量分区和低强调背景 |
-| 分隔线 | `#D9D9D6` | 非必要识别边界的结构分隔 |
-| 控件边界 | `#595959` | 需要靠边界识别的输入框等控件 |
-| 强调色 | `#E10600` | 当前重点或主要操作, 可被品牌色替换 |
-| 圆角 | `0` | 容器, 卡片, 按钮, 输入框和图片 |
-| 细线 | `1px` | 数字界面的默认边框与分隔线 |
-| 强分隔线 | `2px` | 少量使用的主要区域分隔 |
-| 阴影 | 无 | 浮层需要时局部添加中性阴影 |
+| Primary text | `#111111` | Headings, body text, and core numeric values |
+| Secondary text | `#595959` | Supporting notes and secondary information |
+| Primary background | `#FFFFFF` | Pages and content areas |
+| Secondary background | `#F5F5F2` | Light zoning and low-emphasis backgrounds |
+| Divider | `#D9D9D6` | Structural separation that is not a required recognition boundary |
+| Control boundary | `#595959` | Controls such as inputs that must be recognized by their boundary |
+| Accent color | `#E10600` | Current emphasis or primary action; may be replaced by a brand color |
+| Corner radius | `0` | Containers, cards, buttons, inputs, and images |
+| Hairline | `1px` | Default borders and dividers in digital interfaces |
+| Strong divider | `2px` | Used sparingly for major area separation |
+| Shadow | None | Add a neutral shadow locally when a floating layer needs one |
 
-+ 颜色按角色复用, 不逐组件任意挑选. 状态色和多系列图表颜色由实际语义决定, 不自动增加整套高饱和配色.
-+ 浅灰分隔线不适合直接作为控件的唯一识别边界. 背景, 字重, 字号或品牌色变化后, 重新检查实际前景与背景组合.
-+ 深色界面重新映射文字, 背景和边界角色, 保持层级和对比度; 不直接反转全部颜色.
++ Reuse colors by role; do not pick them arbitrarily per component. Status colors and multi-series chart colors are determined by actual semantics, and a full set of high-saturation colors is not added automatically.
++ A light gray divider is not suitable as the sole recognition boundary of a control. Recheck the actual foreground and background combination after changing background, weight, size, or brand color.
++ Dark interfaces remap the text, background, and boundary roles while preserving hierarchy and contrast; do not simply invert every color.
 
-### 间距与字体
+### Spacing and Typography
 
-+ 数字界面的间距序列为 `4, 8, 16, 24, 32, 48, 64, 96, 128px`. 4px 用于图标与文字等微小间距; 控件内边距通常从 8px 或 16px 起, 模块间距从 24px 或 32px 起, 主要区域间距从 48px 或 64px 起.
-+ 这是一套间距序列, 不是要求所有尺寸都使用这些数值. 先复用已有变量; 必须增加新值时, 让同类场景共享它.
-+ 拉丁文字默认选用可用的 Inter, Helvetica Neue 或 Arial. 简体中文搭配可用的 Noto Sans SC, Source Han Sans SC, PingFang SC 或系统无衬线字体. 优先保证字符覆盖和输出环境可用, 不假定字体已安装或获准嵌入.
-+ 主要字重为 400, 500, 700. 中文正文避免额外增加字距; 需要调整行长时先调整容器宽度和排版, 不拉伸字形.
++ The spacing sequence for digital interfaces is `4, 8, 16, 24, 32, 48, 64, 96, 128px`. Use 4px for tiny gaps such as between icon and text; control padding usually starts at 8px or 16px, module spacing at 24px or 32px, and major area spacing at 48px or 64px.
++ This is a spacing sequence, not a requirement that every dimension use these values. Reuse existing variables first; when a new value must be added, let similar scenarios share it.
++ For Latin text, choose from Inter, Helvetica Neue, or Arial when available by default. For Simplified Chinese, pair with Noto Sans SC, Source Han Sans SC, PingFang SC, or a system sans-serif when available. Prioritize character coverage and availability in the output environment; do not assume a font is installed or licensed for embedding.
++ The primary weights are 400, 500, and 700. Avoid adding extra letter-spacing to Chinese body text; when the line length needs adjusting, adjust the container width and layout first rather than stretching glyphs.
 
-## 数字界面参数
+## Digital Interface Parameters
 
-### 响应式网格
+### Responsive Grid
 
-以下宽度指当前布局区域的可用宽度. 全页布局通常对应视口宽度; 有侧栏或嵌入面板时, 使用主内容区域的宽度判断.
+The following widths refer to the available width of the current layout area. A full-page layout usually corresponds to the viewport width; with a sidebar or embedded panel, use the width of the main content area instead.
 
-| 布局区域宽度 | 列数 | 列间距 | 左右外边距 |
+| Layout area width | Columns | Column gap | Left and right margins |
 | --- | --- | --- | --- |
-| 小于 768px | 4 | 16px | 16px |
-| 768px 至小于 1024px | 8 | 24px | 32px |
-| 1024px 及以上 | 12 | 24px | 48px |
+| Less than 768px | 4 | 16px | 16px |
+| 768px to less than 1024px | 8 | 24px | 32px |
+| 1024px and above | 12 | 24px | 48px |
 
-+ 主内容最大宽度默认 1280px, 剩余横向空间作为外侧留白. 数据工作台需要更多空间时可放宽, 长文正文应单独限制行长.
-+ 列数描述对齐基准, 不表示必须并排放置同等数量的内容. 窄屏内容默认跨满 4 列, 次要模块按阅读顺序堆叠.
-+ 断点是起点. 内容在断点前已出现拥挤或溢出时, 提前切换布局, 不缩小正文来保住列数. 放大后按实际可用宽度重新排布.
-+ 固定顶部导航, 侧栏和浮层要检查其占用空间. 不让视觉布局顺序与键盘或辅助技术的阅读顺序冲突.
++ The maximum width of the main content is 1280px by default, with the remaining horizontal space as outer whitespace. This may be widened when a data workbench needs more room, and long-form body text should have its line length limited separately.
++ The column count describes the alignment baseline; it does not mean that the same number of items must be placed side by side. Content on narrow screens spans all 4 columns by default, and secondary modules stack in reading order.
++ Breakpoints are a starting point. When content is already crowded or overflowing before a breakpoint, switch the layout earlier; do not shrink body text to keep the column count. After enlarging, rearrange according to the actual available width.
++ Check the space occupied by fixed top navigation, sidebars, and floating layers. Do not let the visual layout order conflict with the reading order of the keyboard or assistive technology.
 
-### 文字角色
+### Text Roles
 
-默认根字号按浏览器设置继承. 下表的 px 数值按 16px 根字号换算, 实现时优先使用 rem 和无单位行高.
+The default root font size inherits from the browser setting. The px values in the table below are converted at a 16px root size; prefer rem and unitless line heights in implementation.
 
-| 角色 | 宽布局字号 | 窄布局字号 | 默认行高 |
+| Role | Wide-layout size | Narrow-layout size | Default line height |
 | --- | --- | --- | --- |
-| 展示标题 | 4rem / 64px | 2.5rem / 40px | 1.1, 中文可放宽至 1.2 |
-| 页面标题 | 2.5rem / 40px | 2rem / 32px | 1.2 |
-| 区域标题 | 1.75rem / 28px | 1.5rem / 24px | 1.3 |
-| 正文 | 1rem / 16px | 1rem / 16px | 1.5, 长中文段落可用 1.6 |
-| 辅助信息 | 0.875rem / 14px | 0.875rem / 14px | 1.5 |
+| Display heading | 4rem / 64px | 2.5rem / 40px | 1.1, may relax to 1.2 for Chinese |
+| Page heading | 2.5rem / 40px | 2rem / 32px | 1.2 |
+| Section heading | 1.75rem / 28px | 1.5rem / 24px | 1.3 |
+| Body | 1rem / 16px | 1rem / 16px | 1.5, long Chinese paragraphs may use 1.6 |
+| Supporting information | 0.875rem / 14px | 0.875rem / 14px | 1.5 |
 
-+ 展示标题用于首屏或短标题, 无此内容时省略该角色. 不要求每页用满五级字号.
-+ 重要说明和操作标签不降为难读的小字. 长标题允许换行, 检查中文, 中西文混排和连续标识的溢出, 不使用固定高度裁切必要文字.
-+ 长文每行长度以阅读舒适为依据, 可从中文约 30 至 40 个字, 拉丁文字约 60 至 75 个字符开始调整. 不为贴合网格强行两端对齐或插入空格.
++ Display headings are for the first screen or short titles; omit this role when there is no such content. Every page is not required to use all five size levels.
++ Do not reduce important notes and action labels to hard-to-read small text. Long titles may wrap; check overflow of Chinese, mixed Chinese and Latin text, and long identifiers, and do not crop necessary text with a fixed height.
++ Base long-form line length on reading comfort, starting from roughly 30 to 40 Chinese characters or roughly 60 to 75 Latin characters and adjusting from there. Do not force justification or insert spaces to snap text to the grid.
 
-### 数字界面的可读性与交互检查
+### Readability and Interaction Checks for Digital Interfaces
 
-以下只列出与本视觉规则直接相关的检查, 不构成完整的 WCAG 审核. Web 检查依据 [WCAG 2.2](https://www.w3.org/TR/WCAG22/); 原生 App 同时遵循其平台规范, 不将 CSS 像素参数直接视作原生单位.
+The checks below cover only what relates directly to these visual rules and do not constitute a full WCAG audit. Web checks are based on [WCAG 2.2](https://www.w3.org/TR/WCAG22/); native apps also follow their platform guidelines, and CSS pixel parameters are not treated directly as native units.
 
-+ 普通阅读文字的对比度至少 4.5:1. 大号文字可使用 3:1, 判定条件为交付字号至少 18pt, 或 14pt 粗体, Web 中对应 24 CSS 像素或约 18.67 CSS 像素粗体; 中日韩字体需满足规范中的等效尺寸. 用户放大不计入大号判定, 不确定时仍使用 4.5:1. 依据 [文字对比度及大号定义](https://www.w3.org/TR/WCAG22/#contrast-minimum).
-+ 用于识别控件, 状态或理解图形的必要视觉部分, 与相邻颜色的对比度至少 3:1. 纯装饰分隔线不因此被要求加深. 依据 [非文字对比度](https://www.w3.org/TR/WCAG22/#non-text-contrast).
-+ 键盘焦点必须可见, 且不能被作者创建的内容完全遮挡. 可使用清晰轮廓, 不依赖阴影或仅改变颜色. 依据 [可见焦点](https://www.w3.org/TR/WCAG22/#focus-visible) 与 [焦点不被遮挡](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).
-+ 文字放大到 200% 后检查内容和功能是否丢失. 纵向滚动页面在 320 CSS 像素等效宽度下检查重排, 不让整页出现双向滚动; 需要二维表达的表格, 地图等可以局部滚动. 依据 [文字缩放](https://www.w3.org/TR/WCAG22/#resize-text) 与 [重排](https://www.w3.org/TR/WCAG22/#reflow).
-+ 必要信息不用颜色单独表达. 表单提供文本标签和错误说明, 图表保留系列标签, 线型或符号等线索. 依据 [颜色的使用](https://www.w3.org/TR/WCAG22/#use-of-color).
-+ 实现包含动效时, 响应平台的减少动态效果偏好. 无法运行交互或测量对比度时, 明确哪些检查尚未完成, 不从静态截图宣称完整可访问性合规.
++ Normal reading text has a contrast ratio of at least 4.5:1. Large text may use 3:1, judged by a delivered size of at least 18pt or 14pt bold, corresponding on the Web to 24 CSS pixels or about 18.67 CSS pixels bold; CJK fonts must meet the equivalent size in the specification. User zoom does not count toward the large-text determination; when unsure, still use 4.5:1. Based on [Text Contrast and the Large-Text Definition](https://www.w3.org/TR/WCAG22/#contrast-minimum).
++ Necessary visual parts used to recognize controls, states, or understand graphics have a contrast ratio of at least 3:1 against adjacent colors. Purely decorative dividers are not therefore required to be darker. Based on [Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast).
++ Keyboard focus must be visible and must not be entirely hidden by content created by the author. A clear outline may be used, without relying on shadow or color change alone. Based on [Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible) and [Focus Not Obscured](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).
++ After enlarging text to 200%, check whether content and functionality are lost. Check reflow for vertically scrolling pages at an equivalent width of 320 CSS pixels, and do not let the whole page scroll in two directions; tables, maps, and other content that needs two-dimensional expression may scroll locally. Based on [Resize Text](https://www.w3.org/TR/WCAG22/#resize-text) and [Reflow](https://www.w3.org/TR/WCAG22/#reflow).
++ Do not express necessary information through color alone. Forms provide text labels and error descriptions; charts retain cues such as series labels, line styles, or symbols. Based on [Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color).
++ When motion is implemented, respect the platform's reduced-motion preference. When interaction cannot be run or contrast cannot be measured, state clearly which checks remain incomplete; do not claim full accessibility compliance from a static screenshot.
 
-## 静态版式适配
+## Static Layout Adaptation
 
-### 海报
+### Posters
 
-+ 先确定成品尺寸, 方向, 阅读距离和输出用途. 缺少尺寸且影响实际制作时询问; 仅讨论构图时可以用相对比例, 不把构思稿称为可印刷成品.
-+ 默认从 6 列模块网格起步, 密集内容可用 12 列. 外边距可从画幅短边的 5% 至 8% 起步, 结合裁切安全区调整.
-+ 字号和线宽依据成品尺寸及观看距离选择, 按实际输出比例预览. 不把 Web 的 16px 正文, 1px 边框和固定断点搬到印刷版面.
-+ 矩形图片裁切与文字容器对齐, 保留主题和必要标注. 用字号, 字重与位置确定阅读顺序, 不靠增添红色方块制造主焦点.
++ Determine the finished size, orientation, viewing distance, and output purpose first. Ask when the size is missing and affects actual production; when only discussing composition, relative proportions may be used, and do not call a concept sketch a print-ready artwork.
++ Start with a 6-column modular grid by default, and use 12 columns for dense content. Outer margins may start at 5% to 8% of the short edge of the format, adjusted together with the crop safe area.
++ Choose type sizes and stroke widths according to the finished size and viewing distance, and preview at the actual output scale. Do not carry the Web's 16px body text, 1px borders, and fixed breakpoints onto a print layout.
++ Align rectangular image crops with text containers, preserving the subject and necessary annotations. Establish reading order through size, weight, and position; do not rely on adding red squares to create the main focus.
 
-### 幻灯片
+### Slides
 
-+ 先复用已有模板的画幅, 字体和页码规范. 没有指定画幅时默认 16:9, 从 6 列模块网格开始, 复杂图表页可用 12 列.
-+ 无既定模板时, 标题可从 32 至 40pt, 正文从 20 至 24pt 起步, 注释通常不低于 14pt. 根据投影环境和观看距离提高字号, 不缩小关键数据标签以塞满页面.
-+ 每页围绕一条主要信息组织层级, 多页可以有不同主焦点. 并列图表或比较数据保留一致尺度与图例, 不为追求非对称改变比较条件.
-+ 图表复杂时调整分组或分页, 保留数据和必要解释. 在目标画幅预览, 检查文字溢出, 投影辨识度和灰阶输出.
++ Reuse the existing template's format, fonts, and page-number conventions first. When no format is specified, use 16:9 by default and start with a 6-column modular grid; complex chart pages may use 12 columns.
++ With no established template, titles may start at 32 to 40pt, body text at 20 to 24pt, and notes usually no smaller than 14pt. Increase sizes for the projection environment and viewing distance; do not shrink key data labels to cram content onto the page.
++ Organize each slide's hierarchy around one main message; different slides may have different main focuses. Keep consistent scales and legends for side-by-side charts or comparison data; do not change comparison conditions to pursue asymmetry.
++ When charts are complex, adjust grouping or split across pages, preserving data and necessary explanation. Preview at the target format and check text overflow, projection legibility, and grayscale output.
 
-### 文档与报告
+### Documents and Reports
 
-+ 默认单栏阅读, 按语义组织标题和正文. 多栏用于明确适合比较或索引的内容, 不为使用网格而将连续正文切碎.
-+ 未指定规格时, 可从 A4, 20mm 页边距, 11 至 12pt 正文和 1.5 倍行距起步. 标题通过少量字号和字重分级, 不套用网页首屏展示字号.
-+ 用段落间距和细线分组, 表格保留列标题, 必要注释和一致单位. 检查分页, 标题与后续内容分离, 表格跨页和字体替换问题.
-+ 按实际阅读用途检查输出: 打印稿按成品比例, 屏幕阅读稿按常用显示尺寸. 灰阶打印后, 强调与数据类别仍应可辨识.
++ Read in a single column by default, organizing headings and body text by semantics. Use multiple columns for content that is clearly suited to comparison or indexing; do not chop continuous body text apart just to use a grid.
++ When no specification is given, start from A4, 20mm margins, 11 to 12pt body text, and 1.5 line spacing. Grade headings with a small number of sizes and weights; do not apply a web first-screen display size.
++ Group with paragraph spacing and hairlines; tables keep column headers, necessary notes, and consistent units. Check pagination, headings separated from their following content, tables spanning pages, and font substitution issues.
++ Check the output for its actual reading use: print proofs at finished proportions, and screen-reading drafts at common display sizes. After grayscale printing, emphasis and data categories should still be discernible.
 
-## 下游提示词模板
+## Downstream Prompt Template
 
-仅在任务需要向图像模型, 界面生成工具或其他设计工具传递要求时使用. 先填入实际内容, 尺寸和必要规范, 删除不适用字段; 模板不能替代用户要求的实际制作. 下游工具需要英文时翻译已填好的提示词, 保留所有参数, 原文内容和例外条件.
+Use this only when the task needs to pass requirements to an image model, interface generation tool, or other design tool. Fill in the actual content, dimensions, and necessary specifications first, and delete fields that do not apply; a template cannot replace the actual production the user requests. When the downstream tool needs English, translate the filled-in prompt while preserving all parameters, source content, and exception conditions.
 
 ```text
 交付物: [媒介, 尺寸或视口, 输出格式]
