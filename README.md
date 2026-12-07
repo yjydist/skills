@@ -14,7 +14,7 @@
 + to-github-issue: 将会话待办整理为无需认证的 issue 草稿, 创建时核对仓库与权限并集中确认, 支持父子 issue. [具体文档](docs/to-github-issue.md)
 + swiss-grid-design: 用瑞士国际主义的网格, 字体与留白创建, 调整或评审多媒介视觉方案, 明确默认参数和功能例外. [具体文档](docs/swiss-grid-design.md)
 + weekly-report: 按固定表格版式渲染周报或月报, 事实沿用用户提供的内容, 条目按事项式汇报口吻呈现, 输出 A4 宽度 300 DPI 的单张可变高度 PNG 与独立 Typst 源文件. [具体文档](docs/weekly-report.md)
-+ group-meeting: 根据笔记, 论文, 实验数据或项目资料制作和修订组会 PPTX, 默认使用西电模板. [具体文档](docs/group-meeting.md)
++ group-meeting: 使用西电模板制作和修订组会 PPTX, 论文汇报提供以图为主的四段式范例. [具体文档](docs/group-meeting.md)
 + paper-first-pass: 面向没有领域基础的读者, 以图为主, 短文补充, 用场景和类比讲清论文的概览, 问题, 方法与贡献. [具体文档](docs/paper-first-pass.md)
 + paper-second-pass: 对学术论文执行第二遍理解阅读, 建立方法 mental model 与实验到 claim 的证据映射, 输出 16 节精读报告与第三遍阅读建议. [具体文档](docs/paper-second-pass.md)
 + paper-third-pass: 对学术论文执行第三遍深度阅读, 重建逻辑链并深入分析数学, 实验与代码, 支持完整 20 节报告或围绕指定问题的选择性报告. [具体文档](docs/paper-third-pass.md)

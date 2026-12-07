@@ -1,6 +1,6 @@
 ---
 name: group-meeting
-description: Create or revise editable PowerPoint slides for academic lab or research group meetings using the bundled Xidian University template by default. Use for group meeting presentations based on research progress notes, papers, experiment data, or project materials, or for revisions to an existing group meeting PPTX.
+description: Create or revise editable PowerPoint slides for academic lab or research group meetings using the bundled Xidian University template by default. Use for research progress, experiment results, project updates, or figure-led paper presentations that explain the problem, approach, evidence, and research takeaways.
 ---
 
 # Group Meeting Presentations
@@ -11,6 +11,7 @@ Turn research materials into a concise slide deck for a lab or research group. D
 
 + The skill bundles no executable code and requires no fixed runtime, third-party packages, external programs, or authentication of its own. Run `true` in a POSIX shell for each of these categories. Exit status 0 means the skill adds no requirement in that category.
 + For the default design, run `test -r assets/xidian-template.pptx` from the skill directory. From another directory, pass the asset's absolute path to `test -r`. When the user supplies a template or a deck to revise, check the selected file instead.
++ When using the default paper presentation design, run `test -r assets/paper-presentation-reference.pptx` from the skill directory or pass the reference's absolute path to `test -r`.
 + The host's presentation backend must be able to open the selected PPTX, copy or edit slides, export an editable PPTX, and reopen and render the result. For a fresh template or an untested backend, copy one representative slide, add a short line in the intended script, export to a temporary location, and reopen and render both pages. Check that the shared layout and glyphs survive. On Codex, follow the active Presentations skill for the chosen authoring backend. If the check fails, try another available PPTX backend and report any remaining limitation that affects delivery.
 
 ## Workflow
@@ -23,14 +24,14 @@ Turn research materials into a concise slide deck for a lab or research group. D
 
 ### 2. Build the talk around the research
 
-+ When the talk is a paper presentation, read [Paper presentation structure](references/paper-presentation.md) and use its four parts.
++ When presenting a paper is the main purpose of the talk, follow the four-part [paper presentation guide](references/paper-presentation.md). Use its figure-led approach and inspect the [bundled example](assets/paper-presentation-reference.pptx) when following the default design.
 + For other talks, organize the slides by research question, method, evidence, or progress. Include cover, background, discussion, or next steps where they serve the talk. Use the requested duration and slide count to set the level of detail for any talk.
 + Distinguish proposals, completed work, and verified results. Attribute paper findings to their authors. Keep material qualifications, units, experimental conditions, and comparison baselines. Cite figures and key claims close to the relevant slide, using a concise source line or speaker notes with a file, page, figure, table, or other verifiable locator.
 + Give each slide one clear purpose. Use short titles and direct language suitable for presenting to the group. Move secondary detail into notes when it helps the audience follow the slides.
 
 ### 3. Author the slides
 
-+ For a new deck, import and duplicate the blank page in the [Xidian University template](assets/xidian-template.pptx) to keep the original 16:9 canvas, shared layout, header, and logo. Place slide content below the header with a clear heading hierarchy, consistent margins, and restrained color. Use a template or design explicitly requested by the user in preference to the default.
++ For a new deck, import and duplicate the blank page in the [Xidian University template](assets/xidian-template.pptx) to keep the original 16:9 canvas, shared layout, header, and logo. Place slide content below the header with a clear heading hierarchy, consistent margins, and restrained color. Use the paper presentation guide to lay out slides for that talk type. Follow any template or design the user explicitly requests.
 + For a local revision, open the existing deck, retain its layout, and edit the requested slides or objects in place in a working copy. Keep the original file and use a distinct output path.
 + Choose visuals that answer a question on the slide. Use original figures for source evidence, native charts or tables for quantitative comparisons, and diagrams for structures and flows. Use Mermaid to work out flows and relationships when it suits the subject, then embed a rendered figure or use native objects when editability is requested. Choose icons and connector styles for readability. Use text alone when it conveys the point clearly.
 + Keep titles and body text editable. Keep tables and charts native where the backend supports the required presentation and data. Embed figures at readable sizes, maintain their proportions, and use a supported image format when the initial format fails to render. If a required chart, table, or diagram cannot be kept editable, report the limitation.
@@ -38,5 +39,6 @@ Turn research materials into a concise slide deck for a lab or research group. D
 ### 4. Review and deliver
 
 + Reopen and render every slide from the exported PPTX. Check the shared header or requested design, fonts, text fit, unintended overlap or clipping, figure and chart legibility, arrow directions, sources, and values. For a targeted edit, compare the other slides with the source deck.
++ For a new paper deck, check that the overview pairs the main gaps with the corresponding parts of the approach, the detail slides make the figures easy to read and interpret, and the closing distinguishes the presenter's takeaways from the paper's findings.
 + If the renderer cannot display the chosen font, make that font available to the renderer or select a suitable font that it can render. Fix issues and recheck the exported file.
 + Deliver the final PPTX under the requested name, or `组会.pptx` for a new deck by default. Keep drafts and validation outputs separate.

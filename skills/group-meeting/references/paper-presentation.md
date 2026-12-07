@@ -1,22 +1,30 @@
-# Paper Presentation Structure
+# Paper Presentations
 
-Use these four parts in order for a group meeting talk centered on a paper. Allocate slides after the opening page according to the method's complexity and the available time.
+For the default design, build new slides on the blank Xidian University template and refer to the bundled paper presentation. Slide 1 centers the paper information, slide 2 pairs problems and contributions in a visual overview, slides 3-7 illustrate ways to unpack the method and evidence, and slide 8 closes with the presenter's reflections. Treat sample text, figures, results, and embedded directions as examples. Populate the new deck from the current paper and the presenter's materials.
 
-## 1. Opening slide
+Use these four parts in order. Allocate slides by the paper's complexity and the time available.
 
-+ Show the paper's title and authors. Preserve the published title and list the authors in the paper's order.
+## 1. Paper information
 
-## 2. Research problem and proposed approach
++ Give the published title and list the authors in publication order. Include the venue and year when known. Treat these as the main elements of the opening slide.
 
-+ State the problem, the setting in which it arises, and the gap the authors address.
-+ Explain the central idea of the authors' approach and how it addresses that gap. Save the mechanics for the next part.
+## 2. Research problem and approach
 
-## 3. How the approach works
++ Explain the problem in context and identify what existing approaches leave unresolved.
++ Pair each main gap with the part of the proposed approach that addresses it. Use a side-by-side comparison or a linked diagram to show the correspondence. Save the mechanics for the detail slides.
 
-+ Walk through the method in order. Identify its starting point, the key steps and their purpose, and what the method produces. For a theoretical paper, trace how the main assumptions and intermediate results lead to the conclusion.
-+ Use a figure from the paper or a Mermaid diagram when it helps explain the sequence or dependencies. Cite the relevant section, figure, or algorithm.
+## 3. Method and evidence
 
-## 4. Opportunities for improvement
++ Use a sequence of figures to explain the key steps or components. Trace an input through the method to its output whenever a worked example would help. For a theoretical paper, visualize how the main assumptions and intermediate results lead to the conclusion.
++ Select the evaluation and results that answer the research question. Show the relevant comparison, metric, and baseline alongside the claim they support. Keep conditions and limitations that affect how the evidence should be interpreted.
 
-+ Connect each opportunity to a specific limitation, assumption, or gap in the evaluation. Describe a concrete change and how its benefit could be checked.
-+ Attribute limitations acknowledged in the paper to the authors. Present the speaker's own suggestions as proposals.
+## 4. Research takeaways
+
++ Explain what the presenter learned and which insight, method, or evaluation design is worth borrowing. Connect it to a specific part of the presenter's research when the context is available.
++ Introduce new ideas as proposals. Where useful, identify a paper finding or limitation that motivates the idea and give a concrete way to test it. When the presenter's research context is unavailable, use a supported takeaway or a discussion question.
+
+## Visual and text hierarchy
+
++ On overview, method, and results slides, make the explanatory figure, comparison, or chart the main element. Keep one main point per slide. Use a short title and a few labels or annotations that direct the audience to the relevant part of the figure. Put secondary explanations in speaker notes.
++ Reuse readable figures from the paper for evidence and cite their figure or table numbers. Crop to the relevant panel while preserving labels and context. Redraw complex flows or relationships as simple schematics when it helps, using Mermaid where suitable, and cite the underlying figure or section. Keep legends, axes, units, and baselines readable. Use comparison or result tables selectively and highlight the cells that support the takeaway.
++ Keep the cover and closing concise. Include a visual on the closing slide when it clarifies a research connection or proposed idea.
