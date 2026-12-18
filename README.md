@@ -10,7 +10,8 @@
 
 ## skills 列表
 
-+ software-design: 在开发, 重构和代码审查中按风险诊断复杂度, 比较设计方案, 判断是否值得引入抽象. [具体文档](docs/software-design.md)
++ software-design: 在方案设计, 开发, 修复和重构中按风险诊断复杂度, 比较模块边界, 判断是否值得引入抽象. [具体文档](docs/software-design.md)
++ code-review: 审查代码变更, 核实缺陷并按根因归并, 修复后增量复核并判断何时结束审查. [具体文档](docs/code-review.md)
 + convenient-commit: 按逻辑完整性规划提交边界, 拟定提交消息, 并在授权范围内创建 Git 提交. [具体文档](docs/convenient-commit.md)
 + to-github-issue: 将会话待办整理为无需认证的 issue 草稿, 创建时核对仓库与权限并集中确认, 支持父子 issue. [具体文档](docs/to-github-issue.md)
 + swiss-grid-design: 用瑞士国际主义的网格, 字体与留白创建, 调整或评审多媒介视觉方案, 明确默认参数和功能例外. [具体文档](docs/swiss-grid-design.md)

@@ -1,6 +1,6 @@
 ---
 name: software-design
-description: Design, implement, and review software changes. Use for architecture and public API decisions, feature development, bug fixes, refactoring, and code review. Diagnose complexity across callers, compare module boundaries, decide whether to introduce an abstraction, and preserve error semantics and compatibility. Exclude visual layout, commit planning, and standalone definitions of programming terms.
+description: Design and implement software changes. Use for architecture and public API decisions, feature development, bug fixes, and refactoring. Compare module boundaries and abstractions, diagnose complexity across callers, and preserve error semantics and compatibility. Exclude standalone code review, review follow-ups, visual layout, commit planning, and term definitions.
 ---
 
 # Software Design
@@ -15,7 +15,7 @@ Use the target project's own prerequisites and commands for any builds or tests.
 
 ## Establish the contract and choose the depth
 
-1. Identify the requested outcome and the behavior that must stay stable. For design advice or review alone, leave files unchanged.
+1. Identify the requested outcome and the behavior that must stay stable. For design advice alone, leave files unchanged. When contributing to a code review, limit this skill to the design question, such as which module owns a guarantee or which callers a contract change affects.
 2. Read the applicable project rules. Trace a representative use from the caller through the implementation to its effects. Check other callers, tests, existing helpers, and local edits before changing code. For a new system, work from concrete usage examples.
 3. Choose the depth internally by impact, reversibility, and cost of failure. Give high risk precedence. Reassess as you discover callers or constraints. Ask only if missing information materially changes the decision.
 
@@ -35,7 +35,7 @@ When deciding whether to merge similar code, expose a low-level operation, or le
 
 ## Design it twice
 
-Use this comparison for consequential decisions at Deep scope. A review can assess the proposed change against the current behavior without designing a replacement system.
+Use this comparison when choosing a consequential design at Deep scope.
 
 1. Start with the current design or its smallest compatible extension. Consider how the system might look if it had supported the requirement from the start.
 2. Compare at least two viable designs that differ in ownership, interface, or failure behavior. Count the baseline only if it meets the requirements. If a hard constraint rules out every alternative, explain it instead of inventing a weak contender.
@@ -47,7 +47,6 @@ Use this comparison for consequential decisions at Deep scope. A review can asse
 + **Design advice.** Show the proposed boundary, a typical call, failure behavior, and the trade-off. Identify any migration or verification needed. Mark assumptions that the available code cannot confirm.
 + **Implementation or refactoring.** Draft the interface comment before implementing a nontrivial contract. Change the module that owns the rule. Update affected callers, tests, and documentation together. Preserve unrelated edits. Keep existing external behavior unless the request explicitly changes it.
 + **Bug fix.** Reproduce the failure or trace it to a violated invariant. Check every path using the faulty rule. Fix it at its source and add a regression test that distinguishes the old and new behavior where feasible.
-+ **Code review.** Use [Design red flags](references/design-red-flags.md) to investigate concrete problems. Lead with findings ordered by impact. Give the location, triggering scenario, consequence, and smallest effective remedy. Separate open questions from confirmed findings. If none are supported, say so.
 
 ## Verify before delivery
 

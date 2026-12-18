@@ -1,6 +1,6 @@
 # Design red flags
 
-Use a symptom to form a question. Trace a concrete path and identify who pays the cost. Then look for evidence against the finding. Which contract, test, or caller would break if the suspected problem were removed? Keep a justified boundary. If a risk depends on an unverified assumption, state what would confirm it.
+Use a symptom to form a design question. Trace a concrete path and identify who pays the cost. Before simplifying, check which contract, test, or caller would break if the boundary disappeared. Keep a justified boundary.
 
 | Symptom | What to check | Possible improvement |
 | --- | --- | --- |
@@ -19,10 +19,10 @@ Use a symptom to form a question. Trace a concrete path and identify who pays th
 | Dependency cycle | Does each module need the other's internals to initialize or change? | Locate the shared decision and give it one owner. |
 | Hidden state | Does a test pass alone but fail after a different call or under concurrency? | Make ownership, lifetime, and cleanup explicit. Recheck the failing sequence. |
 
-## Calibrate a finding
+## Choose who owns a rule
 
-Suppose a client continues while `items` is nonempty.
+Suppose several clients stop fetching pages when `items` is empty. Check the provider's termination rule before changing the interface.
 
-+ **Confirmed defect.** The service allows empty pages with a continuation token. Identify the loop, show how it skips later records, and test an empty intermediate page followed by a record.
-+ **Open question.** The contract is silent and the examples show only full pages. Check the provider or fixtures before claiming data loss.
-+ **No finding.** The service guarantees that an empty page is terminal. The loop satisfies that contract. Avoid adding speculative handling.
++ If an empty page may carry a continuation token, let the shared traversal code follow the token. Test an empty page followed by a record.
++ If the provider guarantees that an empty page is terminal, keep the simple loop.
++ If the contract is silent, check the provider or its fixtures before deciding how clients should stop.
