@@ -7,23 +7,12 @@ description: Summarize tasks, bugs, and ideas discussed in the current session i
 
 Turn the real discussions in the current session into actionable issues. Each one corresponds to one clear purpose; prefer reusing the target repository's label conventions, and do not invent requirements or treat your own speculation as the user's conclusion.
 
-## Prerequisites
-
-The gh and authentication items below are needed only in creation mode. Organizing drafts alone requires neither the GitHub CLI nor a target repository or any authentication, and this section does not block draft delivery.
-
-+ Runtime: none. Check: `true`; exiting with status 0 means this item has no runtime to check.
-+ Third-party dependencies: none. Check: `true`; exiting with status 0 means this item has no packages to install or import.
-+ External programs: GitHub CLI, needed only in creation mode. Check: `gh --version`; treat a missing command or a non-zero status as missing. When it is not installed, the executor provides the installation method for the target platform and does not install system programs automatically.
-+ Authentication: GitHub authentication for the target host, needed only in creation mode. It must be the target host's authentication, not another host's or `github.com`'s default authentication. Check: `gh auth status --hostname HOST`; a non-zero status is treated as missing authentication. The target host can only be determined after the user specifies it or it is read from origin, so this check runs right after `git remote get-url origin`; see step 2 for the command.
-+ If either of the two items above is not satisfied, stop creating and do not continue organizing content to be created. Report in five sections: 缺少项 (missing items), 检测结果 (check results), 要求 (requirements), 修复命令 (fix commands), 影响 (impact). After the report, ask the user to choose between fixing and continuing, delivering drafts only, or terminating; when the user chooses drafts, explain why no draft was created. Do not continue before the user chooses, and do not degrade by default.
-+ Write check commands for a POSIX shell (sh/bash); the `git` and `gh` commands in them are the same across platforms. An entry whose check command is `true` means that item has no requirement, and shells that do not support `true` treat it as passing.
-
 ## Workflow
 
 ### 1. Choose a Mode and Gather Content
 
-+ Draft only: organize the session directly; no Git repository, gh, or authentication is required, and skip the checks in the "Prerequisites" section. When reliable repository information already exists, use it; otherwise mark the target repository and labels as to be determined and do not block draft delivery.
-+ Create: first complete the checks in the "Prerequisites" section, then organize the content once all of them pass and finish the read-only checks in step 2, and finally show the complete draft for confirmation in one place. When the target host is unknown, first obtain `HOST` as described in step 2, then check that item's authentication. If it does not pass, stop creating, report the missing items as the Prerequisites section requires, and wait for the user's choice; when the user switches to drafts, deliver as requested and explain why nothing was created. When the user has already approved the same target and the same version of the draft, reuse that authorization and do not confirm again; only substantively adjusted parts need re-confirmation.
++ For drafts, work from the session without requiring a repository, GitHub CLI, or authentication. Use reliable repository details when available and mark unknown targets or labels as undecided.
++ To create issues, complete the read-only checks in step 2 and present the full draft for confirmation before writing. Reuse prior approval for the same draft and target. Confirm only substantive changes.
 + When the request contains no intent to create, deliver drafts only by default. When the session has nothing to summarize, say so directly.
 
 Extract explicit todos, deferred problems, and user-endorsed improvement directions from the session. Deduplicate, merge items with the same purpose, and classify the nature of each problem as fix, enhancement, or idea. When you need the body structure or the basis for splitting, read the [issue drafting guide](references/issue-drafting.md).
@@ -32,10 +21,11 @@ Scan code for TODO/FIXME only when the user asks. Do not ask for confirmation of
 
 ### 2. Read-Only Checks Before Creating
 
-This step is needed only in creation mode. A repository the user explicitly names takes precedence; when none is named, get the target from the current repository's origin. When there is no repository or remote, ask for the target; do not guess.
+Only creation requires GitHub CLI and authentication on the target host. Use the repository named by the user. Otherwise read the current repository's origin with `git remote get-url origin`. If the target is still unknown, ask for it.
+
+Run `gh --version` and check the current authentication for the selected host. If the CLI or authentication is unavailable, stop creation, explain how to resolve the problem, and offer to deliver drafts instead. Do not install software or change credentials automatically.
 
 ```bash
-git remote get-url origin
 gh auth status --hostname HOST
 gh repo view HOST/OWNER/REPO --json nameWithOwner,viewerPermission,hasIssuesEnabled,isArchived
 ```

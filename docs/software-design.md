@@ -6,7 +6,7 @@
 
 ## 使用前提
 
-+ 将 [skill 入口](../skills/software-design/SKILL.md) 和同目录下的 `references/` 一起提供给支持 skill 的工具, 保留相对路径. 本 skill 无需特定运行时或最低版本, 第三方依赖, 外部程序或认证. 构建和测试沿用目标项目的环境与命令.
++ 将 [skill 入口](../skills/software-design/SKILL.md) 和同目录下的 `references/` 一起提供给支持 skill 的工具, 保留相对路径. 构建和测试沿用目标项目的环境与命令.
 + 说明希望得到方案还是代码改动. 有现成代码时提供仓库, 相关文件或 diff. 设计新接口时可以从一次典型调用, 失败情形和兼容性要求开始.
 + 示例用 `$software-design` 显式调用. 工具不支持该语法时, 可以指定 `skills/software-design/SKILL.md` 的实际路径.
 
@@ -76,5 +76,4 @@ Agent 根据影响范围, 可逆性和失败代价自行判断. 新发现的调�
 + [设计原则](../skills/software-design/references/design-principles.md) 说明如何诊断复杂度, 划分模块和编写接口契约.
 + [设计红旗](../skills/software-design/references/design-red-flags.md) 说明如何从具体症状判断规则归属, 识别值得保留的边界.
 + [设计案例](../skills/software-design/references/design-examples.md) 展示名称处理, 分页导出和保留现有实现的取舍.
-+ [行为对照](../tests/software_design/README.md) 提供维护者复跑的任务和判断标准. 运行 skill 时无需分发这些测试材料.
 + [返回仓库说明](../README.md)

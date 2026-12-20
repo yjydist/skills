@@ -7,10 +7,6 @@ description: Review code, diffs, pull requests and local changes for actionable 
 
 Assess the requested behavior and give the author enough evidence to act. A review alone leaves the code unchanged. If the user also requested fixes, finish collecting and checking findings on the same version before editing.
 
-## Prerequisites
-
-+ This instruction-only skill requires no runtime or minimum version, third-party packages, external programs, or authentication. The no-op check is `true` in a POSIX shell or `$true` in PowerShell.
-
 Use the target project's prerequisites for any checks you run. A supplied snippet or diff can be reviewed directly.
 
 ## Choose the scope

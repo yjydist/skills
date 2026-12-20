@@ -7,10 +7,6 @@ description: Design and implement software changes. Use for architecture and pub
 
 Apply John Ousterhout's *A Philosophy of Software Design* to the requested work. Minimize the total effort to understand, change, and verify the system, including the work every caller must do. Treat correctness, reliability, security, data integrity, and the project's explicit constraints as requirements. Adopt a pattern only when it makes the system simpler.
 
-## Prerequisites
-
-+ This instruction-only skill requires no runtime or minimum version, third-party packages, external programs, or authentication. The no-op check is `true` in a POSIX shell or `$true` in PowerShell.
-
 Use the target project's own prerequisites and commands for any builds or tests.
 
 ## Establish the contract and choose the depth

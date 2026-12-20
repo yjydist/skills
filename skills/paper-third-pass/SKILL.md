@@ -7,13 +7,6 @@ description: Conduct a third-pass deep reading of an academic paper by reconstru
 
 Perform a third-pass deep reading of an academic paper: the ultimate goal is not to produce a longer summary, but to give the user the ability to explain, reproduce, critique, and extend the paper, reaching the level of "understand -> verify -> critique -> reproduce -> modify -> use". The core work is to reconstruct the paper's complete logical chain, going deep into the mechanism, mathematics, and experiment levels, and to verify the paper's description with code when code is available. This skill can continue from paper-second-pass or be used directly. The eight goals below apply to the full mode; the selective mode executes only the parts needed to resolve the specified questions.
 
-## Prerequisites
-
-+ Runtime: none. Check: `true`; exiting with status 0 means there is no runtime to detect for this item.
-+ Third-party dependencies: none. Check: `true`; exiting with status 0 means there are no packages to install or import for this item.
-+ External programs and authentication: none. Check: `true`; exiting with status 0 means there are no external programs or authentication to detect for this item. The ability to read PDFs, fetch linked content, and access code repositories is provided by the execution tool and requires no specific program; when code is not accessible, mark it as unchecked per the body's instructions.
-+ Check commands are written for a POSIX shell (sh/bash). An item whose check command is `true` means that item has no requirement; in a shell that does not support `true`, treat it as passing.
-
 ## Core Principles
 
 + Reconstruct rather than restate: the value of the third pass is rebuilding the paper's problem, method, and evidence chain from scratch so you can derive and explain it independently, not restating what the paper says.

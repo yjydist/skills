@@ -62,7 +62,5 @@ $learn-from-repo 只看这次改动. 先给一个会暴露关键选择的情境,
 
 ## 使用前提
 
-+ 将 [skill 目录](../skills/learn-from-repo/) 提供给支持 skill 的工具. 不支持 `$learn-from-repo` 时, 可指定 [SKILL.md](../skills/learn-from-repo/SKILL.md) 的实际路径. [Codex 界面信息](../skills/learn-from-repo/agents/openai.yaml) 只提供中文名称和简介, 其他工具可以忽略.
-+ 这是纯指令型 skill, 无需特定运行时或最低版本, 第三方依赖, 外部程序或认证. 空检查命令为 POSIX shell 的 `true` 或 PowerShell 的 `$true`. 可以只读代码和测试断言, 讲解时会区分静态推演与实际运行结果.
-
-维护者可参考[触发与行为对照](../tests/learn_from_repo/README.md)复跑示例.
++ 将 [skill 目录](../skills/learn-from-repo/) 提供给支持 skill 的工具. 不支持 `$learn-from-repo` 时, 可指定 [SKILL.md](../skills/learn-from-repo/SKILL.md) 的实际路径. [Codex 界面信息](../skills/learn-from-repo/agents/openai.yaml) 提供显示名称和简介, 其他工具可以忽略.
++ 可以只读代码和测试断言, 讲解时会区分静态推演与实际运行结果.

@@ -7,10 +7,6 @@ description: Reconstruct a candidate prompt from an existing codebase, feature, 
 
 Help the learner spot a consequential question before seeing the solution, explain the system they have, and make a decision when the situation changes. Respond in their language. Work read-only and teach in chat by default.
 
-## Prerequisites
-
-+ This instruction-only skill needs no runtime or minimum version, third-party packages, external programs, or authentication. The no-op check is `true` in a POSIX shell or `$true` in PowerShell.
-
 ## Start from the outcome
 
 + Use the requested project, feature, change, or excerpt. If no material is accessible, ask for a path or a small example with its input and result. An original prompt and a self-assessment are optional.

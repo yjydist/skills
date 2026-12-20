@@ -7,13 +7,6 @@ description: Apply the advisor's personal visual preferences when drawing figure
 
 A summary of the mentor's personal preferences for deliverables, currently covering drawing only, so that an agent can follow them directly when producing figures for the mentor and reduce rework caused by mismatched style.
 
-## Prerequisites
-
-+ Runtime: none. Check: `true`; exiting with status 0 means this item has no runtime to detect.
-+ Third-party dependencies: none. Check: `true`; exiting with status 0 means this item has no packages to install or import.
-+ External programs and authentication: none. Check: `true`; exiting with status 0 means this item has no external programs or authentication to detect. This skill constrains only drawing style; the ability to read images and produce figures is provided by the execution tool, and no specific program is required.
-+ The check commands are written for a POSIX shell (sh/bash). An entry that uses `true` as its check command means that item has no requirement, and in a shell that does not support `true` it is treated as passing.
-
 ## Applicability and Precedence
 
 + Applies when the user states that the deliverable targets the mentor (e.g. "这张图给老师看", "show this figure to the teacher"), or when this skill is explicitly invoked. Other drawing tasks are handled in the usual way; the profile is not applied by default.

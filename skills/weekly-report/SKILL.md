@@ -9,13 +9,7 @@ Use the [weekly template](references/weekly-template.typ) or the [monthly templa
 
 ## Prerequisites
 
-+ Runtime: Python 3.9 or later, used to run the render script. Check: `python3 -V`; treat a missing command or a non-zero status as missing, and a version below 3.9 also as missing.
-+ Third-party dependencies: none; the render script uses only the Python standard library. Check: `true`; exiting with status 0 means this item has no package to install or import.
-+ External programs: Typst 0.13 or later, used to compile the Typst source file. Check: `typst --version`; treat a missing command or a non-zero status as missing, and a version below 0.13 also as missing. The script checks the actual Typst version again.
-+ Authentication: none. Check: `true`; exiting with status 0 means this item has no authentication to detect.
-+ Fonts: the template uses only `Alimama FangYuanTi`. Check: `typst fonts | grep -i Alimama`; no match means the font is missing. A missing font does not block rendering: the script falls back to the Typst default font and keeps rendering, returns a note through `font_note` in the result, and tells the user at delivery that Chinese glyphs may differ from the expectation.
-+ When the Python or Typst check is not satisfied, stop and do not keep producing; report in five sections: 缺少项, 检测结果, 要求, 修复命令, 影响. A missing font is not a blocking item; fall back and warn as described in the previous item.
-+ Check commands are written for a POSIX shell (sh/bash). The font check uses a pipe and `grep`; in other shells, run `typst fonts` directly and look for Alimama. An item whose check command is `true` means that item has no requirement; in a shell that does not support `true`, treat it as passed.
+Use Python 3.9+ and Typst 0.13+. The render script uses the Python standard library and checks the Typst version and available fonts. If Python or Typst is missing or too old, stop and report the requirement. If `Alimama FangYuanTi` is missing, continue with Typst's default font and report the fallback.
 
 ## Workflow
 
@@ -55,8 +49,6 @@ Comparison of spoken narrative and items:
 When only the type, the month, some category of content, or attendance is missing, use the current environment's question tool or ask directly. Do not ask again because the year is missing. Pass the explicit year and month to the script together so that the executing machine's date cannot differ from the user's.
 
 ### 2. Run the Render Script
-
-Run only after completing the checks in the "Prerequisites" section. When a font is missing, fall back as described in that section; do not block rendering.
 
 The input JSON contains the following fields. `name` and `student_id` may be omitted; when omitted, `易靖远` and `26031210039G` are used respectively. `nth` is required only for weekly reports. `attendance_hours` and `attendance_early` may be numbers or non-empty strings. All other text fields are non-empty strings, and `contributions` and `research` are non-empty string arrays. Save the content with a JSON serialization tool; do not hand-concatenate user text into shell commands or Typst markup.
 
