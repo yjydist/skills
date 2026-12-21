@@ -11,7 +11,4 @@
 + [to-github-issue](skills/to-github-issue/SKILL.md) 将会话待办整理为 GitHub issue 草稿, 经确认后创建 issue 和子 issue. [使用文档](docs/to-github-issue.md)
 + [swiss-grid-design](skills/swiss-grid-design/SKILL.md) 运用瑞士国际主义的网格、字体与留白设计或评审视觉作品. [使用文档](docs/swiss-grid-design.md)
 + [group-meeting](skills/group-meeting/SKILL.md) 使用西电模板制作或修订组会 PPTX, 支持论文汇报和多篇论文对比. [使用文档](docs/group-meeting.md)
-+ [paper-first-pass](skills/paper-first-pass/SKILL.md) 用图示和类比向初学者讲清论文的问题、方法与贡献. [使用文档](docs/paper-first-pass.md)
-+ [paper-second-pass](skills/paper-second-pass/SKILL.md) 理清论文方法, 对照实验评估各项主张, 给出深读建议. [使用文档](docs/paper-second-pass.md)
-+ [paper-third-pass](skills/paper-third-pass/SKILL.md) 全文或选择性深读论文, 推导数学细节, 分析实现与实验, 制定复现方案. [使用文档](docs/paper-third-pass.md)
 + [mentor-profile](skills/mentor-profile/SKILL.md) 按导师对图标、配色和板块布局的偏好绘制或调整图形. [使用文档](docs/mentor-profile.md)
