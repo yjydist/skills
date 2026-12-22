@@ -1,0 +1,49 @@
+/* 目标区域统一使用包豪斯配色、字阶和间距。将 .bh 放在区域根节点上。 */
+.bh {
+  --ui-bg: #F7F3E8;
+  --ui-ink: #171714;
+  --ui-action: #163BCB;
+  --ui-action-hover: #102B94;
+  --ui-action-press: #0D206F;
+  --ui-on-action: #FFFFFF;
+  --ui-art-red: #DC3926;
+  --ui-art-yellow: #F4C72E;
+  --ui-subtle: #575750;
+  --ui-line: #AAA89F;
+  --ui-disabled: #DAD8CF;
+  --ui-error: #A4271B;
+
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-num: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-label: 12px;
+  --text-row: 20px;
+  --text-title: 72px;
+  --weight-strong: 700;
+  --leading-body: 1.6;
+  --leading-heading: 1.12;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --rule: 1px;
+  --rule-strong: 2px;
+  --radius: 0px;
+  --control-min: 44px;
+  --row-min: 76px;
+  --page-max: 1120px;
+  --page-padding: var(--s6);
+  --columns: 12;
+  --gutter: var(--s4);
+}
+.bh[data-mode="compact"] {
+  --text-title: 40px;
+  --text-row: 18px;
+  --row-min: 56px;
+}

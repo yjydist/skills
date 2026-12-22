@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形与字 · 阅读清单</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>body { margin:0; } main > .bh { min-height:100vh; }</style>
+<script src="reference.js" defer></script>
+</head>
+<body>
+<main>
+<section class="bh" data-mode="feature" aria-label="形与字阅读应用">
+  <div class="page">
+    <header class="mast">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 66 22" fill="currentColor" aria-hidden="true">
+          <circle class="red" cx="10" cy="11" r="10"/><path d="M22 21 33 1 44 21Z"/><rect class="yellow" x="46" y="1" width="20" height="20"/>
+        </svg>
+        形与字
+      </div>
+      <div class="progress"><span>已读</span><span class="amount"></span><span class="track" aria-hidden="true"><i></i></span></div>
+    </header>
+    <div class="queue">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 tabindex="-1">阅读清单</h1>
+          <button type="button" class="primary next"><span>继续阅读</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12H21M14 5L21 12L14 19"/></svg>
+          </button>
+        </div>
+        <svg class="art" viewBox="0 0 320 182" aria-hidden="true">
+          <circle class="red" cx="82" cy="82" r="82"/>
+          <path class="yellow" d="M204 66h116v116H204z"/>
+          <path class="ink" d="M22 182H204V0Z"/>
+          <path class="ink" d="M223 46L269 0h12l-46 46zm21 0L290 0h12l-46 46zm21 0L311 0h9v3l-43 43z"/>
+        </svg>
+      </div>
+      <div class="filters" role="group" aria-label="筛选阅读状态">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">全部<span class="count"></span></button>
+        <button type="button" class="filter" data-filter="unread" aria-pressed="false">未读<span class="count"></span></button>
+        <button type="button" class="filter" data-filter="read" aria-pressed="false">已读<span class="count"></span></button>
+      </div>
+      <div class="entries" aria-live="polite"></div>
+    </div>
+    <div class="reader" hidden>
+      <button type="button" class="back">
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12H3M10 5L3 12L10 19"/></svg>
+        阅读清单
+      </button>
+      <article class="article">
+        <div class="kicker"></div>
+        <h1 tabindex="-1"></h1>
+        <div class="essay"></div>
+        <button type="button" class="primary mark-read"></button>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

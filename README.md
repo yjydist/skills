@@ -16,6 +16,7 @@
 + convenient-commit: 按逻辑完整性规划提交边界, 拟定提交消息, 并在授权范围内创建 Git 提交. [具体文档](docs/convenient-commit.md)
 + to-github-issue: 将会话待办整理为无需认证的 issue 草稿, 创建时核对仓库与权限并集中确认, 支持父子 issue. [具体文档](docs/to-github-issue.md)
 + swiss-grid-design: 用瑞士国际主义的网格, 字体与留白创建, 调整或评审多媒介视觉方案, 明确默认参数和功能例外. [具体文档](docs/swiss-grid-design.md)
++ bauhaus: 只需说明页面用途, 由 skill 决定包豪斯配色, 排版和交互样式, 可新建, 改造或评审界面. [具体文档](docs/bauhaus.md)
 + weekly-report: 按固定表格版式渲染周报或月报, 事实沿用用户提供的内容, 条目按事项式汇报口吻呈现, 输出 A4 宽度 300 DPI 的单张可变高度 PNG 与独立 Typst 源文件. [具体文档](docs/weekly-report.md)
 + group-meeting: 使用西电模板制作和修订组会 PPTX, 论文汇报按总分总结构组织, 配有 7 项自检表, 动画图解和多篇论文对比示例. [具体文档](docs/group-meeting.md)
 + paper-first-pass: 面向没有领域基础的读者, 以图为主, 短文补充, 用场景和类比讲清论文的概览, 问题, 方法与贡献. [具体文档](docs/paper-first-pass.md)
