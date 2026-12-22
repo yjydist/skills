@@ -5,7 +5,6 @@
 ## 使用前提
 
 + 将 `skills/group-meeting/` 整个目录提供给支持技能的工具, 保留 [技能入口](../skills/group-meeting/SKILL.md), [西电模板](../skills/group-meeting/assets/xidian-template.pptx) 和 [论文汇报模板](../skills/group-meeting/assets/paper-presentation-reference.pptx) 的相对路径.
-+ 技能自身无固定运行时, 第三方包, 外部程序或认证要求. 这几项在 POSIX shell 内均可用 `true` 检查. 状态 0 表示无需为技能单独准备依赖.
 + 使用内置模板时, 从技能目录运行 `test -r assets/xidian-template.pptx`. 从其他目录传入模板的绝对路径. 指定其他模板或修订已有汇报时, 检查所选文件是否可读.
 + 使用默认论文汇报版式时, 还需从技能目录运行 `test -r assets/paper-presentation-reference.pptx`. 从其他目录传入论文汇报模板的绝对路径.
 + 所用客户端需能打开, 编辑, 导出和渲染 PPTX. 首次使用某个工具或模板时, 先复制一页, 加一行本次语言的文字, 导出临时 PPTX 后重新打开并渲染两页, 核对页眉和字体. Codex 中使用当前可用的 Presentations 工作流.

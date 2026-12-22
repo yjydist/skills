@@ -7,13 +7,6 @@ description: Build an accurate method mental model and experiment-to-claim evide
 
 Perform a second-pass comprehension reading of an academic paper: the goal is not a longer and more complete summary, but an accurate mental model of the method and an evidence map from experiments to claims. The core task is to check whether the logic chain Problem -> Assumptions -> Method -> Mechanism -> Expected effect -> Experiment -> Observation -> Claim closes, and to point out every break. This skill is downstream of paper-first-pass and serves scenarios where close reading has already been decided.
 
-## Prerequisites
-
-+ Runtime: none. Check: `true`; exiting with status 0 means this item has no runtime to detect.
-+ Third-party dependencies: none. Check: `true`; exiting with status 0 means this item has no packages to install or import.
-+ External programs and authentication: none. Check: `true`; exiting with status 0 means this item has no external programs or authentication to detect. The ability to read PDFs and fetch linked content is provided by the executing tool and does not require a specific program.
-+ Check commands are written for a POSIX shell (sh/bash). An item whose check command is `true` means that item has no requirement; in a shell that does not support `true`, treat it as passed directly.
-
 ## Core Principles
 
 + The value of the second pass lies in the accuracy of the mental model and the evidence map, not in length. The report does not aim to be longer or more complete; quality is judged by whether the logic-chain audit is thorough.

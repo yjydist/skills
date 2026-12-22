@@ -7,13 +7,6 @@ description: Produce a visual-first, beginner-friendly first-pass academic paper
 
 Help the reader understand an academic paper for the first time and decide whether to keep investing time. By default the reader has everyday comprehension ability but no domain knowledge, and is not assumed to have an undergraduate computer science background. The success criterion is that the reader can explain in their own words: who encountered what problem, how the authors solved it, what evidence there is, and what limitations remain.
 
-## Prerequisites
-
-+ Runtime: none. Check: `true`; exiting with status 0 means this item has no runtime to detect.
-+ Third-party dependencies: none. Check: `true`; exiting with status 0 means this item has no packages to install or import.
-+ External programs and authentication: none. Check: `true`; exiting with status 0 means this item has no external programs or authentication to detect. The ability to read PDFs, fetch linked content, and display diagrams is provided by the execution tool and does not require a specific program. Mermaid and SVG can be written directly, and installing a drawing or rendering tool is not mandatory; when display capability is insufficient, provide alternative explanations per the diagram rules below.
-+ Check commands are written for POSIX shell (sh/bash). An entry that uses `true` as its check command means the item has no requirement; in a shell that does not support `true`, treat it as passed.
-
 ## Core Principles
 
 + The first pass captures only the main thread, but the main thread must be explained clearly. Do not treat complete chapters, short length, or many technical terms as signs of adequate understanding.

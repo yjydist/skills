@@ -7,13 +7,6 @@ description: Create, refine, or review visual designs for web pages, apps, dashb
 
 Organize information with grids, type, alignment, and whitespace to form a clear, rational, restrained visual system. Do not simulate historical posters by mechanically adding red squares, Helvetica, or visible grid lines.
 
-## Prerequisites
-
-+ Runtime: None. Check: `true`; exit status 0 means there is no runtime to detect for this item.
-+ Third-party dependencies: None. Check: `true`; exit status 0 means there are no packages to install or import for this item.
-+ External programs and authentication: None. Check: `true`; exit status 0 means there are no external programs or authentication to detect for this item. This skill only provides design rules and ships no fonts, image assets, or production tools; the tools used for the actual output depend on the task.
-+ Check commands are written for a POSIX shell (sh/bash). An item whose check command is `true` means that item has no requirement; treat it as passing directly in shells that do not support `true`.
-
 ## Applicability and Precedence
 
 + This skill guides visual design; it does not replace the production tools or delivery format a task requires. Produce the work, implementation, design plan, or review feedback the user asks for; do not default to generating only a prompt.
