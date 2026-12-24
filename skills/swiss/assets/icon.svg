@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Swiss</title>
+  <path fill="#FFF" d="M0 0h48v48H0z"/>
+  <path fill="#111" d="M5 5h38v4H5zM5 13h10v4H5zm14 0h24v13H19zm0 17h24v4H19zm0 8h16v4H19z"/>
+  <path fill="#E10600" d="M5 32h10v10H5z"/>
+</svg>
