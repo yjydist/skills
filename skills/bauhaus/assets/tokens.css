@@ -1,6 +1,6 @@
 /* 目标区域统一使用包豪斯配色、字阶和间距。将 .bh 放在区域根节点上。 */
 .bh {
-  --ui-bg: #F7F3E8;
+  --ui-bg: #FFFFFF;
   --ui-ink: #171714;
   --ui-action: #163BCB;
   --ui-action-hover: #102B94;

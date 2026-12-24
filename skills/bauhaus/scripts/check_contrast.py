@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     if args.colors:
         if len(args.colors) != 2 or not all(re.fullmatch(r'#[0-9a-fA-F]{6}', s) for s in args.colors):
-            parser.error("Provide exactly two opaque colors, e.g. '#171714' '#F7F3E8'.")
+            parser.error("Provide exactly two opaque colors, e.g. '#171714' '#FFFFFF'.")
         pairs = [('custom', *args.colors)]
     else:
         pairs = bundled_pairs()

@@ -2,6 +2,8 @@
 
 选用 `bauhaus` 就确定了视觉风格. 只要说明页面给谁用, 要看什么或做什么, skill 就会决定配色, 字体, 布局和控件样式. 不需要提供参考图或选择设计参数.
 
+页面和输入框默认使用纯白背景 `#FFFFFF`, 阅读页也一样. 只有明确要求暖白底, 复古风格或纸张质感时, 才使用暖白 `#F7F3E8`.
+
 改造已有界面时, skill 会在指定范围内替换原有品牌色, 字体, 圆角, 渐变, 阴影和卡片布局, 保留真实内容, 数据, 权限, 路由和操作结果.
 
 ## 使用前提
@@ -36,7 +38,7 @@
 
 ```sh
 python3 skills/bauhaus/scripts/check_contrast.py
-python3 skills/bauhaus/scripts/check_contrast.py '#171714' '#F7F3E8' --minimum 4.5
+python3 skills/bauhaus/scripts/check_contrast.py '#171714' '#FFFFFF' --minimum 4.5
 ```
 
 在 skill 目录中用 `python3 scripts/check_contrast.py`, 其他位置使用脚本的绝对路径. PowerShell 中可将 `python3` 换成 `python`. 两个色值使用带引号的 `#RRGGBB`. `--minimum` 支持 `3`, `4.5` 和 `7`, 默认值为 `4.5`.

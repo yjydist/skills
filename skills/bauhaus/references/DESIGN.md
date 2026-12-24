@@ -2,7 +2,7 @@
 name: Bauhaus UI
 description: Use bold headings, asymmetric grids, primary colors, and geometric shapes to organize information in new and redesigned Bauhaus interfaces.
 colors:
-  bg: "#F7F3E8"
+  bg: "#FFFFFF"
   ink: "#171714"
   subtle: "#575750"
   line: "#AAA89F"
@@ -57,7 +57,9 @@ Use large type, an asymmetric grid, and geometric shapes in primary colors to dr
 
 ## Colors
 
-Set ink-black text and structural rules on warm white. Use blue for primary actions, selection, and focus. Darken it on hover and again on press. Reserve vermilion and bright yellow for the main graphic or a single small alignment mark. Pair the separate dark red for errors with an icon or text. Label charts in words. Give controls a visible boundary where needed, since light dividers alone are too faint.
+Use ink-black text and structural rules on a pure white background (`#FFFFFF`). Pages and form fields share this default, including on reading screens. Set `colors.bg` to `#F7F3E8` only when the user explicitly requests warm white, a vintage look, or a paper-like finish. In CSS, override `--ui-bg` on the relevant `.bh` container.
+
+Use blue for primary actions, selection, and focus. Darken it on hover and again on press. Reserve vermilion and bright yellow for the main graphic or a single small alignment mark. Pair the separate dark red for errors with an icon or text. Label charts in words. Give controls a visible boundary where needed, since light dividers alone are too faint.
 
 ## Typography
 
