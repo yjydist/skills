@@ -1,0 +1,93 @@
+/* Load after tokens.css. Only the layout helpers assume a .page inside .bh. */
+.bh, .bh *, .bh *::before, .bh *::after { box-sizing: border-box; }
+.bh {
+  container: folio / inline-size;
+  color: var(--ui-ink);
+  background: var(--ui-bg);
+  font: var(--text-body)/var(--leading-body) var(--font-body);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.bh [hidden] { display: none !important; }
+.bh :where(h1,h2,h3,p,figure) { margin: 0; }
+.bh :where(h1,h2) { font: var(--weight-display) var(--text-heading)/var(--leading-heading) var(--font-display); }
+.bh :where(h1) { font-size: clamp(2rem, 8cqi, var(--text-title)); }
+.bh :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.bh :where(button) {
+  cursor: pointer; border: 0; background: none; padding: 0;
+  border-radius: var(--radius); min-height: var(--control-min); touch-action: manipulation;
+}
+.bh button:disabled { cursor: not-allowed; }
+.bh :focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px white;
+}
+.bh .page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s5) var(--page-padding) var(--s6);
+}
+.bh .grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.bh .brand { color: var(--ui-brand); font-weight: var(--weight-display); }
+.bh .ink { fill: var(--ui-ink); }
+.bh .red { fill: var(--ui-art-red); }
+.bh .yellow { fill: var(--ui-art-yellow); }
+.bh .blue { fill: var(--ui-art-blue); }
+.bh .arrow { width: 20px; height: 20px; flex: none; }
+
+.bh .primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s4);
+  width: fit-content; max-width: 100%; min-height: var(--control-min);
+  padding: var(--s2) var(--s4); border-radius: var(--radius);
+  background: var(--ui-action); color: var(--ui-on-action);
+  font-weight: var(--weight-strong); font-size: var(--text-small); line-height: 1.35;
+  text-decoration: none;
+}
+.bh .primary:hover { background: var(--ui-action-hover); }
+.bh .primary:active { background: var(--ui-action-press); }
+.bh .primary:disabled { background: var(--ui-disabled); color: var(--ui-subtle); }
+.bh .filters {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--s5);
+  border-bottom: var(--rule-strong) solid var(--ui-ink);
+}
+.bh .filter {
+  position: relative; display: flex; align-items: center; gap: var(--s2);
+  min-height: 48px; font-weight: var(--weight-strong);
+  color: var(--ui-subtle); font-size: var(--text-small);
+}
+.bh .filter[aria-pressed="true"], .bh .filter:hover { color: var(--ui-action); }
+.bh .filter[aria-pressed="true"]::after {
+  content: ""; position: absolute; inset: auto 0 0; height: var(--s1); background: currentColor;
+}
+
+.bh .field { display: grid; gap: var(--s2); margin-block-end: var(--s5); min-inline-size: 0; }
+.bh .field label { font-size: var(--text-small); font-weight: var(--weight-strong); }
+.bh .field :where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden]),textarea,select) {
+  background: var(--ui-bg); border: var(--rule) solid var(--ui-ink);
+  border-radius: var(--radius); min-height: var(--control-min); padding: var(--s2) var(--s3);
+  inline-size: 100%; min-inline-size: 0;
+}
+.bh .field [aria-invalid="true"] { border-color: var(--ui-error); }
+.bh .error { color: var(--ui-error); font-size: var(--text-small); }
+
+.bh .table-scroll { overflow-x: auto; }
+.bh .data { inline-size: 100%; border-collapse: collapse; }
+.bh .data :where(th,td) { padding: var(--s3) var(--s2); border-bottom: var(--rule) solid var(--ui-line); text-align: start; }
+.bh .data thead th { font-size: var(--text-small); border-bottom: var(--rule-strong) solid var(--ui-ink); }
+.bh .data .number { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (forced-colors: active) {
+  .bh :focus-visible { outline-color: Highlight; }
+  .bh .primary { border: var(--rule-strong) solid ButtonText; }
+  .bh .filter[aria-pressed="true"] { text-decoration: underline; }
+}
+@container folio (width < 600px) {
+  .bh .page { --columns: 4; --gutter: var(--s3); --page-padding: var(--s4); padding-block: var(--s4) var(--s5); }
+  .bh .primary { gap: var(--s2); padding-inline: var(--s3); }
+  .bh .filters { gap: var(--s4); }
+  .bh .filter { gap: var(--s1); }
+}

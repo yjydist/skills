@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generation mix · Gridline</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  body.bh { margin:0; --page-max:1320px; }
+  .report { font-variant-numeric:tabular-nums; }
+  .report header, .wordmark, .heading, .period, .table-heading {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s3);
+  }
+  .report header { padding-bottom:var(--s4); border-bottom:4px solid; }
+  .wordmark { font-size:1.75rem; font-weight:800; letter-spacing:-.035em; gap:var(--s2); }
+  .wordmark svg { width:1.25em; height:1.25em; }
+  .district { font-size:var(--text-small); color:var(--ui-subtle); margin-right:auto; }
+  .period { gap:var(--s1); }
+  .period button { padding:0 var(--s4); font-weight:700; }
+  .period button:hover { text-decoration:underline; text-underline-offset:.2em; }
+  .period [aria-pressed=true] { background:var(--ui-ink); color:var(--ui-bg); }
+  .heading { margin-block:var(--s6); }
+  .heading h1 { font-size:clamp(min(2.3rem, 16cqi),5.4cqi,5rem); letter-spacing:-.035em; line-height:1; }
+  .heading .filters { --ui-action:var(--ui-ink); border:0; }
+  .heading .filter { font-size:1rem; }
+  .overview { display:grid; grid-template-columns: minmax(300px, 29%) 1fr; gap:var(--s6); }
+  .summary {
+    display:grid; align-content:space-between; gap:var(--s5); padding:var(--s5);
+    background:var(--ui-ink); color:var(--ui-bg);
+  }
+  .summary h2, .table-heading h2 { font-size:1.25rem; letter-spacing:-.02em; }
+  .total { display:flex; align-items:baseline; flex-wrap:wrap; gap:var(--s2); }
+  #total { font-size:clamp(4rem,6.6cqi,6rem); line-height:1.1; }
+  #peak { font-size:var(--text-small); margin-top:var(--s2); }
+  .sources { border-collapse:collapse; width:100%; text-align:end; }
+  .sources tbody tr { border-top:1px solid var(--ui-subtle); }
+  .sources :is(th,td) { padding:var(--s2) 0; text-align:end; }
+  .sources th:first-child { text-align:start; }
+  .sources thead th { font-weight:400; font-size:var(--text-small); }
+  .key { display:inline-block; width:1em; height:1em; margin-inline-end:.5em; vertical-align:-.1em; }
+
+  /* Source order stays constant from the top of each bar through both tables. */
+  .gas { background:var(--ui-data-3); }
+  .solar {
+    background:repeating-linear-gradient(-45deg,transparent 0 5px,var(--ui-ink) 5px 6px),var(--ui-data-2);
+    box-shadow:inset 0 0 0 1px var(--ui-ink);
+  }
+  .wind { background:var(--ui-data-1); }
+  .sources .key { border:1px solid; }
+  .plot {
+    --axis:2.6rem; position:relative; display:grid; grid-template-columns:repeat(12,1fr);
+    height:clamp(20rem,29cqi,26rem); margin:1rem 0 2rem var(--axis);
+    font:var(--text-small) var(--font-num); border-bottom:var(--rule-strong) solid;
+  }
+  .tick { position:absolute; width:100%; border-top:1px solid var(--ui-line); }
+  .tick span { position:absolute; left:calc(-1 * var(--axis)); transform:translateY(-50%); }
+  .column { position:relative; display:flex; flex-direction:column; justify-content:end; margin:0 10%; }
+  .column b, .month { position:absolute; white-space:nowrap; left:50%; transform:translateX(-50%); }
+  .column b { padding:0 .2rem .25rem; background:var(--ui-bg); }
+  .month { top:100%; margin-top:.65rem; }
+  .month::after { content:attr(data-name); }
+
+  .table-heading { margin-top:var(--s6); padding-block:var(--s3); border-top:var(--rule-strong) solid; }
+  .table-heading a { color:inherit; text-underline-offset:.2em; font-size:var(--text-small); padding:.75rem 0; }
+  .table-heading a:hover { color:var(--ui-action); }
+  .report .data { font-size:var(--text-small); }
+  .table-help { font-size:var(--text-small); color:var(--ui-subtle); display:none; }
+  .report .data th:first-child { padding-left:0; }
+  .report .data .sum { font-weight:700; }
+  .report .data tr.sum { border-top:var(--rule-strong) solid; }
+  .report footer { margin-top:var(--s3); font-size:var(--text-small); color:var(--ui-subtle); }
+  @container (width < 58.75rem) {
+    .overview { grid-template-columns:1fr; }
+    .summary { grid-template-columns:1fr 1fr; align-items:center; }
+    .plot { margin-top:0; height:16rem; }
+  }
+  @container (width < 40rem) {
+    .report header { gap:0; padding:0; }
+    .district { margin-left:auto; margin-right:0; }
+    .period { width:100%; }
+    .period button { flex:1; }
+    .heading { margin-block:var(--s5) var(--s3); gap:var(--s1); }
+    .summary { grid-template-columns:1fr; padding:var(--s4); gap:var(--s2); }
+    .summary h2 { font-size:1rem; }
+    #total { font-size:3.25rem; }
+    .sources :is(th,td) { padding-block:var(--s1); }
+    .plot { --axis:2.25rem; height:13rem; font-size:.75rem; }
+    .report .data :is(th,td) { padding:var(--s2) var(--s1); }
+    .data .key { display:none; }
+    .table-heading h2 { font-size:1.1rem; }
+  }
+  @container (width < 27.5rem) {
+    .month::after { content:attr(data-number); }
+    .column { margin:0 6%; }
+    .column b { display:none; }
+  }
+  @container (width < 22.8125rem) {
+    .district { font-size:var(--text-label); }
+    .wordmark { font-size:1.4rem; }
+  }
+  @container (width < 19rem) {
+    .table-help { display:block; }
+    .column:nth-child(even of .column) .month { display:none; }
+    .period button { padding-inline:4px; }
+    .sources { font-size:.875rem; }
+    .sources .key { margin-inline-end:.25em; }
+    .data th:first-child { white-space:nowrap; position:sticky; left:0; background:var(--ui-bg); }
+    #total { font-size:2.75rem; }
+    .plot { height:10rem; }
+  }
+  @media (forced-colors:active) {
+    .key, .column i { forced-color-adjust:none; }
+    .period [aria-pressed=true] { text-decoration:underline; }
+  }
+</style>
+<script src="data.js" defer></script>
+</head>
+<body class="bh" data-mode="compact">
+<main class="page report">
+  <header>
+    <div class="wordmark">
+      <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
+        <path d="M18 36A18 18 0 1 1 36 18H18ZM18 36h18V18Z"/>
+      </svg>
+      Gridline
+    </div>
+    <span class="district">North district · Sample data</span>
+    <div class="period" role="group" aria-label="Year">
+      <button aria-pressed="false">2023</button>
+      <button aria-pressed="false">2024</button>
+      <button aria-pressed="true">2025</button>
+    </div>
+  </header>
+  <div class="heading">
+    <h1>Generation mix</h1>
+    <div class="filters" role="group" aria-label="Monthly breakdown">
+      <button class="filter" aria-pressed="true">GWh</button>
+      <button class="filter" id="share" aria-pressed="false">Share (%)</button>
+    </div>
+  </div>
+  <section class="overview" aria-label="Annual output and monthly chart">
+    <div class="summary" aria-live="polite" aria-atomic="true">
+      <div>
+        <h2 id="year"></h2>
+        <p class="total"><strong id="total"></strong> GWh</p>
+        <p id="peak"></p>
+      </div>
+      <table class="sources" aria-labelledby="year">
+        <thead><tr><th scope="col">Source</th><th scope="col">GWh</th><th scope="col">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="plot" aria-hidden="true"></div>
+  </section>
+  <div class="table-heading">
+    <h2 id="details" aria-live="polite"></h2>
+    <a id="download">Export CSV</a>
+  </div>
+  <p class="table-help">Scroll across the table for all values.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="details">
+    <table class="data" aria-labelledby="details"></table>
+  </div>
+  <footer>Shares may not total 100% due to rounding.</footer>
+</main>
+</body>
+</html>

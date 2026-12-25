@@ -1,0 +1,33 @@
+/* Scope the palette and scale to one interface. Override the accent states together. */
+.swiss {
+  --swiss-bg: #FFFFFF;
+  --swiss-ink: #111111;
+  --swiss-muted: #595959;
+  --swiss-line: #D9D9D6;
+  --swiss-surface: #F5F5F2;
+  --swiss-accent: #E10600;
+  --swiss-hover: #BD0800;
+  --swiss-pressed: #990900;
+  --swiss-on-accent: #FFFFFF;
+  --swiss-error: #9B1B13;
+
+  --swiss-font: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --swiss-body: 1rem;
+  --swiss-small: .875rem;
+  --swiss-title: clamp(2rem, 4cqi, 2.5rem);
+  --swiss-heading: clamp(1.5rem, 3cqi, 1.75rem);
+  --swiss-display: clamp(2.5rem, 7cqi, 4rem);
+  --swiss-leading: 1.5;
+  --swiss-strong: 700;
+
+  --swiss-unit: 4px;
+  --swiss-gap: 8px;
+  --swiss-pad: 16px;
+  --swiss-block: 24px;
+  --swiss-section: 48px;
+  --swiss-control: 44px;
+  --swiss-page-max: 1280px;
+  --swiss-rule: 1px;
+  --swiss-divider: 2px;
+  --swiss-radius: 0;
+}

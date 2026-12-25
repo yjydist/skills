@@ -9,6 +9,7 @@
 + [learn-from-repo](skills/learn-from-repo/SKILL.md) 从已有代码反推需求和提示词, 练习预测行为与设计验收用例. [使用文档](docs/learn-from-repo.md)
 + [git-commit](skills/git-commit/SKILL.md) 仅由用户显式调用, 分析全部改动, 按最小完整意图直接创建一个或多个本地提交. [使用文档](docs/git-commit.md)
 + [to-github-issue](skills/to-github-issue/SKILL.md) 将会话待办整理为 GitHub issue 草稿, 经确认后创建 issue 和子 issue. [使用文档](docs/to-github-issue.md)
-+ [swiss-grid-design](skills/swiss-grid-design/SKILL.md) 运用瑞士国际主义的网格、字体与留白设计或评审视觉作品. [使用文档](docs/swiss-grid-design.md)
++ [swiss](skills/swiss/SKILL.md) 用黑白红、网格和无衬线字体设计、改造或评审瑞士主义界面, 附交互示例和配色检查脚本. [使用文档](docs/swiss.md)
++ [bauhaus](skills/bauhaus/SKILL.md) 按使用场景设计、改造或评审包豪斯 Web 界面, 附视觉研究、截图验收方法和四个交互示例. [使用文档](docs/bauhaus.md)
 + [group-meeting](skills/group-meeting/SKILL.md) 使用西电模板制作或修订组会 PPTX, 支持论文汇报和多篇论文对比. [使用文档](docs/group-meeting.md)
 + [mentor-profile](skills/mentor-profile/SKILL.md) 按导师对图标、配色和板块布局的偏好绘制或调整图形. [使用文档](docs/mentor-profile.md)
