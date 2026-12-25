@@ -1,39 +1,48 @@
-# Applying Bauhaus UI across tasks
+# Choosing a layout by use
 
-Choose a layout from the information people check most often and the actions they repeat. Keep typography, colors, and controls consistent across a product while adapting the layout to each task.
+Decide what the user needs to find, compare or change. Estimate how much must remain visible at once, how often they return, how costly mistakes are, and whether they look from across a room. These pressures can differ within one product. Choose the emphasis for each region and keep shared controls predictable.
 
-## Feature layouts for homepages, exhibitions, and portfolios
+## Give each graphic a job
 
-+ Choose one visual idea from the subject. Let the opening date of an exhibition overlap the edge of a color block, or align the title of an architecture portfolio with a vertical edge in a photograph. A strong image of the work can stand on its own.
-+ By default, give the text and primary action the left 7 columns and the main image the right 5. Another asymmetric opening pairs a 4-column index with an 8-column image. Carry at least one alignment line into the next section.
-+ Short headings can share a 2+2 column layout with the image on phones. When a title is long or controls feel crowded, stack a full-width heading, the primary action, and the graphic in that order. With the bundled CSS, set `data-stack` on `.hero`. Avoid shrinking type just to fit one line.
-+ For a stronger poster effect, enlarge just one key element, such as the exhibition dates or a crop of the photograph. First check that the primary action remains in the natural reading path.
++ **Illustration** interprets a subject. It can be large, cropped or replaced by a smaller composition. Hide purely decorative SVG from assistive technology. Preserve the message if it disappears.
++ **Functional graphics** include a seating plan, live preview, progress map or timeline. Preserve the task and its feedback when space shrinks. Reframe, move or simplify the graphic. Provide equivalent names, values and operable controls.
++ **Information graphics** encode quantities or relationships. Preserve scales, units, order, categories and access to exact values. Avoid decorative transformations of data. Summarize the takeaway and supply an accessible equivalent, such as a table.
 
-## Compact layouts for tasks, admin screens, search, and dashboards
+## Brand, exhibition and campaign
 
-+ Start with the object name and primary action, then arrange filters and data. Limit vermilion or bright yellow to a small mark aligned with the heading or a column edge. Remove large decorations. Vary rule thickness, use tabular figures, align names left, and align values right.
-+ Lead with the due date on a task page when useful. On data screens, let the main question determine the primary chart. Align secondary metrics in a single row. Label charts with units, time ranges, and series names. Keep decorative color separate from data categories.
-+ Preserve table semantics for rows, columns, and headers. On phones, prioritize names, key values or states, and the primary action. Put essential columns that do not fit in a named, focusable region that scrolls locally, or provide access to equivalent details. Avoid horizontal scrolling across the entire page.
-+ Use links for rows that navigate to details. Place independent menus, checkboxes, and delete buttons alongside the link as siblings. Never nest controls inside a full-row button. On return, restore the filters, scroll position, and a useful focus target.
-+ When filters return no matches, keep the filters and a way to clear them visible. When there is no data yet, offer a first action. On failure, preserve context and provide a retry where the request failed. Reserve space for data while it loads.
+For a brief first visit, let an identity, object or event command the opening. A long word can cross the width above an off-center crop. A short title may step down alongside the silhouette. Bring a meaningful edge into the next section. Give the date, place and action a quick path through the composition. For a portfolio, let the actual work supply the imagery.
 
-## Reading layouts for articles, help, and details
+[Afterimage](../assets/poster.html) uses the line of a film strip to lead into an expandable programme. Inspect the narrow view where the date moves below the reel. For a product with a long name or urgent call to action, reverse the sequence or make the action part of the opening line.
 
-+ Lead with the title, author or item number, date or time, then body text. A short horizontal vermilion rule can align with the start of the title. On wide screens, give the body 7-8 columns and use the side space for a table of contents or related information. On narrow screens, stack sections in reading order. Try a body line height of 1.75-1.85.
-+ Use illustrations to explain a passage or show an object. Leave whitespace when none is needed. Prioritize back navigation, section links, progress, and next steps over decoration.
-+ Use the compact layout for data on detail pages where the main task is looking up an order or comparing metrics.
+## Frequent work, administration and search
 
-## Forms and settings for sign-in, editing, and checkout
+Protect the scan across filters, rows and repeated actions. Reserve expressive scale for a useful region, such as a selected object's drawing beside its tools, a large day number beside timed rows, or a colored rail showing capacity. Compress secondary metadata and duplicate explanation first. A dense body can support a striking center when users still see enough rows to work.
 
-+ Keep attention on completing the current step. Align ordinary forms along one left edge. For longer settings pages, put explanations in the left 4 columns and fields in the right 8. On phones, stack the title, help, fields, and actions in one column.
-+ Preserve native input semantics, autofill, and clear, persistent labels. Associate help and errors with fields using `aria-describedby` and convey validation state with `aria-invalid`. Retain input after errors and prevent duplicate submissions while a request is pending.
-+ Distinguish save, cancel, and destructive actions. Keep decorative red from competing with warnings. On wide sign-in screens, a column of geometric color blocks can balance the form. On phones, reduce it to a short yellow line beside the heading so inputs and validation messages remain visible.
++ Align identifiers and values to persistent tracks. Keep bulk controls close to selection. Use separate links, checkboxes and menus for independent actions. Preserve filters, scroll position and focus on return.
++ Keep a way to clear filters on no matches. Distinguish that from no records yet. On failure retain context and offer a relevant retry. Stabilize loading dimensions.
++ On small screens, move secondary detail into an accessible view. For genuine two-dimensional tables, allow local scrolling in a named keyboard-accessible region. Prevent whole-page overflow.
 
-## Example redesign of a task page
+[Form & Type](../assets/reference.html) uses an open book to show progress beside a filtered list. The number and row states carry the same information. Try `?mode=compact`, `?long=1`, `?empty=1` or combinations. Compare [layout](../assets/reading.css) with [state and focus handling](../assets/reference.js). A wide inventory table might use a stock distribution strip instead of a side panel.
 
-The user asks, "Give this task page a Bauhaus look." The current page has a green primary button and rounded cards with a shadow on every item.
+## Dashboards and analysis
 
-1. Identify task names, deadlines, filters, completion, and undo. Trace how the actions connect to real data.
-2. Replace the green button with a square-cornered blue button with white text. Update hover, press, and focus states together. Replace rounded cards with a flat list grouped by date. Align names and dates along consistent column edges.
-3. Separate today's tasks from later ones with bold date numerals, a short vermilion tick beside the heading, and whitespace. Indicate completion with a check mark and text. Avoid giving every state a primary color.
-4. Look for remnants of the old theme in details, empty results, dialogs, and narrow layouts. Verify filtering, completion, undo, and back navigation. Limit changes to the requested scope.
+State the comparison first. Use aligned lengths for precise comparisons, a line for change over time, or stacks for totals and composition. A stack makes comparing inner segments harder. Offer exact values or switch to a common baseline when the middle series matters. Use a truthful zero for bars, stable scales across comparable views and explicit distinctions between missing and zero. Label period, unit and source. Don't let brand colors rewrite warning semantics.
+
+[Gridline](../assets/data.html) balances a dark annual total against twelve measured columns. Change year and switch units. The [same values](../assets/data.js) feed the chart, table and CSV. The narrow table transposes to keep each month together. For an operations board with urgent faults, the exception list might deserve first place instead.
+
+## Forms, sign-in and settings
+
+Make the next field and primary action unambiguous. Group short fields only when their relationship is clear. Use space and a section heading to separate decisions. A sign-in might use a generous colored margin cut by the form edge. A configuration workflow may gain more from a preview that responds to changes.
+
++ Preserve native controls, autofill, persistent labels and logical tab order. Connect hints and errors to fields, set invalid state and take the user to the first problem. Retain valid input. Keep important warnings clear of competing red artwork.
++ Separate save, cancel and destructive actions. Prevent accidental repeat submission during asynchronous work. Keep the active field and recovery action visible when the keyboard opens.
+
+[Overprint](../assets/form.html) turns a yellow field into a proofing surface. [Editing a name or role](../assets/form.js) changes the printable badge. On phones, a link connects the form to the preview. A password reset has no object to preview. Use the rhythm of the instructions and fields instead.
+
+## Reading and reference
+
+Give title, chapter index, byline and body different jobs. Let a spine, number or crop establish the entry, then reduce distractions along the reading measure. A wide margin earns its space through navigation, captions, comparison or a deliberate rest. Collapse it when it separates text from its context. Preserve back links, section anchors and reading progress. Check the article opened from the reading list.
+
+## Presenting live
+
+Compose for the farthest viewer. Lead with the current question, time or result. Try a large number against a contrasting field with a compact baseline for context. Move secondary detail to the next view or presenter controls. Keep a stable anchor across changes so the audience can see what changed. Test the venue aspect ratio, projection contrast and still frames. Keep keyboard navigation, pause and exit available. An operator's console can retain denser controls than the projected view.

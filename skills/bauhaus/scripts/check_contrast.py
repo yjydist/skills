@@ -15,11 +15,20 @@ def luminance(color):
 
 
 def bundled_pairs():
-    css = (Path(__file__).resolve().parents[1] / 'assets' / 'tokens.css').read_text(encoding='utf-8')
-    colors = dict(re.findall(r'--ui-([a-z-]+):\s*(#[a-fA-F0-9]{6})\s*;', css))
-    for fg, bg in [('ink', 'bg'), ('subtle', 'bg'), ('action', 'bg'), ('error', 'bg'),
-                   ('on-action', 'action'), ('on-action', 'action-hover'), ('on-action', 'action-press')]:
-        yield f'{fg}/{bg}', colors[fg], colors[bg]
+    """Check the base .bh declarations only, ignoring any later theme overrides."""
+    path = Path(__file__).resolve().parents[1] / 'assets' / 'tokens.css'
+    css = re.sub(r'/\*.*?\*/', '', path.read_text(encoding='utf-8'), flags=re.S)
+    base = re.search(r'^\s*\.bh\s*\{([^{}]*)\}', css, flags=re.M)
+    if not base:
+        raise ValueError(f"Missing base .bh palette in {path}.")
+    colors = dict(re.findall(r'--ui-([a-z-]+)\s*:\s*(#[a-fA-F0-9]{6})\s*(?=;|$)', base[1]))
+    pairs = [(fg, bg) for bg in ('bg', 'paper') for fg in ('ink', 'subtle', 'action', 'error')]
+    pairs += [('on-action', state) for state in ('action', 'action-hover', 'action-press')]
+    pairs += [(f'on-{hue}', f'art-{hue}') for hue in ('red', 'blue', 'yellow')]
+    missing = sorted({f'--ui-{role}' for pair in pairs for role in pair if role not in colors})
+    if missing:
+        raise ValueError(f"Expected #RRGGBB values in {path} for {', '.join(missing)}.")
+    return [(f'{fg}/{bg}', colors[fg], colors[bg]) for fg, bg in pairs]
 
 
 def main():
@@ -32,7 +41,10 @@ def main():
             parser.error("Provide exactly two opaque colors, e.g. '#171714' '#FFFFFF'.")
         pairs = [('custom', *args.colors)]
     else:
-        pairs = bundled_pairs()
+        try:
+            pairs = bundled_pairs()
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     failed = False
     for name, fg, bg in pairs:
         lo, hi = sorted((luminance(fg), luminance(bg)))
