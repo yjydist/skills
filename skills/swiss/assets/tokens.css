@@ -1,3 +1,23 @@
+/* Resolve installed faces by their full names before system aliases can substitute a different style. */
+@font-face {
+  font-family: "Swiss Latin";
+  src: local("Helvetica Neue"), local("Helvetica"), local("Arial"), local("Liberation Sans"), local("Nimbus Sans");
+}
+@font-face {
+  font-family: "Swiss Latin";
+  src: local("Helvetica Neue Bold"), local("Helvetica Bold"), local("Arial Bold"), local("Liberation Sans Bold"), local("Nimbus Sans Bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Swiss Han";
+  src: local("PingFangSC-Regular"), local("Microsoft YaHei"), local("Noto Sans CJK SC"), local("Source Han Sans SC");
+}
+@font-face {
+  font-family: "Swiss Han";
+  src: local("PingFangSC-Semibold"), local("Microsoft YaHei Bold"), local("Noto Sans CJK SC Bold"), local("Source Han Sans SC Bold");
+  font-weight: 700;
+}
+
 /* Scope the palette and scale to one interface. Override the accent states together. */
 .swiss {
   --swiss-bg: #FFFFFF;
@@ -11,7 +31,7 @@
   --swiss-on-accent: #FFFFFF;
   --swiss-error: #9B1B13;
 
-  --swiss-font: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --swiss-font: "Swiss Latin", "Swiss Han", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --swiss-body: 1rem;
   --swiss-small: .875rem;
   --swiss-title: clamp(2rem, 4cqi, 2.5rem);

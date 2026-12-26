@@ -65,7 +65,7 @@
     .swiss .detail-meta { padding-block: 16px; border-block: 1px solid; margin-block: 24px; }
     .swiss .detail-copy { line-height: 1.8; margin-bottom: 32px; }
     .swiss .note { margin-block: 12px 28px; padding-top: 16px; border-top: 1px solid; }
-    @container swiss (min-width: 1024px) {
+    @container swiss (min-width: 1024px) and (min-width: 40em) {
       .session { grid-template-columns: repeat(10, minmax(0,1fr)); gap: var(--swiss-gutter); }
       .swiss .session-info { grid-column: span 9; grid-template-columns: repeat(9, minmax(0,1fr)); }
       .session-info .time, .session-info .venue { grid-column: span 2; }
@@ -74,6 +74,8 @@
     @container swiss (width < 1024px) {
       .poster h1 { grid-column: span 5; font-size: 8.75cqi; }
       .period { grid-column: span 3; font-size: 7.75cqi; }
+    }
+    @container swiss (width < 1024px) or (width < 40em) {
       .session-day h3 { font-size: 2rem; }
       .sessions { grid-column: span 6; }
       .swiss .session-info { grid-template-columns: 1fr 3fr; gap: 6px 16px; }
@@ -85,22 +87,28 @@
       .period svg { width: .7em; height: 1.5em; margin: 0 .25em; transform: rotate(-90deg); }
       .period .first { order: -1; }
       .period .dates { display: contents; }
+    }
+    @container swiss (width < 768px) or (width < 40em) {
       .swiss .program-bar { gap: 4px; padding-block: 12px 4px; }
       .swiss .program-filters { grid-column: 1 / -1; gap: 0 clamp(12px,4cqi,24px); }
       .swiss .program-filters button { font-size: .875rem; }
       .swiss .program-bar h2, .sessions, .session-day { grid-column: 1 / -1; }
       .session-day { display: flex; align-items: baseline; gap: 12px; }
-      .swiss .session-info { grid-template-columns: minmax(58px,1fr) minmax(0,3fr); gap: 4px 12px; }
+      .swiss .session-info { grid-template-columns: minmax(4em,1fr) minmax(0,3fr); gap: 4px 12px; }
       .session-info time { font-size: 1rem; }
       .session-info .venue { padding: 0; }
       .swiss .day { row-gap: 24px; }
     }
     @container swiss (width < 460px) {
+      .swiss .program-count { display: none; }
+      .swiss .poster { padding-block: 24px; }
+      .swiss .day { row-gap: 20px; padding-block: 20px; }
+    }
+    @container swiss (width < 22em) {
       .swiss .session-info { grid-template-columns: 1fr; }
       .session-info .venue { grid-column: 1; }
-      .session-info .time { display: flex; align-items: baseline; gap: 12px; }
+      .session-info .time { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
       .time .translation { margin-top: 0; }
-      .swiss .program-count { display: none; }
     }
   </style>
   <script src="reference.js" defer></script>

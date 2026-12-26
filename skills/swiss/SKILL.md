@@ -1,29 +1,42 @@
 ---
 name: swiss
-description: Create, restyle, or review websites, apps, dashboards, components, and prototypes in Swiss (International Typographic Style) design. Use for a Swiss-style UI, a matching DESIGN.md or design tokens, or an explicit $swiss request with just a product goal. Exclude generic grids, minimalism alone, Swiss geography, design history, and print or slide layouts.
+description: Design, restyle or review Swiss Style (International Typographic Style) websites, apps, components, dashboards, charts, posters and editorial layouts. Use for explicit Swiss design, matching DESIGN.md or tokens, or a direct $swiss invocation with a product goal. Exclude generic grids, minimalism alone, Swiss geography and design history questions.
 ---
 
-# Swiss interface design
+# Swiss design
 
-A short product goal such as "Make a timetable with a week switcher" is enough. Infer the audience, the information they compare, and their next action. Choose type, grid, density, color, and interaction states. Ask only when missing context changes the task itself.
+Decide what a reader must recognize first and what they will look up a second time. Infer the audience, viewing distance, frequency of use and next action from the brief. Make routine visual choices independently. Ask only when missing information changes what must be delivered.
 
-## Choose the deliverable
+## Start with the actual material
 
-+ **Build or restyle.** Use the target project's stack. Within scope, replace the old palette, fonts, rounded cards, shadows, gradients, and layout conventions. Retain real content, data meanings, permissions, routes, control behavior, and action outcomes. Keep explicit user constraints, including a required brand color. Reuse functional components and change the theme values they consume.
-+ **Review only.** Leave the project unchanged. Locate each issue, describe its effect on reading or operation, and propose a specific correction. Separate observations from behavior that requires a running UI.
-+ **Design system.** Adapt the [visual specification](references/DESIGN.md) to the actual product. Deliver the requested specification or tokens with examples of component states.
++ **Restyle or review.** Inspect the original at representative sizes before editing. Identify what already works, where the eye loses its place and which actions must survive. Keep content, data meanings, permissions, routes and behavior. Change the layout and theme within scope, respecting explicit brand constraints.
++ **Review only.** Leave files unchanged. Locate each problem, show its impact on reading or operation and propose a concrete correction. Distinguish visible evidence from untested behavior.
++ **System only.** Adapt the [UI specification](references/DESIGN.md) to the product. Supply the requested rules or tokens with examples of different content lengths and control states. Skip implementation.
 
-## Compose the interface
+## Choose a composition
 
-1. Read the [visual specification](references/DESIGN.md) and select a relevant [layout pattern](references/patterns.md). Start with one repeated edge, such as the start of each session title or the end of each amount. Carry that edge through headings, filters, and content.
-2. Set black type on white. Use a single sans-serif system, clear size changes, asymmetric spans, whitespace, and rules. Check the reading order in grayscale. Keep comparable items aligned, even when their layout is symmetric.
-3. Use red as the only default accent for a primary action or the current point of attention. A required brand accent replaces it. Give errors, selection, and data their own labels or shapes. Keep the established meaning of chart colors. Let the type and subject carry the composition without ornamental geometry.
-4. Apply the choices to the full requested flow, including navigation, dialogs, loading, empty results, errors, and keyboard focus. Adjust the grid to the space available to the content.
+View the closest **local image** before composing when image viewing is available. Use the [study notes and credited works](references/studies.md) for the relevant decision. The examples work offline.
 
-## Implement and verify
+| What the reader needs | Study | What to carry forward |
+| --- | --- | --- |
+| Find the next event or repeated record | [Programme](references/programme.png) and [phone](references/programme-phone.png) | Protect the lookup column as names wrap. |
+| Look up one answer | [Shelf location](references/pickup-result.png) and [failed lookup](references/pickup-miss.png) | Keep the query in place and give the result or the correction a clear position. |
+| Compare quantities | [Bicycle counts](references/flow.png) and [phone](references/flow-phone.png) | Keep the scale, order and labels stable as values change. |
+| Read an article or identify a subject | [Oculus](references/oculus.webp) | Let a significant edge of the picture set the text columns. |
+| Recognize an event at a distance | [Phase shift](references/phase-pair.png) | Compare rhythm in a graphic with rhythm in the type itself. |
 
-+ For web work, load [tokens.css](assets/tokens.css) before [components.css](assets/components.css). Put a `.sw-page` inside a `.swiss` container and use `.sw-grid` for aligned sections. In other stacks, translate the proportions and interaction states to local units and controls.
-+ To inspect a working example, open [the design week program](assets/reference.html) in a modern browser with JavaScript, container queries, and native dialogs. Its [interaction code](assets/reference.js) is specific to the sample. Use `?long=1` for long titles or `?empty=1` for empty favorites.
-+ Run available project checks. At 390, 820, and 1440 CSS pixels, check alignment, wrapping, focus, and the main task. Check narrow reflow, zoom, and reduced motion as described in the specification. On a redesign, compare key actions and their results before and after.
-+ For an optional opaque color check, run `python3 scripts/check_contrast.py` from this skill folder (Python 3.6+ standard library). The [checker](scripts/check_contrast.py) reads the bundled palette. Append two quoted hex colors to test a custom pair, e.g. `'#FFFFFF' '#E10600'`. Check actual composite colors separately.
-+ Deliver the requested result. Briefly explain consequential exceptions and report only checks performed, including any important gaps.
+Build the grid around the content. Set one reliable alignment across sections and vary the space or span around the focal item. Start with black sans-serif type on pure white. Red is the default accent when it clarifies a relationship or action. Monochrome, an appropriate subject color, or an established brand can do the job. Keep functional and data colors meaningful.
+
+For interfaces, follow the [UI specification](references/DESIGN.md) and the relevant [layout pattern](references/patterns.md). Reuse working components in the target stack. Apply the design through navigation, loading, errors, empty results, dialogs and focus wherever these occur in the requested flow. A frequent-use tool should lead straight to the work. For a poster or spread, plan the [fixed format](references/patterns.md#posters-and-editorial-spreads) at its actual proportions.
+
+## Inspect and deliver
+
+For visual work, render and **look at the result**. At thumbnail size, identify what draws attention first and where the eye goes next. At actual size, inspect letterforms, line endings, alignment and how easily small facts can be found. Check the hierarchy in grayscale. When building or restyling, correct weaknesses in scale, crop or spacing and inspect again.
+
+On web work, compare wide and narrow screenshots and key states. Follow the [interaction and accessibility checks](references/DESIGN.md#verification) and run relevant project checks. On redesigns compare the same content and actions before and after. Inspect fixed formats after export. Deliver the requested artifact, significant choices, checks performed and any gaps in visual or functional verification.
+
+## Reusable materials
+
++ For web projects, optionally load [tokens.css](assets/tokens.css) before [components.css](assets/components.css). Use a `.sw-page` inside `.swiss` with `.sw-grid` for aligned sections. Translate the roles to native controls in other stacks.
++ Open the offline [programme](assets/reference.html), [counts](assets/data.html), [article](assets/oculus.html) or [poster pair](assets/phase.html) in a modern browser. The examples use local resources and container queries. The interactive examples use JavaScript.
++ The optional [contrast checker](scripts/check_contrast.py) tests opaque pairs. See [verification](references/DESIGN.md#verification) for use and limits.
