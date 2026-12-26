@@ -1,16 +1,23 @@
 ---
 name: neubrutalism
-description: Create, restyle or critique contemporary interfaces and graphics when the user requests Neubrutalism, Neobrutalism, Neo Brutalism, a neubrutalist look or $neubrutalism.
+description: Create, restyle or critique contemporary interfaces, dashboards, apps, posters, slides and editorial graphics in bold-outlined, hard-shadowed flat color when the user requests Neubrutalism, Neobrutalism, Neo Brutalism, a neubrutalist look or $neubrutalism.
 ---
 
 # Neubrutalism
 
-**Set oversized, heavy type against broad fields of vivid flat color. Draw thick black outlines and lift the foreground with solid black shadows.**
+**Anchor oversized, heavy typography and unmuted flat color in thick, high-contrast outlines and zero-blur solid offset shadows.** Keep the underlying grid clear and legible: unlike raw anti-design, the blunt surface serves hierarchy and usability.
 
-+ **Composition.** Make a word, number, photo crop or chart the main graphic. Echo a distinctive shape from the subject at another scale. Try a bold overlap for play. Keep illustrations flat, with clean silhouettes and minimal shading.
-+ **Contour.** Carry a strong black edge from imagery to controls. Square corners feel blunt, rounded corners and capsules friendlier. Share edges where fields meet. Give heavier shapes wider gaps.
-+ **Depth.** Offset an opaque black copy of the silhouette, usually one or two stroke widths down and right. No blur. Lift a cutout, an outlined block of type or a key action. A light face keeps the offset distinct even in monochrome. In dense areas, drop secondary shadows and inner frames first.
-+ **Color.** Let one bright fill the ground or stand out against black and white. Give multiple hues unequal areas and repeat an accent.
-+ **Type.** Break bold sans headlines by phrase. For Chinese titles and large numerals, use a true bold face at natural spacing, without added strokes. Match scripts by apparent weight. Set smaller copy in high contrast on quiet ground.
++ **Composition.** Make a word, number, photo crop, chart or flat vector silhouette the main graphic. Echo a distinctive shape from the subject at another scale. Align structural containers cleanly on a visible or implied grid; reserve slight tilt (`2°–5°`) or edge overlap for an isolated stamp, sticker or cutout rather than scattering clutter. Keep illustrations flat with bold outlines and zero soft shading or faint watermarks. Frame photography with hard outlines and opaque high-contrast label plaques instead of gradient scrims or frosted glass.
++ **Contour.** Carry one consistent structural ink across frames, controls, charts and imagery: pure black on light or vivid surfaces, switching to crisp off-white or pale neutral gray on dark grounds (while vivid accent fills still take black ink inside). Step outer shells slightly thicker than internal dividers, and scale stroke weight down on compact viewports. Match corner and label voice to the subject: sharp square corners and monospace metadata feel blunt and print-like, while uniform modest radii, capsule pills and clean geometric sans feel warmer and consumer-facing—commit to one family. Share edges where adjacent panels meet instead of doubling borders.
++ **Depth.** Lift only the primary foreground—outer modules, key actions, cutouts or a lead stat—with an opaque, zero-blur offset copy (one to two stroke widths down and right) in that same structural ink. Avoid multi-colored shadows. Drop shadows inside cards, tables, lists and nested tags so dense layouts stay crisp instead of turning into heavy cages. On interactive controls, shift cleanly on hover and sink flush into the shadow when pressed.
++ **Color.** Set dense interfaces, data views and reading-heavy layouts on a quiet ground—plain off-white, white, soft pastel tint, matte dark charcoal, or an optional faint grid—and concentrate vivid flat color onto the focal graphic, active state, keyword highlight or primary action. Use full-bleed vivid grounds or split color bands sharing crisp rules for sparse heroes, posters and dividers. Derive vivid hues from the subject rather than defaulting to one fixed palette; give multiple hues unequal areas and repeat one accent. No soft gradients, glow or translucent fills.
++ **Type.** Pair oversized heavy grotesque display type with crisp sans or monospace metadata and tabular numerals. Break headlines by phrase; emphasize a key word with a borderless flat highlight fill or clean outlined contrast (Latin only) so emphasis never reads like a button. For Chinese titles and large numerals, use a true bold or black face at natural spacing without added strokes or faux slant. Match mixed scripts by apparent weight, and set small copy in high contrast on quiet ground—never bright ink on saturated fills.
 
-Check the requested work at viewing size. Separate merging letters and edges. Does the style still read without decoration?
+Check the finished work at viewing size. Separate colliding labels, strokes and edges. Confirm one element leads, nested frames stay unshadowed, contrast holds on both bright and dark fills, and the style still reads unmistakably without decorative stars or stickers.
+
+## Adapt by context
+
+Open only the reference that matches the requested medium; combine them when one deliverable spans both, and apply the core directly for anything else.
+
++ [Dense interfaces and data](references/dense-interfaces.md) — dashboards, data tables, charts, form-heavy apps and narrow mobile screens where repeated borders and shadows compete with scanning.
++ [Posters, slides and editorial](references/posters-and-editorial.md) — posters, presentation slides, covers, packaging and photo-led editorial layouts viewed at distance or without application chrome.

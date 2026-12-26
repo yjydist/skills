@@ -13,7 +13,7 @@
 + [swiss](skills/swiss/SKILL.md) 现代瑞士主义风格卡, 用网格、非对称构图和字体编排引导阅读, 根据内容和媒介调整版式与用色.
 + [bauhaus](skills/bauhaus/SKILL.md) 现代包豪斯风格卡, 用几何形、色块、字体和留白表达主题, 具体布局和交互按项目需要决定.
 + [flat](skills/flat/SKILL.md) 现代扁平设计 (Flat 2.0) 风格卡, 用色块、轮廓和留白建立主次, 用遮挡、明度差或轻投影交代前后关系.
-+ [neubrutalism](skills/neubrutalism/SKILL.md) 新粗野主义 (Neubrutalism / Neobrutalism) 风格卡, 用粗黑轮廓、实心硬投影、大块平涂亮色和醒目粗体塑造界面与平面作品.
++ [neubrutalism](skills/neubrutalism/SKILL.md) 新粗野主义 (Neubrutalism / Neobrutalism) 风格卡, 用高对比粗轮廓、零模糊硬投影、平涂高饱和色块与醒目粗体塑造界面、数据可视化、海报与演示文稿.
 + [nasa-punk](skills/nasa-punk/SKILL.md) NASA 朋克风格卡, 将早期航天的装配逻辑、功能标记、复古配色和使用痕迹融入不同题材的视觉设计.
 + [group-meeting](skills/group-meeting/SKILL.md) 使用西电模板制作或修订组会 PPTX, 支持论文汇报和多篇论文对比. [使用文档](docs/group-meeting.md)
 + [mentor-profile](skills/mentor-profile/SKILL.md) 按导师对图标、配色和板块布局的偏好绘制或调整图形. [使用文档](docs/mentor-profile.md)

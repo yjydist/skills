@@ -1,0 +1,8 @@
+# Posters, slides and editorial
+
+When designing work viewed at distance or read as graphic communication—posters, presentation slides, covers, packaging or photo-led editorial spreads—strip away application chrome and let scale, color blocking and cropped imagery carry the style.
+
++ **Drop UI scaffolding.** Avoid fake browser windows, app navbars, uniform card grids or repetitive technical slashes (`//`) unless the subject is software or hardware. Let the canvas read as printed or projected graphic design, not a cropped web page.
++ **Commanding scale jump.** Let one typographic statement, oversized numeral or graphic silhouette claim a dominant share of the canvas so the piece hits immediately from across a room. On posters, push headlines and focal figures large enough to crop boldly against a frame edge; on slides, hold generous quiet margin around one visual anchor and a few short takeaways rather than packing every corner.
++ **Asymmetric color blocks.** Divide the canvas into unequal flat fields joined by shared thick rules instead of stacking equal-width bordered rows. Keep full-bleed vivid color for sparse posters, covers or a single dramatic band; on text- or data-bearing slides, preserve a calm neutral ground so the vivid highlight block and focal graphic pop without eye strain.
++ **Photography and print detail.** Integrate photographs as crisp, hard-edged crops framed in the structural ink with a solid offset shadow. Place titles, dates or prices on opaque flat rectangular plaques or notched ribbons stacked cleanly over a corner—never soft gradient scrims, vignettes or frosted glass. Use isolated tilted stamps, ticker strips or bold typographic rules sparingly as graphic punctuation.
