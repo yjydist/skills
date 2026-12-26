@@ -1,7 +1,0 @@
-interface:
-  display_name: "Flat 2.0 · 现代扁平设计"
-  short_description: "用清晰色块、轮廓和适度层次设计或评审现代扁平界面、图表与插画"
-  default_prompt: "用 $flat 完成这个设计，根据用途自行决定画面、配色和交互层次，并检查实际效果。"
-  icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
-  brand_color: "#1756D6"
