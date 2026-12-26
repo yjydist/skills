@@ -15,7 +15,7 @@ Read the brief, supplied material and local authoring rules. A name alone is eno
 + **Improve** an existing card by saving the whole original and rendering a baseline. Preserve its successes even when reorganizing it.
 + **Extend** a card by trying the current version in the requested medium. Keep other contexts intact and retest one of them if a shared rule changes.
 
-Use a fresh temporary directory outside the skill for sources, notes, prompts, candidate versions, code, renders and reviews. Keep trials separate from live skills. Change only the requested target and its necessary links.
+Use a fresh temporary directory outside the skill and repository for sources, notes, prompts, candidate versions, code, renders and reviews. Keep trials separate from live skills. Change only the requested target and its necessary links.
 
 ## Work from evidence to pictures
 
@@ -24,8 +24,8 @@ Open only the guides needed for the current decision. For an extension, focus re
 1. [Research](references/research.md) the target and its closest visual rival online. Open and **look at the actual works**, including examples in the intended media. Preserve the user's visual baseline.
 2. [Analyze the style](references/style-analysis.md) when deciding what survives a change of content, what varies, and where the look crosses into another style. Derive a few questions that pictures can answer.
 3. [Write the card](references/writing.md) when building or compressing the English entry point. Draft visual directions that work without the creator, examples from the trial, or any extra files.
-4. [Test the core](references/visual-testing.md) against an equally serious attempt without it. Render and inspect the work. Change a surface cue and weaken a suspected defining relationship separately.
-5. [Adapt to a medium](references/scenario-adaptation.md) where the core struggles. Study successful examples there. Compare a focused supplement against the core alone, then test which files a designer actually reads. Keep only demonstrated improvements.
+4. [Test renders and file loading](references/visual-testing.md) whenever comparing a core, revision or medium supplement. Pit the candidate against an equally serious baseline, inspect the rendered work and vary a surface cue and a suspected defining relationship separately.
+5. [Adapt to a medium](references/scenario-adaptation.md) where the core struggles. Study successful examples there, then use [visual testing](references/visual-testing.md) to compare a focused supplement against the core alone and check which files a designer actually reads. Keep only demonstrated improvements.
 6. [Evaluate and iterate](references/evaluation.md) when the pictures are visible. Compare with real work, locate the cause, predict a visible change, revise the smallest responsible passage and render again. Retain the better version. Try the result on fresh content.
 
 Before delivery, give the edited card and a fresh brief to a designer without the drafting context when possible. Inspect the result yourself. Manual variations can isolate a visual cause but cannot show that another designer understood the words.

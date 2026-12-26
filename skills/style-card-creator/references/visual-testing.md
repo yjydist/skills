@@ -4,7 +4,7 @@
 
 Choose a real deliverable with actual copy, a subject, a viewing size and constraints that leave visual decisions open. Keep a second brief out of the drafting process. Pair a natural application with an unrelated subject or difficult medium. Vary format, density, composition and, where relevant, Chinese, English and mixed scripts. Include a named-style request and an ordinary brief with the card loaded.
 
-Generate comparable **finished works**. Keep model, content, assets, dimensions, rendering tools and effort comparable within a pair. Match seeds when available and repeat close calls independently. Use fresh contexts where available. Give each maker only the brief and assigned material. Withhold research, expected improvements, other outputs and reviewer notes. If working alone, disclose that the comparison is informed.
+Generate comparable **finished works**. Keep model, content, assets, dimensions, rendering tools and effort comparable within a pair. Match seeds when available and repeat close calls independently. Use fresh contexts where available. Give each maker only the brief and an isolated scratch copy of its assigned files, omitting withheld references and sibling trial files. Withhold research, expected improvements, other outputs and reviewer notes. Prevent makers from auto-loading an installed version of the target skill, or verify from their file reads that they did not. If working alone, disclose that the comparison is informed.
 
 | Condition | Material available | Comparison |
 | --- | --- | --- |
