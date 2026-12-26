@@ -1,0 +1,132 @@
+.flat {
+  margin: 0;
+  color: var(--fl-ink);
+  background: var(--fl-bg);
+  font: 1rem/1.55 var(--fl-sans);
+  overflow-wrap: anywhere;
+}
+.flat, .flat *, .flat *::before, .flat *::after { box-sizing: border-box; }
+.flat :where(button, input, select, textarea) { color: inherit; font: inherit; }
+.flat :where(button, select):enabled { cursor: pointer; }
+.flat :where(a) { color: var(--fl-action); text-underline-offset: .2em; }
+.flat :where(.fl-button, .fl-field) {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .62rem 1rem;
+  background: var(--fl-surface);
+  border: 1px solid var(--fl-edge);
+  border-radius: var(--fl-radius);
+}
+.flat .fl-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55em;
+  font-weight: 700;
+  text-decoration: none;
+}
+.flat .fl-primary {
+  color: var(--fl-on-action);
+  border-color: transparent;
+  background: var(--fl-action);
+  box-shadow: var(--fl-lift);
+}
+.flat .fl-field[aria-invalid="true"] { border-color: var(--fl-error); }
+.flat .fl-message { color: var(--fl-error); }
+/* Single-select control. The arrow stays inside the field even with a system picker. */
+.flat .fl-picker {
+  display: inline-grid;
+  position: relative;
+  align-items: center;
+  color: var(--fl-ink);
+  max-width: 100%;
+}
+.flat .fl-picker select {
+  appearance: none;
+  padding: .6rem 2.5rem .6rem 1rem;
+}
+.flat .fl-picker::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 1.05rem;
+  width: .56rem;
+  height: .56rem;
+  border: solid var(--fl-muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .flat .fl-picker select, .flat .fl-picker select::picker(select) { appearance: base-select; }
+  .flat .fl-picker select::picker-icon { display: none; }
+  .flat .fl-picker select:open { border-color: var(--fl-action); }
+  .flat .fl-picker:has(select:open)::after {
+    border-color: var(--fl-action);
+    transform: translateY(2px) rotate(225deg);
+  }
+  .flat .fl-picker select::picker(select) {
+    margin-block: .4rem;
+    padding: .3rem;
+    border: 1px solid var(--fl-line);
+    border-radius: var(--fl-radius);
+    color: var(--fl-ink);
+    background: var(--fl-surface);
+    box-shadow: var(--fl-overlay);
+  }
+  .flat .fl-picker option {
+    min-height: 2.75rem;
+    padding: .5rem .65rem;
+    border-radius: .5rem;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .flat .fl-picker option:hover { background: var(--fl-bg); }
+  .flat .fl-picker option:checked { color: var(--fl-action); background: var(--fl-tint); font-weight: 700; }
+  .flat .fl-picker option::checkmark {
+    content: "";
+    order: 1;
+    margin-inline-start: auto;
+    width: .45rem;
+    height: .8rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translate(-2px, -1px) rotate(45deg);
+  }
+  .flat .fl-picker option:focus-visible { outline-width: 2px; outline-offset: -2px; box-shadow: none; }
+}
+.flat .fl-sheet {
+  background: var(--fl-surface);
+  border-radius: calc(var(--fl-radius) * 1.5);
+  box-shadow: var(--fl-lift);
+}
+.flat dialog.fl-sheet {
+  width: min(27rem, 92%);
+  padding: clamp(1rem, 4vw, 2rem);
+  color: inherit;
+  border: 1px solid var(--fl-line);
+  box-shadow: var(--fl-overlay);
+}
+.flat dialog.fl-sheet::backdrop { background: rgb(5 22 45 / 46%); }
+@media (hover: hover) {
+  .flat .fl-button:hover:where(:not(:disabled)) { background: var(--fl-tint); }
+  .flat .fl-primary:hover:where(:not(:disabled)) { background: var(--fl-hover); }
+}
+.flat .fl-button:active:where(:not(:disabled)) { box-shadow: none; border-color: currentColor; }
+.flat .fl-primary:active:where(:not(:disabled)) { background: var(--fl-press); border-color: transparent; }
+.flat :where(.fl-button, .fl-field):disabled {
+  background: var(--fl-bg);
+  color: var(--fl-muted);
+  border: 1px dashed var(--fl-edge);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.flat :focus-visible {
+  outline: 3px solid var(--fl-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--fl-surface);
+}
+@media (forced-colors: active) {
+  .flat :focus-visible { outline-color: Highlight; }
+  .flat .fl-sheet { border: 1px solid CanvasText; }
+  .flat .fl-button { border: 1px solid ButtonText; }
+}

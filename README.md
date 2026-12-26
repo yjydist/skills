@@ -11,5 +11,6 @@
 + [to-github-issue](skills/to-github-issue/SKILL.md) 将会话待办整理为 GitHub issue 草稿, 经确认后创建 issue 和子 issue. [使用文档](docs/to-github-issue.md)
 + [swiss](skills/swiss/SKILL.md) 设计、改造或评审瑞士主义界面、图表、海报和图文版面, 附馆藏作品分析、原创参考图和离线示例. [使用文档](docs/swiss.md)
 + [bauhaus](skills/bauhaus/SKILL.md) 用现代包豪斯风格设计、改造或评审界面、图表、海报、配图、图标和幻灯片, 附原创样张、当代作品分析与离线交互示例. [使用文档](docs/bauhaus.md)
++ [flat](skills/flat/SKILL.md) 用 Flat 2.0 设计、改造或评审界面、图表、插画、图标、海报和幻灯片, 附 40 个作品案例与三个离线交互示例. [使用文档](docs/flat.md)
 + [group-meeting](skills/group-meeting/SKILL.md) 使用西电模板制作或修订组会 PPTX, 支持论文汇报和多篇论文对比. [使用文档](docs/group-meeting.md)
 + [mentor-profile](skills/mentor-profile/SKILL.md) 按导师对图标、配色和板块布局的偏好绘制或调整图形. [使用文档](docs/mentor-profile.md)

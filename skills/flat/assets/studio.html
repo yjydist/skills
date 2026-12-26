@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回声排练室 · 预约簿</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .flat {
+    color-scheme: dark;
+    --fl-bg: #131824;
+    --fl-surface: #282e41;
+    --fl-ink: #f5f6ff;
+    --fl-muted: #b5bdd2;
+    --fl-edge: #8796b7;
+    --fl-line: #3c445d;
+    --fl-action: #bdaaff;
+    --fl-tint: #39425e;
+    --fl-on-action: #201440;
+    --fl-hover: #d6cbff;
+    --fl-press: #a492ef;
+    --fl-focus: #79f2dc;
+    --fl-error: #ffb49e;
+    --fl-radius: .6rem;
+    --fl-overlay: 0 4px 10px #0508184d, 0 22px 60px #0305189e;
+    font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 66rem; margin: auto; padding: 0 clamp(.9rem, 4vw, 3rem) 2rem; }
+  header, .barline, .brand, .commands, .row { display: flex; align-items: center; gap: .7rem; }
+  header, .barline { justify-content: space-between; flex-wrap: wrap; }
+  header { border-bottom: 1px solid var(--fl-line); padding: 1.3rem 0; }
+  .brand { font-weight: 800; letter-spacing: .06em; }
+  header p, .barline p, footer { color: var(--fl-muted); margin: 0; font-size: .9rem; }
+  h1 { margin: 2rem 0 1.3rem; font-size: clamp(1.6rem, 3.2vw, 2rem); }
+  .week { background: #1e2537; border-radius: 1rem; padding: clamp(.8rem, 3vw, 1.7rem); }
+  #total { font-size: 2.25rem; letter-spacing: -.03em; line-height: 1; }
+  .chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 1rem; }
+  .chart button {
+    font-size: .94rem;
+    background: none;
+    padding: .4rem 0 0;
+    border: 1px solid transparent;
+    border-radius: .4rem;
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    grid-template-rows: 7.75rem auto;
+    position: relative;
+  }
+  .chart button:hover { background: var(--fl-surface); }
+  .chart .column {
+    display: grid;
+    align-self: end;
+    align-items: end;
+    width: 100%;
+    gap: .25rem;
+    font-weight: 700;
+    border-bottom: 1px solid #56607b;
+  }
+  .chart .column::after {
+    content: "";
+    margin: auto;
+    width: 54%;
+    max-width: 3.5rem;
+    height: calc(var(--n) * 1.125rem);
+    background: #8d9ce1;
+    border-radius: .32rem .32rem 0 0;
+  }
+  .day { margin-top: .6rem; padding: .2rem .65rem; color: var(--fl-muted); border-radius: .45rem; }
+  .chart [aria-pressed=true] .column::after, .chart [aria-pressed=true] .day { background: var(--fl-action); }
+  .chart [aria-pressed=true] .day { color: var(--fl-on-action); font-weight: 750; text-decoration: underline; text-underline-offset: .18em; }
+  .agenda { margin-top: 1.85rem; padding-bottom: .8rem; }
+  h2 { margin: 0; font-size: 1.25rem; }
+  ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .row { border-top: 1px solid var(--fl-line); padding: 1rem .15rem; gap: clamp(1rem, 4vw, 3.5rem); }
+  .row .hours { flex-shrink: 0; color: var(--fl-muted); font-size: .96rem; }
+  .row b { flex: 1; }
+  .row .new { font-size: .85rem; color: #79f2dc; }
+  .row .open { color: var(--fl-muted); }
+  .fl-field { display: block; width: 100%; margin-top: .45rem; }
+  label { display: block; margin-top: 1.2rem; }
+  .commands { justify-content: end; margin-top: 1.5rem; }
+  @media(max-width: 35rem) {
+    .day { padding: .25rem .12rem; font-size: .84rem; }
+    .chart .column::after { width: 65%; }
+    .chart button { font-size: .88rem; }
+    .agenda .fl-button { padding-inline: .75rem; font-size: .92rem; }
+    .row { gap: .7rem; }
+    .row .hours { font-size: .86rem; }
+    .row .new { font-size: .8rem; }
+    header p { font-size: .82rem; }
+  }
+  @media(forced-colors: active) {
+    .chart .column::after { background: ButtonText; forced-color-adjust: none; }
+    .chart [aria-pressed=true] .column::after { background: Highlight; }
+    .chart [aria-pressed=true] { border-color: Highlight; }
+  }
+</style>
+</head>
+<body class="flat">
+<main>
+  <header>
+    <div class="brand">
+      <svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#bdaaff" stroke-width="4" stroke-linecap="round">
+        <path d="M3 13v6m6-13v20m7-23v26m7-20v14m6-11v8"/>
+      </svg>
+      回声排练室
+    </div>
+    <p>A 厅 · 预约簿</p>
+  </header>
+  <h1>6 月 8 日 — 14 日</h1>
+  <section class="week" aria-label="本周每日预约，最多五场">
+    <div class="barline">
+      <div><b id="total"></b> 场预约</div>
+      <p>选择日期查看排期</p>
+    </div>
+    <div class="chart" role="group" aria-label="按星期选择"></div>
+  </section>
+  <div class="agenda barline">
+    <div role="status" aria-atomic="true">
+      <h2 id="day"></h2>
+      <p id="capacity"></p>
+    </div>
+    <button id="add" class="fl-button fl-primary" aria-haspopup="dialog">＋ 新增预约</button>
+  </div>
+  <ul aria-labelledby="day"></ul>
+  <footer>每场 90 分钟 · 演示数据，刷新后还原</footer>
+</main>
+<dialog class="fl-sheet" aria-labelledby="form-title">
+  <form>
+    <h2 id="form-title"></h2>
+    <label>可用时段<select class="fl-field" name="slot"></select></label>
+    <label>乐队名<input class="fl-field" name="band" aria-required="true" maxlength="40" autocomplete="off" aria-describedby="warn"></label>
+    <p class="fl-message" role="alert" id="warn"></p>
+    <div class="commands">
+      <button class="fl-button" type="button">取消</button>
+      <button class="fl-button fl-primary">保存预约</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  const slots = ['10:00 – 11:30', '13:00 – 14:30', '15:00 – 16:30', '17:00 – 18:30', '19:00 – 20:30']
+  const week = [
+    ['蓝调星期一', '', '银河列车', '', ''], ['', '', '', '', ''],
+    ['漫游指南', '', 'Paper Moon', '白鸟', ''],
+    ['潮汐', '海底散步', '', '木星电台', '露天电影'],
+    ['拂晓', '', '', '蓝调星期一', '折纸信号'],
+    ['北极线', '弦与风', '水星', '长途车', '白鸟'],
+    ['', '珊瑚', 'Paper Moon', '', '']
+  ]
+  const days = Array.from('一二三四五六日', n => '周' + n)
+  const count = row => row.filter(Boolean).length
+  const added = new Set()
+  let current = 2
+  const dialog = document.querySelector('dialog')
+  const form = document.querySelector('form')
+  const {band, slot} = form.elements
+  const add = document.querySelector('#add')
+  const warn = document.querySelector('#warn')
+  const bars = days.map((label, i) => {
+    const button = document.createElement('button')
+    button.innerHTML = '<span class="column"></span><span class="day">' + label + '</span>'
+    button.onclick = () => { current = i; render() }
+    document.querySelector('.chart').append(button)
+    return button
+  })
+  function render() {
+    document.querySelector('#total').textContent = week.flat().filter(Boolean).length
+    bars.forEach((button, i) => {
+      const n = count(week[i])
+      button.firstChild.textContent = n
+      button.style.setProperty('--n', n)
+      button.setAttribute('aria-label', days[i] + '，' + n + ' 场')
+      button.setAttribute('aria-pressed', i === current)
+    })
+    const row = week[current]
+    const remaining = slots.length - count(row)
+    document.querySelector('#day').textContent = '6 月 ' + (8 + current) + ' 日 · ' + days[current]
+    document.querySelector('#capacity').textContent = remaining ? '还可预约 ' + remaining + ' 场' : '时段已满'
+    add.disabled = !remaining
+    const list = document.querySelector('ul')
+    list.replaceChildren()
+    row.forEach((name, i) => {
+      const li = document.createElement('li')
+      li.className = 'row'
+      li.innerHTML = '<span class="hours"></span><b></b>'
+      li.firstChild.textContent = slots[i]
+      li.lastChild.textContent = name || '空闲'
+      if (!name) li.lastChild.className = 'open'
+      if (added.has(current + '-' + i)) {
+        const flag = document.createElement('span')
+        flag.className = 'new'
+        flag.textContent = '已添加'
+        li.append(flag)
+      }
+      list.append(li)
+    })
+  }
+  add.onclick = () => {
+    document.querySelector('#form-title').textContent = days[current] + ' · 新增预约'
+    slot.replaceChildren()
+    week[current].forEach((name, i) => { if (!name) slot.add(new Option(slots[i], i)) })
+    band.value = ''
+    warn.textContent = ''
+    band.removeAttribute('aria-invalid')
+    dialog.showModal()
+  }
+  form.querySelector('[type="button"]').onclick = () => dialog.close()
+  form.onsubmit = event => {
+    event.preventDefault()
+    if (!band.value.trim()) {
+      warn.textContent = '请填写乐队名。'
+      band.setAttribute('aria-invalid', 'true')
+      band.focus()
+      return
+    }
+    week[current][slot.value] = band.value.trim()
+    added.add(current + '-' + slot.value)
+    dialog.close()
+    render()
+    if (add.disabled) bars[current].focus()
+  }
+  render()
+</script>
+</body>
+</html>
