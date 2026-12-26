@@ -12,7 +12,13 @@ Decide what the user needs to find, compare or change. Estimate how much must re
 
 For a brief first visit, let an identity, object or event command the opening. A long word can cross the width above an off-center crop. A short title may step down alongside the silhouette. Bring a meaningful edge into the next section. Give the date, place and action a quick path through the composition. For a portfolio, let the actual work supply the imagery.
 
-[Afterimage](../assets/poster.html) uses the line of a film strip to lead into an expandable programme. Inspect the narrow view where the date moves below the reel. For a product with a long name or urgent call to action, reverse the sequence or make the action part of the opening line.
+[Afterimage](../assets/poster.html) cuts a beam of ground through a lens, with the city set on the rim. On a [phone](modern-festival-phone.png), date and action sit to the left of the lens under the two-line title. The programme keeps its time column. For a product with a long name or urgent call to action, reverse the sequence or make the action part of the opening line.
+
+## Posters, illustrations and icon sets
+
+For a poster, sketch the title and figure together. Try [an arc, an upright title or facing profiles](modern-posters.png). Check the first read at a distance and details at output size. For an illustration, identify a distinguishing feature such as a bill or a wheel. Reduce to a silhouette, then split the mass where color can explain a joint, change of direction or use. Check crops on all edges.
+
+[Birdwatch](modern-marks.png) fixes eye diameter and direction while changing the beak, crest and breast. Compare an icon family on one sheet and at each actual size. Preserve the gap or cut that identifies a member. Simplify smaller sizes, especially tiny openings. Recut a white knockout when placing a mark on ivory or a colored surface. For functional icons test the selected and disabled versions with accessible names.
 
 ## Frequent work, administration and search
 
@@ -44,5 +50,7 @@ Make the next field and primary action unambiguous. Group short fields only when
 Give title, chapter index, byline and body different jobs. Let a spine, number or crop establish the entry, then reduce distractions along the reading measure. A wide margin earns its space through navigation, captions, comparison or a deliberate rest. Collapse it when it separates text from its context. Preserve back links, section anchors and reading progress. Check the article opened from the reading list.
 
 ## Presenting live
+
+Review the slide sequence as thumbnails. In the [lever diagram](modern-slide.png), area encodes force and distance encodes the moment arm. Verify such relationships with the actual content. Give a cover a clear silhouette and a brief title. Carry a shared edge, number position or cut into the section dividers. Let an evidence slide give the largest field to the comparison itself. A single accent may be enough. Keep the same color attached to the same concept across slides.
 
 Compose for the farthest viewer. Lead with the current question, time or result. Try a large number against a contrasting field with a compact baseline for context. Move secondary detail to the next view or presenter controls. Keep a stable anchor across changes so the audience can see what changed. Test the venue aspect ratio, projection contrast and still frames. Keep keyboard navigation, pause and exit available. An operator's console can retain denser controls than the projected view.

@@ -1,50 +1,54 @@
-# bauhaus 使用文档
+# 现代包豪斯
 
-用 [bauhaus](../skills/bauhaus/SKILL.md) 设计、改造或评审 Web 界面. 选定技能后, 只需说明产品要让人做什么. Agent 根据内容、使用频率、操作复杂度和观看距离决定构图、用色、字体与交互方式.
+[bauhaus](../skills/bauhaus/SKILL.md) 默认按今天常见的几何包豪斯风格设计。用少数大色块、清楚的切口、粗几何无衬线字和留白表达主题。只有明确要求历史复刻时，才采用 1920 年代德绍印刷品的处理方式。
 
-将 `skills/bauhaus/` 整个目录提供给客户端, 保留相对路径. 下文用 `$bauhaus` 表示调用. 支持其他调用方式的工具可直接指定入口文件. [客户端配置](../skills/bauhaus/agents/openai.yaml) 包含名称、图标和默认提示词. 项目本身沿用原有技术栈和测试工具.
+![现代包豪斯海报组，回旋、折页、二重奏](../skills/bauhaus/references/modern-posters.png)
 
-## 怎样提需求
+[查看可编辑的海报组](../skills/bauhaus/assets/editions.html)。三张海报展示了不同的配色选择。
 
-| 请求 | 设计重点 |
++ **《回旋》把三原色放在图内。** 大小不同的四分之一圆共用一个圆心，外圈弧排小字，底部大字稳住画面。
++ **《折页》让图文分担颜色。** 红黄两块纸沿折线展开，蓝色竖排标题接住右上角的尖端。
++ **《二重奏》只用蓝黄两种彩色。** 两张侧脸错开，鼻尖之间的一段空白让人看出对话关系。
+
+纯白 `#FFFFFF` 和米白 `#F1ECE1` 都可作整张底色。纯白适合突出锋利的切口，米白能缓和黑字和大块蓝色的反差。屏幕、纸品都可以用其中任一种。常用红 `#E2412C`、黄 `#F2C230`、蓝 `#2F57B0` 和近黑 `#171714`，是否用齐三原色取决于内容。保持纯色平涂和清晰边缘，省去渐变、投影和仿旧纸纹。
+
+## 怎样调用
+
+把 `skills/bauhaus/` 整个目录提供给客户端，保留相对路径。下文用 `$bauhaus` 表示调用。也可以直接指定[技能入口](../skills/bauhaus/SKILL.md)。只给主题和用途即可，技能会自行比较构图、选择底色和配色、检查实际渲染效果。
+
+| 需求示例 | 设计时看什么 |
 | --- | --- |
-| `$bauhaus 给骑行社做一个能报名的招新首页.` | 从骑行轨迹或车轮结构中提取形状, 让活动信息和报名入口进入同一条阅读路径. |
-| `$bauhaus 做一个按区域查延迟和告警的监控后台.` | 让主图承担视觉重心, 保留紧凑的筛选和明细, 将数据分类与告警状态区分开. |
-| `$bauhaus 改造我的博客.` | 先看原页, 识别可保留的刊头、字形或导航. 对照改造前后的文章层级、阅读行宽和手机换行. |
-| `$bauhaus 设计登录页, 只给方案.` | 说明标题、字段、辅助信息与错误状态的组织方式, 不改代码. |
-| `$bauhaus 给校园比赛做一个现场投屏的计分界面.` | 让比分在远处也可辨认, 固定队名与时间的位置, 区分观众看到的画面和记分员的操作区. |
-| `$bauhaus 评审这个结账流程, 不改文件.` | 结合原画面定位问题, 说明影响和修正方法, 保留现有实现. |
-| `$bauhaus 为产品输出 DESIGN.md 和 CSS 变量.` | 提供结合实际界面的设计规范、变量与使用示例. |
+| `$bauhaus 设计一张陶艺开放日海报。` | 看[试作海报](../skills/bauhaus/references/modern-pottery.png)和[源文件](../skills/bauhaus/assets/pottery.svg)，壶嘴与水滴上下对齐，视线从壶移到碗，再落到标题。 |
+| `$bauhaus 为观鸟手册做一组图标。` | 对照[六枚鸟类图标](../skills/bauhaus/references/modern-marks.png)和[矢量源文件](../skills/bauhaus/assets/marks.svg)，比较统一的眼睛与不同的喙、胸腹轮廓。 |
+| `$bauhaus 给物理课做一页杠杆平衡的幻灯片。` | 看[演示页](../skills/bauhaus/references/modern-slide.png)和[源文件](../skills/bauhaus/assets/lecture.svg)，圆面积表示力的大小，圆心到支点的水平距离表示力臂。 |
+| `$bauhaus 改造博客的文章列表和手机阅读页。` | 先看现有页面，再比较相同内容下的标题层级、换行、行宽与返回路径。 |
+| `$bauhaus 评审这个结账流程，只给建议。` | 记录操作中的具体障碍、影响和修正建议，保留现有实现。 |
+| `$bauhaus 为产品输出 DESIGN.md 和 CSS 变量。` | 结合真实内容定义颜色、字级、间距、组件状态和用法。 |
 
-## 看四个可操作的例子
+## 四个离线交互示例
 
-在支持 CSS 容器查询、容器单位和 JavaScript 的现代浏览器中直接打开以下文件. 示例使用本地内容, 无需服务器、联网、安装依赖或构建.
+用支持 CSS 容器查询和 JavaScript 的现代浏览器打开示例，无需联网或构建。下表最后一列可直接看成品。
 
-| 示例 | 可以试的操作 | 观察重点 |
+| 示例 | 可以试的操作 | 参考图 |
 | --- | --- | --- |
-| [Afterimage 电影节](../skills/bauhaus/assets/poster.html) | 跳到节目单, 展开场次或查看入场说明 | 胶片斜线与错位的两行标题一起组织首屏, 向下过渡到时间表. |
-| [形与字阅读清单](../skills/bauhaus/assets/reference.html) | 筛选、阅读、切换已读状态, 按 Esc 返回 | 书页和数字同步显示进度, 窄屏与紧凑布局保留有用的图形. 刷新后重置. |
-| [Gridline 发电量仪表盘](../skills/bauhaus/assets/data.html) | 切换年份、发电量与占比, 导出 CSV | 黑底总量与三色堆叠柱形成对照. 图表、明细和导出共用一份示例数据, 手机上按月逐行比较. |
-| [叠印设计节胸牌](../skills/bauhaus/assets/form.html) | 填写姓名、切换身份、查看预览并打印 | 黄色区域承载实物预览, 图形随身份变化. 输入内容仅供本页使用. |
+| [Afterimage 电影节](../skills/bauhaus/assets/poster.html) | 三角留白切出一道放映光。缩窄窗口，观察日期和按钮怎样移到镜头左边，再展开一场放映。 | [桌面](../skills/bauhaus/references/modern-festival.png) · [手机](../skills/bauhaus/references/modern-festival-phone.png) |
+| [形与字阅读清单](../skills/bauhaus/assets/reference.html) | 米白底上打开文章，切换已读状态，对照变红的书页和数字。按 Esc 返回，刷新后重置。 | [阅读清单](../skills/bauhaus/references/modern-reading.png) |
+| [Gridline 发电量仪表盘](../skills/bauhaus/assets/data.html) | 切换年份、发电量与占比，导出 CSV。图表、明细和导出共用示例数据，手机上按月逐行比较。 | [年度报告](../skills/bauhaus/references/modern-data.png) |
+| [叠印设计节胸牌](../skills/bauhaus/assets/form.html) | 填写姓名，切换身份，查看图形变化并打印。白色表单和米白胸牌在同一画面中各有用途。 | [表单与胸牌](../skills/bauhaus/references/modern-badge.png) |
 
-阅读清单支持在地址末尾添加 `?mode=compact`, `?long=1`, `?empty=1` 或组合参数 `?mode=compact&long=1`. 观察调节密度和内容长度后哪些对齐关系仍然成立.
+阅读清单可在地址末尾添加 `?mode=compact`、`?long=1`、`?empty=1` 或 `?mode=compact&long=1`，检查高密度、长标题和空列表。
 
-## 设计依据与复用
+## 设计依据与复核
 
-+ [构图研究](../skills/bauhaus/references/composition.md) 链接到 Bauhaus-Archiv、MoMA、Letterform Archive 等机构的作品和现代网站案例. 从中提取视觉关系, 在实际产品中重新构图.
-+ [设计规范](../skills/bauhaus/references/DESIGN.md) 区分必须保持的品质、可用的起点和可调参数. 红、蓝、黄都可参与主体构图, 也可只用其中一两种. 背景、面积、字阶和分栏都随内容调整.
-+ [使用场景](../skills/bauhaus/references/patterns.md) 说明何时突出插图、功能图形或数据, 以及如何处理高频操作、长文、表单与现场演示.
-+ 原生网页可先加载 [tokens.css](../skills/bauhaus/assets/tokens.css), 再加载 [components.css](../skills/bauhaus/assets/components.css). 将 `.bh` 设在作用区域根节点, 按需使用 `.page` 和 `.grid`. `data-mode="compact"` 调整密度. 阅读清单特有的布局和行为分别在 [reading.css](../skills/bauhaus/assets/reading.css) 和 [reference.js](../skills/bauhaus/assets/reference.js). 其他技术栈可将相同职责映射到项目组件.
++ [视觉参考指南](../skills/bauhaus/references/composition.md)按任务列出原创样张、可编辑源文件和当代项目链接。外部作品保留出处与观察，技能内的样张均为原创。早期对照图放在末尾，供研究局部问题时选用。
++ [设计规范](../skills/bauhaus/references/DESIGN.md)说明底色、文字、数据和操作状态的搭配。[场景指南](../skills/bauhaus/references/patterns.md)覆盖海报、图标、信息页、表单和演示。[评审指南](../skills/bauhaus/references/review.md)分别检查画面与可用性。
++ 网页先加载 [tokens.css](../skills/bauhaus/assets/tokens.css)，再加载 [components.css](../skills/bauhaus/assets/components.css)。在作用域根元素使用 `class="bh"` 显示白底，同一元素加上 `data-surface="paper"` 切换米白底。样例使用本机字体，实际字距和换行可能因设备而异。
 
-## 验收
-
-按[视觉审查流程](../skills/bauhaus/references/review.md) 在改造前实际查看原界面, 确定保留、优化和重做的部分. 有浏览器时, 必须渲染并查看宽屏、窄屏与关键状态的截图. 对照原图和高质量参考, 检查重心、张力、层级、留白和风格辨识度. 修正后重新查看. 缺少可查看的画面时, 说明哪些判断尚未验证.
-
-功能、键盘、响应式和无障碍检查单独进行. 可选的[对比度脚本](../skills/bauhaus/scripts/check_contrast.py) 仅使用 Python 3.6+ 标准库. 在仓库根目录运行以下命令, 分别检查默认配色和指定色对.
+在仓库根目录运行以下命令，分别检查内置前景和背景组合，以及红底黑字。
 
 ```sh
 python3 skills/bauhaus/scripts/check_contrast.py
-python3 skills/bauhaus/scripts/check_contrast.py '#171714' '#F9C832' --minimum 4.5
+python3 skills/bauhaus/scripts/check_contrast.py '#000000' '#E2412C' --minimum 4.5
 ```
 
-在技能目录下改用 `python3 scripts/check_contrast.py`. 阈值支持 `3`, `4.5` 和 `7`, 默认 `4.5`. 退出码 0 表示达标, 1 表示对比度不足, 2 表示参数或调色板无效. 脚本只检查不透明纯色, 不解析运行时主题、图片和叠加背景. 这些情况需要结合实际渲染复核.
+[对比度脚本](../skills/bauhaus/scripts/check_contrast.py)只检查不透明纯色。默认阈值为 4.5，也支持 3 和 7。退出码 0 表示达标，1 表示对比度不足，2 表示参数或调色板无效。运行时主题、图片和叠加背景仍需查看实际页面。

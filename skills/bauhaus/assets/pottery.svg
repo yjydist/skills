@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400" xml:lang="zh-CN" lang="zh-CN" role="img" aria-labelledby="title desc" fill="#171714" font-family="Poster, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">陶艺开放日</title>
+  <desc id="desc">6 月 12 日 10:00–17:00，东窑工坊。</desc>
+  <style>
+    @font-face { font-family: Poster; src: local("NotoSansCJKsc-Black"); font-weight: 900; }
+    @font-face { font-family: Poster; src: local("NotoSansCJKsc-Bold"); font-weight: 700; }
+  </style>
+  <rect id="paper" width="1000" height="1400" fill="#F1ECE1"/>
+  <text id="heading" x="49" y="1324" font-size="183" font-weight="900">陶艺开放日</text>
+  <g id="details" font-weight="700">
+    <text id="date" x="55" y="125" font-size="88" letter-spacing="-4">06.12</text>
+    <text id="hours" x="941" y="1010" text-anchor="end" font-size="52">10:00–17:00</text>
+    <text id="venue" x="945" y="1091" text-anchor="end" font-size="66">东窑工坊</text>
+  </g>
+  <g id="teapot" transform="translate(606 446) rotate(-45)">
+    <path id="handle" fill="#F2C230" d="M180 -200a202.237 202.237 0 1 1 0 400v-56a147.092 147.092 0 1 0 0 -288z"/>
+    <path id="lid" d="M-180 -218a180 118 0 0 1 360 0Z"/>
+    <circle id="knob" cy="-363" r="42"/>
+    <path id="spout" fill="#E2412C" d="M-430 -210L-160 -98V60Z"/>
+    <path id="body" fill="#E2412C" d="M-180 -200H180A269.072 269.072 0 0 1 180 200H-180A269.072 269.072 0 0 1 -180 -200Z"/>
+  </g>
+  <circle id="droplet" cx="153.452" cy="701" r="34" fill="#2F57B0"/>
+  <g id="cup" fill="#2F57B0">
+    <path id="bowl" d="M60 800H580a260 260 0 0 1 -520 0Z"/>
+    <path id="foot" d="M218 1032h204v64H218z"/>
+  </g>
+</svg>

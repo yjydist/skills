@@ -8,90 +8,125 @@
 <link rel="stylesheet" href="components.css">
 <style>
   body.bh {
-    margin: 0; min-height: 100vh; --ui-bg: var(--ui-paper);
-    --ui-action: var(--ui-ink); --page-max: 1512px;
-    --page-padding: clamp(24px, 5vw, 80px);
+    --ui-action: var(--ui-ink);
+    --ui-action-hover: var(--ui-art-blue);
+    --page-max: 1504px;
+    --page-padding: clamp(24px, 5vw, 84px);
+    margin: 0;
   }
   .mast, nav, .brand, footer { display: flex; align-items: center; gap: var(--s3); }
   .mast, footer { justify-content: space-between; flex-wrap: wrap; }
-  .mast { padding-bottom: var(--s4); border-bottom: var(--rule-strong) solid; }
-  .brand { font-size: 1.5rem; line-height: 1; letter-spacing: -.055em; }
-  .brand svg { width: 48px; }
+  .brand { font-size: 1.5rem; line-height: 1; letter-spacing: -.05em; }
+  .brand svg { width: 44px; }
   nav { gap: var(--s6); }
-  a { color: inherit; font-size: var(--text-small); font-weight: 700; text-underline-offset: .25em; }
-  nav a { text-decoration: none; padding-block: 12px; }
-  nav a:hover { text-decoration: underline; }
+  a { color: inherit; font-size: 1rem; font-weight: 700; text-underline-offset: .24em; }
+  nav a, footer a { display: inline-grid; align-items: center; min-height: 44px; min-width: 44px; text-align: end; }
+  nav a { text-decoration: none; }
+  nav a:hover, summary:hover strong { text-decoration: underline; }
   .poster {
     container-type: inline-size;
-    display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); align-content: start;
-    position: relative; isolation: isolate; border-bottom: var(--rule-band) solid;
+    display: grid; grid-template-columns: 52fr 3fr 45fr;
+    align-items: center; padding: clamp(36px,4vw,64px) 0;
   }
-  .reel { position: absolute; inset: 0 0 0 auto; height: 100%; width: 64%; z-index: -1; }
-  .edition { grid-column: 1/6; padding-block: 4cqi 2.8cqi; font-weight: 700; font-size: clamp(1rem,1.5cqi,1.5rem); }
-  .poster h1 {
-    grid-column: 1/7;
-    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13.5cqi; letter-spacing: -.013em;
-    text-transform: uppercase; font-weight: 800; line-height: .8; margin-left: -.02em;
+  .edition {
+    grid-area: 1 / 1;
+    font-weight: 700; font-size: clamp(1rem, 1.85cqi, 1.625rem); letter-spacing: -.025em;
+    line-height: 1.2;
   }
-  .poster h1 span { display: block; margin-left: 9.8cqi; }
-  .when { grid-column: 2/6; margin: 3.4cqi 0 4cqi; }
-  .when p { font-size: clamp(1.75rem, 3.6cqi, 4rem); letter-spacing: -.035em; line-height: 1; font-weight: 700; }
-  .when .primary { font-size: 1rem; padding: 14px 22px; gap: 36px; margin-top: var(--s5); }
-  .program { display: grid; grid-template-columns: 3fr 7fr; padding: var(--s6) 0 var(--s8); }
-  .program h2, .visit h2 { font-size: clamp(1.875rem,3cqi,3rem); letter-spacing: -.055em; }
-  details { border-bottom: 1px solid var(--ui-ink); }
+  .poster h1 { grid-area: 2 / 1; margin-block: 3cqi; }
+  .poster h1 span {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  .poster svg:not(.arrow) { display: block; width: 100%; }
+  .reel { grid-area: 1 / 3 / 4 / 4; }
+  .reel text {
+    fill: var(--ui-ink); font: 700 27px var(--font-body);
+    letter-spacing: 8px;
+  }
+  .when {
+    grid-area: 3 / 1; display: flex; flex-wrap: wrap; align-items: center;
+    gap: clamp(14px, 3.6cqi, 56px); padding-inline-start: 3.5cqi;
+  }
+  .when p { font-size: clamp(1.25rem, 2.85cqi, 2.625rem); letter-spacing: -.045em; line-height: 1.1; font-weight: 700; }
+  .when .primary { font-size: 1rem; padding: 14px 22px; gap: 24px; }
+  .program {
+    display: grid; grid-template-columns: 3fr 7fr;
+    border-top: var(--rule-strong) solid; padding: var(--s6) 0 var(--s8);
+  }
+  .program h2, .visit h2 { font-size: clamp(1.875rem,3.2cqi,3rem); letter-spacing: -.025em; }
+  details { border-bottom: 1px solid var(--ui-line); }
   summary {
     cursor: pointer; display: grid; grid-template-columns: 16% 1fr auto 32px;
-    align-items: center; gap: var(--s4); padding: var(--s4) 0; list-style: none;
+    align-items: center; gap: var(--s4); padding: 20px 0; list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
   details:first-child summary { padding-top: var(--s1); }
   summary::after { content: "+"; font-size: 1.75rem; line-height: 1; text-align: center; }
   details[open] summary::after { content: "−"; }
-  summary strong { font-size: clamp(1.35rem,2.4cqi,2.5rem); letter-spacing: -.04em; line-height: 1.12; }
-  summary:hover strong { text-decoration: underline; text-underline-offset: .12em; }
-  summary time { font: bold var(--text-small)/1.4 var(--font-num); }
+  summary strong { font-size: clamp(1.35rem,2.4cqi,2.5rem); letter-spacing: -.04em; line-height: 1.12; text-underline-offset: .15em; }
+  summary time { font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
   summary span { color: var(--ui-subtle); }
-  .program details p { max-width: 48ch; margin: var(--s3) 0 var(--s5) calc(16% + var(--s4)); }
+  .program details p { max-width: 49ch; margin: var(--s2) 0 var(--s5) calc(16% + var(--s4)); }
   .visit {
     background: var(--ui-art-blue); color: var(--ui-on-blue); display: grid;
     grid-template-columns: 3fr 4fr 3fr; padding: var(--s6); gap: var(--s5);
   }
   .visit h3 { font-size: 1.25rem; line-height: 1.25; margin-bottom: var(--s2); }
-  footer { margin-top: var(--s5); font-size: var(--text-small); }
-  @container folio (width < 56.25rem) {
+  footer { margin-top: var(--s5); }
+  footer, footer a { font-size: var(--text-small); }
+  @container folio (width < 62rem) {
     .program { grid-template-columns: 1fr; gap: var(--s5); }
     .visit { grid-template-columns: 1fr 1fr; }
     .visit h2 { grid-column: 1/-1; }
+    .when .primary { font-size: .9375rem; padding: 10px 14px; gap: var(--s3); }
+    .when { gap: var(--s3); }
   }
-  @container folio (width < 43.75rem) {
+  @container folio (width < 40rem) {
     .brand { font-size: 1.125rem; gap: var(--s2); }
     .brand svg { width: 32px; }
-    nav { gap: var(--s4); }
-    .mast { padding-bottom: var(--s2); }
-    .edition { grid-column: 1/-1; padding-block: var(--s5); }
-    .poster h1 { font-size: 22cqi; grid-column: 1/-1; }
-    .poster h1 span { margin-left: 15cqi; }
-    .reel { position: static; width: 100%; height: auto; grid-column: 1/-1; margin-top: var(--s4); }
-    .when { grid-column: 1/-1; grid-row: 4; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; margin: var(--s4) 0; }
-    .when p { font-size: clamp(1.3rem, 6.5cqi, 2rem); }
-    .when .primary { font-size: var(--text-small); gap: var(--s2); padding: 8px 12px; margin: 0; }
+    nav { gap: var(--s3); }
+    nav a { font-size: var(--text-small); }
+    .poster { grid-template-columns: minmax(min(41%, 108px), 36fr) 64fr; padding: var(--s5) 0 var(--s6); }
+    .edition { grid-column: 1/-1; font-size: clamp(1rem,4.5cqi,1.25rem); }
+    .poster h1 { grid-column: 1/-1; width: min(89%, 426px); margin-block: 5cqi 3cqi; }
+    .reel { grid-area: 3 / 2; }
+    .reel text { font-size: 37px; }
+    .when { display: block; padding: 0; align-self: end; }
+    .when p { font-size: 6cqi; }
+    .when p span { display: block; font-size: 10cqi; }
+    .when .primary { font-size: clamp(.875rem,3.7cqi,1.125rem); gap: 2cqi; padding: clamp(9px,2.6cqi,14px); margin-top: 5cqi; }
     .program { padding: var(--s5) 0 var(--s7); }
-    summary { grid-template-columns: 4.5rem 1fr 24px; gap: 6px; }
-    summary time { font-size: var(--text-label); }
+    summary { grid-template-columns: 4.2rem 1fr 24px; gap: 6px; }
+    summary time { font-size: var(--text-small); }
     summary span { font-size: var(--text-small); grid-area: 2/2; }
     summary::after { grid-area: 1/3; }
     .program details p { margin-left: 0; }
     .visit { grid-template-columns: 1fr; padding: var(--s5); }
   }
-  @container folio (width < 19rem) {
-    .program h2, .visit h2 { font-size: 1.45rem; }
+  @container folio (width < 21rem) {
+    .brand { font-size: 1rem; gap: 6px; }
+    .brand svg { width: 27px; }
+    nav { gap: 6px; }
+    .when .primary { font-size: .8125rem; padding-inline: 8px; gap: 4px; }
+    .program h2, .visit h2 { font-size: 1.6rem; }
     summary { grid-template-columns: 1fr auto; }
     summary time { grid-area: 1/1; }
     summary time br { display: none; }
-    summary strong { grid-area: 2/1 / 3/-1; font-size: 1.15rem; }
+    summary strong { grid-area: 2/1 / 3/-1; font-size: 1.25rem; }
     summary span { grid-area: 3/1; }
     summary::after { grid-area: 1/2; }
+  }
+  @container folio (width < 18rem) {
+    .reel { grid-column: 1/-1; }
+    .when { grid-area: 4 / 1 / 5 / -1; display: flex; margin-top: var(--s3); }
+    .when p, .when p span { display: inline; font-size: 1rem; }
+    .when .primary { margin: 0; }
+  }
+  @media (forced-colors: active) {
+    .poster h1 span { position: static; clip-path: none; white-space: normal; }
+    .poster h1 svg.ink { display: none; }
+    .reel { forced-color-adjust: none; background: var(--ui-bg); }
   }
 </style>
 </head>
@@ -106,43 +141,46 @@
   </header>
   <main>
     <section class="poster" aria-label="Festival">
-      <p class="edition">Experimental film weekend &nbsp; / &nbsp; Berlin</p>
-      <h1>After<span>image</span></h1>
-      <!-- The black film winds out of the reel. Its perforations grow into frames. -->
-      <svg class="reel" viewBox="0 0 760 650" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <defs>
-          <pattern id="holes" width="27" height="18" patternUnits="userSpaceOnUse"><rect x="5" y="4" width="16" height="10" fill="var(--ui-paper)"/></pattern>
-          <clipPath id="disc"><circle cx="553" cy="242" r="235"/></clipPath>
-        </defs>
-        <circle class="red" cx="553" cy="242" r="235"/>
-        <g clip-path="url(#disc)">
-          <path class="yellow" d="M553 242 768 64V434Z"/>
-          <path class="ink" d="M553 242 325 -58H548Z"/>
-          <g fill="none" stroke="var(--ui-ink)" stroke-width="4">
-            <circle cx="553" cy="242" r="172"/><circle cx="553" cy="242" r="160"/>
-            <circle cx="553" cy="242" r="148"/><circle cx="553" cy="242" r="136"/>
+      <p class="edition">Experimental film weekend</p>
+      <h1>
+        <span>Afterimage</span>
+        <!-- The two-line festival mark shares the lens's circular construction. -->
+        <svg viewBox="0 0 596 355" class="ink" aria-hidden="true">
+          <defs>
+            <path id="bowl" fill-rule="evenodd" d="M0 51C0 21 20 0 47 0C61 0 72 6 79 16V2H106V100H79V86C72 96 61 102 47 102C20 102 0 81 0 51ZM28 51A26 26 0 1 0 80 51A26 26 0 1 0 28 51Z"/>
+            <path id="eye" fill-rule="evenodd" d="M102 59H28C31 72 40 80 54 80C64 80 71 76 77 68L100 77C91 94 75 102 53 102C22 102 0 81 0 51C0 22 22 0 52 0C83 0 103 21 103 51ZM28 40H76C74 29 64 22 52 22C40 22 31 29 28 40Z"/>
+          </defs>
+          <path fill-rule="evenodd" d="M0 145L55 5H89L144 145H111L101 117H43L33 145ZM52 91H92L72 36Z"/>
+          <path d="M158 145V68H141V47H158V41Q158 0 200 0H215V24H205Q186 24 186 42V47H213V68H186V145Z"/>
+          <path d="M237 16H265V47H294V68H265V108Q265 121 279 121H294V145H274Q237 145 237 111V68H221V47H237Z"/>
+          <use href="#eye" x="302" y="45"/>
+          <path d="M417 145V47H445V65Q455 44 485 45V74Q445 72 445 106V145Z"/>
+          <g transform="translate(40 205)">
+            <circle class="red" cx="14" cy="-26" r="16"/>
+            <path d="M0 2H28V100H0Z"/>
+            <path d="M44 100V2H71V15Q81 0 101 0Q124 0 132 18Q144 0 168 0Q204 0 204 41V100H176V46Q176 25 157 25Q139 25 139 46V100H111V46Q111 25 92 25Q72 25 72 46V100Z"/>
+            <use href="#bowl" x="215"/>
+            <use href="#bowl" x="333"/>
+            <path d="M412 99V88H439V98Q439 149 385 149Q350 149 335 121L360 110Q368 126 385 126Q412 126 412 99Z"/>
+            <use href="#eye" x="451"/>
           </g>
-        </g>
-        <circle class="ink" cx="553" cy="242" r="87"/>
-        <circle cx="553" cy="242" r="33" fill="var(--ui-paper)"/>
-        <path class="blue" d="M760 310V650H85Z"/>
-        <g transform="translate(510 303) rotate(46)">
-          <path class="ink" d="M-79 0H79V664H-79Z"/>
-          <path fill="url(#holes)" transform="rotate(90)" d="M0 54H664V72H0ZM0 -72H664V-54H0Z"/>
-          <path class="yellow" d="M-48 80H48V202H-48Z"/>
-          <path class="red" d="M-48 212H48V334H-48Z"/>
-          <path fill="var(--ui-paper)" d="M-48 344H48V466H-48Z"/>
-          <path class="blue" d="M-48 476H48V598H-48Z"/>
-          <path class="ink" d="M-48 202 48 80V202ZM-48 334 48 269V334ZM-48 466 48 446V466Z"/>
-        </g>
-        <path class="yellow" d="M760 469A181 181 0 0 0 579 650H760Z"/>
+        </svg>
+      </h1>
+      <!-- Two opposing quarter circles form an eye. Cut a projection beam through all four layers. -->
+      <svg class="reel" viewBox="0 0 584 584" role="img" aria-label="Berlin">
+        <defs><path id="rim" d="M142 576A440 440 0 0 0 582 136"/></defs>
+        <path class="red" d="M0 400A400 400 0 0 1 400 0V400Z"/>
+        <path class="blue" d="M144 144H544A400 400 0 0 1 144 544Z"/>
+        <circle class="yellow" cx="272" cy="272" r="128"/>
+        <circle class="ink" cx="272" cy="272" r="74"/>
+        <path fill="var(--ui-bg)" d="M272 272L400 0H544V144Z"/>
+        <text><textPath href="#rim" startOffset="50%" text-anchor="middle">BERLIN</textPath></text>
       </svg>
       <div class="when">
-        <p>14–16 May 2027</p>
+        <p><span>14–16</span> May 2027</p>
         <a class="primary" href="#programme">See films <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2V22M3 13 12 22 21 13"/></svg></a>
       </div>
     </section>
-
     <section class="program" id="programme" aria-labelledby="films">
       <h2 id="films">Programme</h2>
       <div>

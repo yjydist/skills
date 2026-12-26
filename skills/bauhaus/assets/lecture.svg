@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" lang="zh-CN"
+     role="img" aria-labelledby="title description">
+  <title id="title">杠杆平衡</title>
+  <desc id="description">忽略杆重。左侧向下的力为 1 牛，力臂为 4 米。右侧向下的力为 4 牛，力臂为 1 米。两侧力矩大小相等，方向相反。</desc>
+  <style>
+    @font-face {
+      font-family: Heading;
+      src: local("NotoSansCJKsc-Black"), local("PingFangSC-Semibold"), local("MicrosoftYaHei-Bold");
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: Figures;
+      src: local("URWGothic-Demi"), local("Futura-Bold"), local("AvenirNext-Heavy"), local("LiberationSans-Bold");
+      font-weight: 700;
+    }
+    text { fill: #171714; font: 700 46px Figures, Arial, sans-serif; }
+    .heading { font: 900 206px Heading, "Noto Sans CJK SC", sans-serif; letter-spacing: -4px; }
+    .force { font-size: 80px; letter-spacing: -3px; }
+  </style>
+
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <text class="heading" x="95" y="278">杠杆平衡</text>
+  <text x="680" y="498" text-anchor="middle" style="font-size:50px">1 N × 4 m = 4 N × 1 m</text>
+
+  <!-- The same 208 px unit places both loads. Their disk areas encode force. -->
+  <circle cx="220" cy="480" r="120" fill="#2F57B0"/>
+  <circle cx="1260" cy="360" r="240" fill="#E2412C"/>
+  <g text-anchor="middle">
+    <text class="force" x="217" y="510" style="fill:#FFFFFF">1 N</text>
+    <text class="force" x="1260" y="390" style="fill:#000000">4 N</text>
+  </g>
+  <rect x="100" y="600" width="1400" height="32" fill="#171714"/>
+  <path d="M1052 632 1164 824H940Z" fill="#F2C230"/>
+  <path d="M220 632v32M428 632v18M636 632v18M844 632v18M1260 632v32"
+        stroke="#171714" stroke-width="5"/>
+  <g text-anchor="middle">
+    <text x="636" y="711">4 m</text>
+    <text x="1164" y="711">1 m</text>
+  </g>
+</svg>
