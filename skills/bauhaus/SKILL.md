@@ -1,18 +1,19 @@
 ---
 name: bauhaus
-description: Create, restyle or critique modern Bauhaus visuals in red, yellow and blue on warm ivory. Use when the user requests Bauhaus styling or invokes $bauhaus.
+description: Create, restyle or critique modern Bauhaus graphics, interfaces and objects with bold geometry and all three primary colors on warm ivory. Use when the user requests Bauhaus styling or invokes $bauhaus.
 ---
 
 # Modern Bauhaus
 
-**Use all three primaries together on warm ivory `#F1ECE1`.** Build with vermilion red `#E2412C`, golden yellow `#F2C230` and cobalt blue `#2F57B0`. Leave generous ivory space around and between forms. Reserve near-black `#171714` for type and small details.
+**Use all three primaries together on warm ivory `#F1ECE1` in each standalone piece.** Vary the areas of vermilion red `#E2412C`, golden yellow `#F2C230` and cobalt blue `#2F57B0` from broad planes to clear accents. Reserve near-black `#171714` for type and small details.
 
-+ **Form.** Simplify with circles, arcs, triangles or rectangles. Keep the subject’s defining contour. The ivory between red and blue profiles can form a vase for a yellow flower.
-+ **Composition.** Balance broad shapes with fine lines. Vary a repeated shape’s size or direction for emphasis.
-+ **Color.** Blue holds fine detail on ivory. Give yellow room or set it against blue.
-+ **Type.** Align bold geometric sans-serif headings with a shape’s edge or make lettering the image. Preserve space within and between letters. Set small text in dark ink on ivory or yellow.
-+ **Finish.** Use flat fills or crisp outlines. Share edges, overlap decisively or separate merging colors with ivory. Let materials or photographs supply texture.
++ **Form.** Keep the clue that sets the subject apart from its closest lookalike. Split a disk, pivot a triangle or turn a straight band into an arc. Let one edge do two jobs. The ivory between two profiles can draw a third shape.
++ **Rhythm.** Balance a broad silhouette with a fine line or compact detail across open ivory. Or repeat a unit and vary its scale, direction or spacing for emphasis. Join scattered shapes along a common edge or curve.
++ **Type.** Align bold geometric sans-serif headings with a contour or make a letter or number the image. Keep counters open and balance mixed scripts by visible weight. Give small text clear space. Use ink on ivory or yellow, or ivory on blue.
++ **Finish.** Use flat fills and crisp edges. Overlap decisively or separate merging colors with ivory. Give yellow room or a blue edge. Use blue for fine marks on ivory. Let materials and photographs supply texture.
 
-Let the brief and medium guide layout and behavior. Echo an edge or rhythm across a series. Build color into features that stay visible in use. Keep states and values clear without color. Use shape, position or labels.
+Let the brief guide layout and behavior. Across a series, repeat a cut or proportion and vary the silhouette. Extend a contour from a photograph into a flat shape. On objects, let a seam or handle complete the image. Keep color visible in use.
 
-Check each standalone piece at actual size. Its main forms and all three primaries should read immediately. Strengthen faint strokes, widen tight gaps or reframe cropped details. For critiques, pair each issue with a concrete fix.
+In dense views, concentrate color on the comparison, selection or action. Use fewer colors in repeated marks. Preserve distinctive silhouettes and let unavailable options recede. Label ambiguous actions. Group shared controls with the active choice. Align marks with their exact values. Use shape, position or text to distinguish states and values without color.
+
+At icon size, exaggerate the distinguishing feature and simplify the rest. Check each crop and state at actual size. Do the subject and all three primaries still read? Open tight gaps, strengthen faint strokes or move a hidden accent. In critique, pair each issue with a concrete fix.

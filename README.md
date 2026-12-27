@@ -11,7 +11,7 @@
 + [to-github-issue](skills/to-github-issue/SKILL.md) 将会话待办整理为 GitHub issue 草稿, 经确认后创建 issue 和子 issue. [使用文档](docs/to-github-issue.md)
 + [style-card-creator](skills/style-card-creator/SKILL.md) 研究真实作品, 创建、优化视觉风格卡或扩展适用场景. 通过生成作品、渲染对照和跨场景测试, 提炼可复用的视觉规律.
 + [swiss](skills/swiss/SKILL.md) 现代瑞士主义风格卡, 用网格、非对称构图和字体编排引导阅读, 根据内容和媒介调整版式与用色.
-+ [bauhaus](skills/bauhaus/SKILL.md) 现代包豪斯风格卡, 用几何形、色块、字体和留白表达主题, 具体布局和交互按项目需要决定.
++ [bauhaus](skills/bauhaus/SKILL.md) 现代包豪斯风格卡, 在米白底上搭配红、黄、蓝三原色, 用几何轮廓和留白表现主题, 适用于海报、界面、图表和实物设计.
 + [flat](skills/flat/SKILL.md) 现代扁平设计 (Flat 2.0) 风格卡, 用色块、轮廓和留白建立主次, 用遮挡、明度差或轻投影交代前后关系.
 + [neubrutalism](skills/neubrutalism/SKILL.md) 新粗野主义 (Neubrutalism / Neobrutalism) 风格卡, 用高对比粗轮廓、零模糊硬投影、平涂高饱和色块与醒目粗体塑造界面、数据可视化、海报与演示文稿.
 + [nasa-punk](skills/nasa-punk/SKILL.md) NASA 朋克风格卡, 将早期航天的装配逻辑、功能标记、复古配色和使用痕迹融入不同题材的视觉设计.
