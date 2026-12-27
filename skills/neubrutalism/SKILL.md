@@ -1,6 +1,6 @@
 ---
 name: neubrutalism
-description: Create, restyle or critique visual work in Neubrutalism (Neobrutalism, Neo Brutalism, $neubrutalism) with bold outlines, hard shadows and flat color. Also use when asked to evaluate, improve or extend this style skill across media.
+description: Create, restyle or critique websites, web apps and other visual work in Neubrutalism (Neobrutalism, Neo Brutalism, $neubrutalism) with bold outlines, hard shadows and flat color. Also use when asked to evaluate, improve or extend this style skill across media.
 ---
 
 # Neubrutalism
@@ -23,7 +23,8 @@ Check the finished work at viewing size. Separate colliding labels, strokes and 
 
 ## Adapt by context
 
-Use each guide where its viewing conditions apply. Combine guides for mixed work, such as a chart on a slide. Use the visual principles alone when none fit.
+Apply each guide only to the part it covers. Combine them for mixed work, such as a web dashboard or a chart on a slide. Use the visual principles alone when none fit.
 
-+ [Dense interfaces and data](references/dense-interfaces.md) — dashboards, data tables, charts, form-heavy apps and narrow mobile screens where repeated borders and shadows compete with scanning.
-+ [Posters, slides and editorial](references/posters-and-editorial.md) — posters, presentation slides, covers, packaging and photo-led editorial layouts viewed at distance or without application chrome.
++ [Web pages](references/web-design.md) — websites and web apps, including responsive layouts, changes in density and interaction states.
++ [Dense interfaces and data](references/dense-interfaces.md) — dashboards, charts, tables and dense forms where repeated marks or controls compete for attention. Screen width alone does not determine density.
++ [Posters, slides and editorial](references/posters-and-editorial.md) — posters, presentation slides, covers, packaging and standalone editorial layouts. For embedded artwork, apply this guide to the artwork itself.
