@@ -9,7 +9,6 @@
 + [learn-from-repo](skills/learn-from-repo/SKILL.md) 从已有代码反推需求和提示词, 练习预测行为与设计验收用例. [使用文档](docs/learn-from-repo.md)
 + [git-commit](skills/git-commit/SKILL.md) 仅由用户显式调用, 分析全部改动, 按最小完整意图直接创建一个或多个本地提交. [使用文档](docs/git-commit.md)
 + [to-github-issue](skills/to-github-issue/SKILL.md) 将会话待办整理为 GitHub issue 草稿, 经确认后创建 issue 和子 issue. [使用文档](docs/to-github-issue.md)
-+ [style-card-creator](skills/style-card-creator/SKILL.md) 研究真实作品, 创建、优化视觉风格卡或扩展适用场景. 通过生成作品、渲染对照和跨场景测试, 提炼可复用的视觉规律.
-+ [neubrutalism](skills/neubrutalism/SKILL.md) 新粗野主义 (Neubrutalism / Neobrutalism) 风格卡, 用高对比粗轮廓、零模糊硬投影、平涂高饱和色块与醒目粗体塑造界面、数据可视化、海报与演示文稿.
++ [neubrutalism](skills/neubrutalism/SKILL.md) 新粗野主义 (Neubrutalism / Neobrutalism) 风格卡, 用粗轮廓、硬投影、高饱和色块与醒目粗体设计界面、图表、海报和演示文稿. 明确要求改进风格卡时, 通过研究真实作品、对比新旧版本的渲染结果和跨场景复测来优化规则或扩展适用场景.
 + [group-meeting](skills/group-meeting/SKILL.md) 使用西电模板制作或修订组会 PPTX, 支持论文汇报和多篇论文对比. [使用文档](docs/group-meeting.md)
 + [mentor-profile](skills/mentor-profile/SKILL.md) 按导师对图标、配色和板块布局的偏好绘制或调整图形. [使用文档](docs/mentor-profile.md)

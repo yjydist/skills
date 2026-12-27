@@ -1,9 +1,15 @@
 ---
 name: neubrutalism
-description: Create, restyle or critique contemporary interfaces, dashboards, apps, posters, slides and editorial graphics in bold-outlined, hard-shadowed flat color when the user requests Neubrutalism, Neobrutalism, Neo Brutalism, a neubrutalist look or $neubrutalism.
+description: Create, restyle or critique visual work in Neubrutalism (Neobrutalism, Neo Brutalism, $neubrutalism) with bold outlines, hard shadows and flat color. Also use when asked to evaluate, improve or extend this style skill across media.
 ---
 
 # Neubrutalism
+
+Make the style recognizable across subjects, media and information densities while keeping each work legible and useful. Let the brief determine the composition and palette.
+
+For a design or critique, use the guidance below and only the relevant context links. Deliver the work or concrete fixes. Feedback on one piece stays with that piece. When the user explicitly asks to evaluate, improve or extend **the skill itself**, follow [Refining the skill](references/refinement.md). Edit the skill only when changes are requested.
+
+## Visual principles
 
 **Anchor oversized, heavy typography and unmuted flat color in thick, high-contrast outlines and zero-blur solid offset shadows.** Keep the underlying grid clear and legible: unlike raw anti-design, the blunt surface serves hierarchy and usability.
 
@@ -17,7 +23,7 @@ Check the finished work at viewing size. Separate colliding labels, strokes and 
 
 ## Adapt by context
 
-Open only the reference that matches the requested medium; combine them when one deliverable spans both, and apply the core directly for anything else.
+Use each guide where its viewing conditions apply. Combine guides for mixed work, such as a chart on a slide. Use the visual principles alone when none fit.
 
 + [Dense interfaces and data](references/dense-interfaces.md) — dashboards, data tables, charts, form-heavy apps and narrow mobile screens where repeated borders and shadows compete with scanning.
 + [Posters, slides and editorial](references/posters-and-editorial.md) — posters, presentation slides, covers, packaging and photo-led editorial layouts viewed at distance or without application chrome.
