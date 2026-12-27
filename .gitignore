@@ -25,9 +25,6 @@ ENV/
 coverage.xml
 htmlcov/
 
-# Local Bauhaus validation notes
-/tests/bauhaus/
-
 # Python build artifacts
 build/
 dist/
