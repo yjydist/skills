@@ -5,6 +5,7 @@
 ## skills 列表
 
 + [software-design](skills/software-design/SKILL.md) 比较设计方案, 划分模块职责, 指导开发、修复和重构. [使用文档](docs/software-design.md)
++ [architecture-docs](skills/architecture-docs/SKILL.md) 从代码库创建架构文档, 按架构变更增量更新, 或只读审查文档与实现的偏差. [使用文档](docs/architecture-docs.md)
 + [code-review](skills/code-review/SKILL.md) 审查代码变更, 核实缺陷并复核修复结果. [使用文档](docs/code-review.md)
 + [learn-from-repo](skills/learn-from-repo/SKILL.md) 从已有代码反推需求和提示词, 练习预测行为与设计验收用例. [使用文档](docs/learn-from-repo.md)
 + [git-commit](skills/git-commit/SKILL.md) 仅由用户显式调用, 分析全部改动, 按最小完整意图直接创建一个或多个本地提交. [使用文档](docs/git-commit.md)
